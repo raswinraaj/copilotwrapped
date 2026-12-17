@@ -24,17 +24,16 @@ dependencies). It reads source data read-only and makes no network requests.
 
 Try these in order and use the first that works:
 
-1. On PATH (installed via `npm install -g github:raswinraaj/copilotwrapped`): `copilot-wrapped ...`
+1. On PATH (installed via `npm install -g copilotwrapped`): `copilot-wrapped ...`
 2. From the `copilotwrapped` checkout that contains this skill (two levels up
    from this file): `node <repo-root>/bin/copilot-wrapped ...`
 3. If this skill directory also ships `bin/` and `src/` (bundled distribution):
    `node <skill-dir>/bin/copilot-wrapped ...`
-4. Fallback (needs Node 18+ and git, fetches from GitHub):
-   `npx -y github:raswinraaj/copilotwrapped ...`
+4. Fallback (needs Node 18+, fetches from npm):
+   `npx -y copilotwrapped ...`
 
 Verify with `--version`. If the tool is not present anywhere, help the user get
-it: `npm install -g github:raswinraaj/copilotwrapped` (it is not published to
-npm) or clone the project and run from the checkout. Do not fabricate a run when
+it: `npm install -g copilotwrapped` or clone the project and run from the checkout. Do not fabricate a run when
 the tool cannot be located.
 
 ## Common invocations

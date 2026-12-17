@@ -1,9 +1,10 @@
 {
-  "name": "copilot-wrapped",
-  "version": "0.1.0",
+  "name": "copilotwrapped",
+  "version": "1.0.0",
   "description": "Offline, local-only Spotify-Wrapped-style story from your GitHub Copilot CLI and VS Code Copilot chat sessions.",
   "type": "module",
   "bin": {
+    "copilotwrapped": "bin/copilot-wrapped",
     "copilot-wrapped": "bin/copilot-wrapped"
   },
   "files": [
@@ -11,8 +12,18 @@
     "src",
     "docs",
     "README.md",
+    "LICENSE",
     "package.json"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raswinraaj/copilotwrapped.git"
+  },
+  "homepage": "https://github.com/raswinraaj/copilotwrapped#readme",
+  "bugs": {
+    "url": "https://github.com/raswinraaj/copilotwrapped/issues"
+  },
+  "author": "raswinraaj",
   "scripts": {
     "test": "node --test",
     "demo": "node bin/copilot-wrapped --demo --no-open",

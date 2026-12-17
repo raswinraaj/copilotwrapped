@@ -189,7 +189,7 @@ node bin/copilot-wrapped 2026 --private --no-open
 
 # Regenerate these documentation pages
 npm run docs</code></pre>
-    <p class="muted">Quick try without installing (Node 18+ and git): <code>npx -y github:raswinraaj/copilotwrapped</code> for this year, or add <code>--all</code> for all time. To install it globally: <code>npm install -g github:raswinraaj/copilotwrapped</code>, then run <code>copilot-wrapped</code> from anywhere. Use <code>--help</code> for the full flag list, and <code>--diagnose</code> to see where local sessions were discovered.</p>
+    <p class="muted">Quick try without installing (Node 18+): <code>npx -y copilotwrapped</code> for this year, or add <code>--all</code> for all time. To install it globally: <code>npm install -g copilotwrapped</code>, then run <code>copilot-wrapped</code> from anywhere. Use <code>--help</code> for the full flag list, and <code>--diagnose</code> to see where local sessions were discovered.</p>
   </section>
 
   <p><a class="cta" href="index.html">Open the synthetic demo story →</a></p>

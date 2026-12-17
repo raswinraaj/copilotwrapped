@@ -28,6 +28,7 @@ const COPY = [
   ['src', 'src'],
   ['package.json', 'package.json'],
   ['README.md', 'README.md'],
+  ['LICENSE', 'LICENSE'],
 ];
 
 // Dev-only files that are not part of the runtime CLI. build-docs.js writes the
