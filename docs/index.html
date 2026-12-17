@@ -30,7 +30,6 @@ button{font:inherit;color:inherit}
 .slide[data-slide="tokens"]{--accent:#7cf2b0;--accent2:#4f9dff;--bg1:rgba(79,157,255,.30);--bg2:rgba(124,242,176,.20)}
 .slide[data-slide="personality"]{--accent:#ff9f6b;--accent2:#c17cff;--bg1:rgba(193,124,255,.32);--bg2:rgba(255,159,107,.20)}
 .slide[data-slide="summary"]{--accent:#b8ff3d;--accent2:#7c5cff;--bg1:rgba(124,92,255,.36);--bg2:rgba(184,255,61,.18)}
-.slide[data-slide="coverage"]{--accent:#a0b4ff;--accent2:#5cf2d6;--bg1:rgba(92,242,214,.22);--bg2:rgba(160,180,255,.22)}
 .bg-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.24;animation:drift 16s ease-in-out infinite alternate}
 .orb-a{width:560px;height:560px;right:-140px;top:-120px;background:var(--accent)}
@@ -279,34 +278,6 @@ button{font:inherit;color:inherit}
 .share-synth{padding:14px 20px;border-radius:18px;background:rgba(255,184,77,.15);border:1px solid rgba(255,184,77,.55);color:#ffe0ae;font-size:24px;font-weight:800;position:relative;z-index:1;align-self:flex-start}
 .share-foot{margin-top:auto;display:flex;justify-content:space-between;gap:16px;align-items:center;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:24px;font-weight:700;color:rgba(247,248,252,.55);position:relative;z-index:1;line-height:1.3}
 
-/* Coverage */
-.coverage-hero{display:flex;align-items:center;gap:24px;padding:30px 36px}
-.coverage-badge{flex:none;padding:14px 24px;border-radius:18px;font-size:29px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
-.coverage-badge.complete{background:rgba(124,242,176,.16);color:#b9ffd6;border:1px solid rgba(124,242,176,.45)}
-.coverage-badge.partial{background:rgba(255,184,77,.15);color:#ffd391;border:1px solid rgba(255,184,77,.45)}
-.coverage-badge.limited{background:rgba(255,125,145,.14);color:#ffc1cb;border:1px solid rgba(255,125,145,.42)}
-.coverage-hero-text{display:flex;flex-direction:column;gap:6px;min-width:0}
-.coverage-hero-text b{font-size:34px;font-weight:900;color:#f7f8fc}
-.coverage-hero-text span{font-size:26px;font-weight:600;color:rgba(247,248,252,.62);line-height:1.32}
-.coverage-sources{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.cov-source{padding:26px 32px;display:flex;flex-direction:column;gap:8px}
-.cov-source-title{font-size:27px;font-weight:800;color:rgba(247,248,252,.82)}
-.cov-source-big{font-size:72px;line-height:.95;font-weight:900;letter-spacing:-.04em;white-space:nowrap;color:var(--accent)}
-.cov-source-big small{font-size:25px;font-weight:700;color:rgba(247,248,252,.55);margin-left:10px;letter-spacing:0}
-.cov-source-meta{font-size:24px;font-weight:600;color:rgba(247,248,252,.58);line-height:1.35}
-.metrics-card{padding:28px 34px;display:flex;flex-direction:column;gap:16px}
-.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
-.metric-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);min-width:0}
-.metric-name{font-size:25px;font-weight:800;color:rgba(247,248,252,.88);white-space:nowrap}
-.metric-state{font-size:21px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-.metric-state.available{color:#b9ffd6}
-.metric-state.partial{color:#ffd391}
-.metric-state.unavailable{color:rgba(247,248,252,.42)}
-.warn-card{padding:24px 32px;display:flex;flex-direction:column;gap:14px}
-.warn-list{display:flex;flex-wrap:wrap;gap:10px}
-.warn-chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:21px;font-weight:600;padding:9px 16px;border-radius:12px;background:rgba(255,184,77,.11);border:1px solid rgba(255,184,77,.3);color:#ffe0ae;line-height:1.2}
-.hash-line{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:21px;color:rgba(247,248,252,.42);overflow-wrap:anywhere}
-
 /* Chrome overlay (not exported to PNG) */
 #chrome{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(100vw,max(calc(100vh * 9 / 16),560px));height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) clamp(10px,2.4vw,26px) max(10px,env(safe-area-inset-bottom));pointer-events:none;z-index:20}
 .progress{display:flex;gap:7px;pointer-events:auto;padding:4px 2px;flex:none}
@@ -388,7 +359,7 @@ button{font:inherit;color:inherit}
       </div>
       <div class="intro-hint reveal" style="--i:6"><span class="hint-arrow" aria-hidden="true">→</span><span>Tap the sides or press → to begin</span></div>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>01 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>01 / 11</span></footer>
       </section>
 <section class="slide" id="slide-volume" data-slide="volume" data-accent="#5cf2d6" data-accent2="#4f7dff" aria-label="Year in volume slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -436,7 +407,7 @@ button{font:inherit;color:inherit}
       
       <p class="note-line reveal" style="--i:6">Source split is by sessions. CLI and VS Code sessions are never merged just because they look alike.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>02 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>02 / 11</span></footer>
       </section>
 <section class="slide" id="slide-activity" data-slide="activity" data-accent="#b8ff3d" data-accent2="#22c9a5" aria-label="Activity slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -471,7 +442,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:6">Dates and hours use the local time zone of the machine that ran Copilot Wrapped.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>03 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>03 / 11</span></footer>
       </section>
 <section class="slide" id="slide-records" data-slide="records" data-accent="#ffb84d" data-accent2="#ff5d7a" aria-label="Records slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -503,7 +474,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:5">Tracked span runs from the first to the last timestamp in the session. Estimated active time caps idle gaps at 10 minutes.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>04 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>04 / 11</span></footer>
       </section>
 <section class="slide" id="slide-models" data-slide="models" data-accent="#9d8cff" data-accent2="#5ad8ff" aria-label="Models slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -535,7 +506,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:6">Model attribution appears only where local logs recorded it. Lineup bars count attributed assistant turns.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>05 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>05 / 11</span></footer>
       </section>
 <section class="slide" id="slide-projects" data-slide="projects" data-accent="#ff7ac6" data-accent2="#8f6bff" aria-label="Projects slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -575,7 +546,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:6">Project names come from local workspace metadata. Only workspace-level names appear here — never full paths.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>06 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>06 / 11</span></footer>
       </section>
 <section class="slide" id="slide-tools" data-slide="tools" data-accent="#5ad8ff" data-accent2="#b8ff3d" aria-label="Tools slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -626,7 +597,7 @@ button{font:inherit;color:inherit}
         </div>
       <p class="note-line reveal" style="--i:6">Success and failure counts appear only where the source explicitly recorded an outcome; missing outcomes are not treated as successes.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>07 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>07 / 11</span></footer>
       </section>
 <section class="slide" id="slide-peak" data-slide="peak" data-accent="#ffd55c" data-accent2="#ff8a5c" aria-label="Prime time slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -656,7 +627,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:4">Local time on the machine that generated this story. Timestamps are never rounded into a different hour just to fill the clock.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>08 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>08 / 11</span></footer>
       </section>
 <section class="slide" id="slide-tokens" data-slide="tokens" data-accent="#7cf2b0" data-accent2="#4f9dff" aria-label="Tokens and cost slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -696,7 +667,7 @@ button{font:inherit;color:inherit}
       </div></div>
       <p class="note-line reveal" style="--i:6">Only counters actually recorded in local logs are shown. “Partial” means some sessions did not record that field; missing values are never treated as zero.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>09 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>09 / 11</span></footer>
       </section>
 <section class="slide" id="slide-personality" data-slide="personality" data-accent="#ff9f6b" data-accent2="#c17cff" aria-label="Personality slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -716,7 +687,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="fineprint reveal" style="--i:2">Deterministic and rule-based: this reading is built only from the aggregates in this story, with no AI model asked to guess who you are. In private mode the same traits are computed from aliases and counts, never names.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>10 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>10 / 11</span></footer>
       </section>
 <section class="slide" id="slide-summary" data-slide="summary" data-accent="#b8ff3d" data-accent2="#7c5cff" aria-label="Summary slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -746,54 +717,11 @@ button{font:inherit;color:inherit}
       </div>
       <p class="fineprint reveal" style="--i:2">This share card is intentionally project-free: it never contains project names, workspace identities, file paths, prompts or responses. Use Save PNG for this slide or Share to send the image.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>11 / 12</span></footer>
-      </section>
-<section class="slide" id="slide-coverage" data-slide="coverage" data-accent="#a0b4ff" data-accent2="#5cf2d6" aria-label="Data coverage slide" aria-roledescription="slide" aria-hidden="true" inert>
-        <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
-        <div class="gridlines" aria-hidden="true"></div>
-        <header class="brandbar">
-          <div class="brand"><span class="mark" aria-hidden="true"></span><span>Copilot Wrapped</span></div>
-          <div class="brand-right"><span class="pill synthetic">Synthetic demo</span><span class="pill subtle">2026</span></div>
-        </header>
-        <div class="slide-body" style="display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:2"><div class="content">
-      <div class="eyebrow reveal" style="--i:0">Data coverage</div>
-      <h2 class="h2 reveal" style="--i:1">What the logs <span class="txt-accent">could tell.</span></h2>
-      <div class="card coverage-hero reveal" style="--i:2">
-        <div class="coverage-badge partial">Partial</div>
-        <div class="coverage-hero-text">
-          <b>18 clean · 2 partial · 0 unsupported</b>
-          <span>Some sessions or counters are incomplete. They are labeled partial, never silently treated as zero.</span>
-        </div>
-      </div>
-      <div class="coverage-sources">
-        <div class="card cov-source reveal" style="--i:4">
-        <div class="cov-source-title">GitHub Copilot CLI</div>
-        <div class="cov-source-big" data-fit>12<small>sessions</small></div>
-        <div class="cov-source-meta">12 ok · 0 partial · 0 unsupported</div>
-      </div>
-        <div class="card cov-source reveal" style="--i:4">
-        <div class="cov-source-title">VS Code Copilot Chat</div>
-        <div class="cov-source-big" data-fit>8<small>sessions</small></div>
-        <div class="cov-source-meta">6 ok · 2 partial · 0 unsupported</div>
-      </div>
-      </div>
-      <div class="card metrics-card reveal" style="--i:4">
-        <div class="card-head"><span>Metric coverage</span><span class="muted">sessions recording each field</span></div>
-        <div class="metric-grid"><div class="metric-item reveal" style="--i:4" title="20 recorded, 2 partial, 0 missing of 20 sessions"><span class="metric-name">Input tokens</span><span class="metric-state partial">partial · 20/20</span></div><div class="metric-item reveal" style="--i:5" title="20 recorded, 0 partial, 0 missing of 20 sessions"><span class="metric-name">Output tokens</span><span class="metric-state available">available · 20/20</span></div><div class="metric-item reveal" style="--i:6" title="20 recorded, 0 partial, 0 missing of 20 sessions"><span class="metric-name">Cache reads</span><span class="metric-state available">available · 20/20</span></div><div class="metric-item reveal" style="--i:7" title="20 recorded, 0 partial, 0 missing of 20 sessions"><span class="metric-name">Cache writes</span><span class="metric-state available">available · 20/20</span></div><div class="metric-item reveal" style="--i:8" title="20 recorded, 0 partial, 0 missing of 20 sessions"><span class="metric-name">Reasoning tokens</span><span class="metric-state available">available · 20/20</span></div><div class="metric-item reveal" style="--i:8" title="20 recorded, 0 partial, 0 missing of 20 sessions"><span class="metric-name">Requests</span><span class="metric-state available">available · 20/20</span></div></div>
-      </div>
-      <div class="card warn-card reveal" style="--i:5">
-          <div class="card-head"><span>Parser notes</span><span class="muted">1 unique warning</span></div>
-          <div class="warn-list"><span class="warn-chip">input_tokens_partial_semantics</span></div>
-        </div>
-      
-      <div class="hash-line reveal" style="--i:6">Schema fingerprints observed (2): <span title="sha256:60bb580c5d23b91324bf3dccc833d23dac245241a887260b14e409e07e5f4019">sha256:60bb580c5d23b91324bf3…</span> · <span title="sha256:e09df865251d6877427de079dd36f9b7fa0ef5a5e628d5ab22a50443ffe85719">sha256:e09df865251d6877427de…</span> — run --diagnose to inspect formats without exposing content.</div>
-      <p class="note-line reveal" style="--i:6">Corrupt or newer-format sessions degrade on their own; they never stop the rest of the story. When filing a schema-drift issue, share only the fingerprint from --diagnose.</p>
-    </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>12 / 12</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>11 / 11</span></footer>
       </section></div>
   </div>
   <div id="chrome">
-    <nav class="progress" id="progress" aria-label="Story progress"><button class="seg" type="button" data-goto="0" aria-label="Go to slide 1 of 12: Intro" title="Intro"><span class="fill"></span></button><button class="seg" type="button" data-goto="1" aria-label="Go to slide 2 of 12: Year in volume" title="Year in volume"><span class="fill"></span></button><button class="seg" type="button" data-goto="2" aria-label="Go to slide 3 of 12: Activity" title="Activity"><span class="fill"></span></button><button class="seg" type="button" data-goto="3" aria-label="Go to slide 4 of 12: Records" title="Records"><span class="fill"></span></button><button class="seg" type="button" data-goto="4" aria-label="Go to slide 5 of 12: Models" title="Models"><span class="fill"></span></button><button class="seg" type="button" data-goto="5" aria-label="Go to slide 6 of 12: Projects" title="Projects"><span class="fill"></span></button><button class="seg" type="button" data-goto="6" aria-label="Go to slide 7 of 12: Tools" title="Tools"><span class="fill"></span></button><button class="seg" type="button" data-goto="7" aria-label="Go to slide 8 of 12: Prime time" title="Prime time"><span class="fill"></span></button><button class="seg" type="button" data-goto="8" aria-label="Go to slide 9 of 12: Tokens and cost" title="Tokens and cost"><span class="fill"></span></button><button class="seg" type="button" data-goto="9" aria-label="Go to slide 10 of 12: Personality" title="Personality"><span class="fill"></span></button><button class="seg" type="button" data-goto="10" aria-label="Go to slide 11 of 12: Summary" title="Summary"><span class="fill"></span></button><button class="seg" type="button" data-goto="11" aria-label="Go to slide 12 of 12: Data coverage" title="Data coverage"><span class="fill"></span></button></nav>
+    <nav class="progress" id="progress" aria-label="Story progress"><button class="seg" type="button" data-goto="0" aria-label="Go to slide 1 of 11: Intro" title="Intro"><span class="fill"></span></button><button class="seg" type="button" data-goto="1" aria-label="Go to slide 2 of 11: Year in volume" title="Year in volume"><span class="fill"></span></button><button class="seg" type="button" data-goto="2" aria-label="Go to slide 3 of 11: Activity" title="Activity"><span class="fill"></span></button><button class="seg" type="button" data-goto="3" aria-label="Go to slide 4 of 11: Records" title="Records"><span class="fill"></span></button><button class="seg" type="button" data-goto="4" aria-label="Go to slide 5 of 11: Models" title="Models"><span class="fill"></span></button><button class="seg" type="button" data-goto="5" aria-label="Go to slide 6 of 11: Projects" title="Projects"><span class="fill"></span></button><button class="seg" type="button" data-goto="6" aria-label="Go to slide 7 of 11: Tools" title="Tools"><span class="fill"></span></button><button class="seg" type="button" data-goto="7" aria-label="Go to slide 8 of 11: Prime time" title="Prime time"><span class="fill"></span></button><button class="seg" type="button" data-goto="8" aria-label="Go to slide 9 of 11: Tokens and cost" title="Tokens and cost"><span class="fill"></span></button><button class="seg" type="button" data-goto="9" aria-label="Go to slide 10 of 11: Personality" title="Personality"><span class="fill"></span></button><button class="seg" type="button" data-goto="10" aria-label="Go to slide 11 of 11: Summary" title="Summary"><span class="fill"></span></button></nav>
     <div class="controls">
       <div id="exportNote" aria-hidden="true"></div>
       <div class="utility">
@@ -3253,238 +3181,6 @@ button{font:inherit;color:inherit}
       );
     }
 
-    function drawCoverage(ctx, S) {
-      var coverage = S.coverage || {};
-      var accent = S.accent;
-      var accent2 = S.accent2;
-      var headerY = drawHeader(ctx, 'Data coverage', 'What the logs *could tell.*', accent, accent2);
-      var top = headerY + 10;
-      var overall = coverage.overall || 'limited';
-      var overallLabel = overall === 'complete' ? 'Complete' : overall === 'partial' ? 'Partial' : 'Limited';
-      var badgeStyle =
-        overall === 'complete'
-          ? { bg: 'rgba(124,242,176,.16)', border: 'rgba(124,242,176,.45)', color: '#b9ffd6' }
-          : overall === 'partial'
-            ? { bg: 'rgba(255,184,77,.15)', border: 'rgba(255,184,77,.45)', color: '#ffd391' }
-            : { bg: 'rgba(255,93,122,.16)', border: 'rgba(255,93,122,.5)', color: '#ffc2cb' };
-      var statuses = coverage.statuses || {};
-      var summaryText = fmtInt(statuses.ok) + ' clean · ' + fmtInt(statuses.partial) + ' partial · ' + fmtInt(statuses.unsupported) + ' unsupported';
-      var expl =
-        overall === 'complete'
-          ? 'Every session in view parsed cleanly and every supported counter was recorded.'
-          : overall === 'partial'
-            ? 'Some sessions or counters are incomplete. They are labeled partial, never silently treated as zero.'
-            : 'Only a limited subset could be read. Unsupported metrics are hidden rather than fabricated.';
-
-      // measure badge
-      setFont(ctx, 900, 29, FONT);
-      var badgeW = ctx.measureText(overallLabel.toUpperCase()).width + 48;
-      var badgeH = 62;
-      var heroX = 64, heroW = 952, heroPadX = 36;
-      var textX = heroX + heroPadX + badgeW + 24;
-      var textW = heroX + heroW - heroPadX - textX;
-      setFont(ctx, 600, 26, FONT);
-      var explLines = wrapLines(ctx, expl, textW);
-      var blockH = 40 + 6 + explLines.length * 34;
-      var heroH = Math.max(152, 60 + blockH);
-      drawCard(ctx, heroX, top, heroW, heroH);
-      var badgeY = top + (heroH - badgeH) / 2;
-      drawPill(ctx, overallLabel.toUpperCase(), heroX + heroPadX, badgeY, badgeH, {
-        size: 29,
-        weight: 900,
-        padX: 24,
-        radius: 18,
-        bg: badgeStyle.bg,
-        border: badgeStyle.border,
-        color: badgeStyle.color,
-      });
-      var textTop = top + (heroH - blockH) / 2;
-      setFont(ctx, 900, 34, FONT);
-      ctx.fillStyle = '#f7f8fc';
-      ctx.fillText(summaryText, textX, textTop + 32);
-      setFont(ctx, 600, 26, FONT);
-      ctx.fillStyle = 'rgba(247,248,252,.62)';
-      for (var e = 0; e < explLines.length; e += 1) ctx.fillText(explLines[e], textX, textTop + 72 + e * 34);
-
-      // Source cards
-      var srcTop = top + heroH + 20;
-      var srcH = 216;
-      var sources = coverage.sources || {};
-      var sourceDefs = [
-        { key: 'copilotCli', title: 'GitHub Copilot CLI', x: 64 },
-        { key: 'vscode', title: 'VS Code Copilot Chat', x: 550 },
-      ];
-      for (var i = 0; i < sourceDefs.length; i += 1) {
-        var sd = sourceDefs[i];
-        var s = sources[sd.key] || { sessions: 0, ok: 0, partial: 0, unsupported: 0 };
-        var sw = 466;
-        drawCard(ctx, sd.x, srcTop, sw, srcH);
-        setFont(ctx, 800, 27, FONT);
-        ctx.fillStyle = 'rgba(247,248,252,.82)';
-        ctx.fillText(sd.title, sd.x + 32, srcTop + 52);
-        var big = fmtInt(s.sessions);
-        setTracking(ctx, '-0.04em');
-        setFont(ctx, 900, 72, FONT);
-        ctx.fillStyle = accent;
-        ctx.fillText(big, sd.x + 32, srcTop + 124);
-        var bw = ctx.measureText(big).width;
-        setTracking(ctx, '0px');
-        setFont(ctx, 700, 25, FONT);
-        ctx.fillStyle = 'rgba(247,248,252,.55)';
-        ctx.fillText('sessions', sd.x + 32 + bw + 10, srcTop + 124);
-        var meta = int(s.sessions) === 0 ? 'No sessions found in this selection.' : fmtInt(s.ok) + ' ok · ' + fmtInt(s.partial) + ' partial · ' + fmtInt(s.unsupported) + ' unsupported';
-        setFont(ctx, 600, 24, FONT);
-        ctx.fillStyle = 'rgba(247,248,252,.58)';
-        drawWrapped(ctx, meta, sd.x + 32, srcTop + 170, sw - 64, 32, 'left');
-      }
-
-      // Metrics card
-      var metricsTop = srcTop + srcH + 26;
-      var metricDefs = [
-        ['input', 'Input tokens'],
-        ['output', 'Output tokens'],
-        ['cacheRead', 'Cache reads'],
-        ['cacheWrite', 'Cache writes'],
-        ['reasoning', 'Reasoning tokens'],
-        ['requestCount', 'Requests'],
-      ];
-      var metrics = coverage.metrics || {};
-      var metricsH = 312;
-      drawCard(ctx, 64, metricsTop, 952, metricsH);
-      setFont(ctx, 800, 30, FONT);
-      ctx.fillStyle = '#f7f8fc';
-      ctx.fillText('Metric coverage', 64 + 34, metricsTop + 55);
-      setFont(ctx, 600, 23, FONT);
-      ctx.fillStyle = 'rgba(247,248,252,.5)';
-      ctx.textAlign = 'right';
-      ctx.fillText('sessions recording each field', 64 + 952 - 34, metricsTop + 55);
-      ctx.textAlign = 'left';
-      var gridTop = metricsTop + 84;
-      var colW = 430, itemH = 58, colGap = 24, rowGap = 14;
-      for (var mi = 0; mi < metricDefs.length; mi += 1) {
-        var def = metricDefs[mi];
-        var m = metrics[def[0]] || { availability: 'unavailable', recordedBy: 0, partialBy: 0, missingBy: 0, sessions: 0 };
-        var avail = m.availability || 'unavailable';
-        var detail = int(m.sessions) > 0 ? avail + ' · ' + fmtInt(m.recordedBy) + '/' + fmtInt(m.sessions) : avail;
-        var colIdx = mi % 2, rowIdx = Math.floor(mi / 2);
-        var ix = 98 + colIdx * (colW + colGap);
-        var iy = gridTop + rowIdx * (itemH + rowGap);
-        fillRound(ctx, ix, iy, colW, itemH, 18, 'rgba(255,255,255,.05)');
-        strokeRound(ctx, ix + 0.5, iy + 0.5, colW - 1, itemH - 1, 18, 'rgba(255,255,255,.09)', 1);
-        setFont(ctx, 800, 25, FONT);
-        ctx.fillStyle = 'rgba(247,248,252,.88)';
-        ctx.fillText(def[1], ix + 20, iy + 36);
-        setFont(ctx, 800, 21, FONT);
-        setTracking(ctx, '1.05px');
-        ctx.fillStyle = avail === 'available' ? '#b9ffd6' : avail === 'partial' ? '#ffd391' : 'rgba(247,248,252,.42)';
-        ctx.textAlign = 'right';
-        ctx.fillText(detail.toUpperCase(), ix + colW - 20, iy + 36);
-        ctx.textAlign = 'left';
-        setTracking(ctx, '0px');
-      }
-
-      // Warnings card
-      var warnings = list(coverage.warnings);
-      var cursorBottom = metricsTop + metricsH;
-      if (warnings.length > 0) {
-        var warnTop = cursorBottom + 26;
-        var shown = warnings.slice(0, 8);
-        var extra = warnings.length - shown.length;
-        var chipTexts = shown.map(String);
-        if (extra > 0) chipTexts.push('+' + fmtInt(extra) + ' more — run --diagnose');
-        var innerW = 952 - 64;
-        setFont(ctx, 600, 21, MONO);
-        var chips = [];
-        for (var ci = 0; ci < chipTexts.length; ci += 1) {
-          setFont(ctx, 600, 21, MONO);
-          chips.push({ text: chipTexts[ci], width: ctx.measureText(chipTexts[ci]).width + 32 });
-        }
-        var chipH = 44, chipGap = 10;
-        var rows = [];
-        var cur = [];
-        var curW = 0;
-        for (var cj = 0; cj < chips.length; cj += 1) {
-          var chip = chips[cj];
-          if (curW > 0 && curW + chipGap + chip.width > innerW) {
-            rows.push(cur);
-            cur = [];
-            curW = 0;
-          }
-          cur.push(chip);
-          curW += (cur.length > 1 ? chipGap : 0) + chip.width;
-        }
-        if (cur.length) rows.push(cur);
-        var warnH = 24 + 36 + 14 + rows.length * chipH + Math.max(0, rows.length - 1) * chipGap + 24;
-        drawCard(ctx, 64, warnTop, 952, warnH, { radius: 36 });
-        setFont(ctx, 800, 30, FONT);
-        ctx.fillStyle = '#f7f8fc';
-        ctx.fillText('Parser notes', 64 + 32, warnTop + 24 + 27);
-        setFont(ctx, 600, 23, FONT);
-        ctx.fillStyle = 'rgba(247,248,252,.5)';
-        ctx.textAlign = 'right';
-        ctx.fillText(fmtInt(warnings.length) + ' unique warning' + (warnings.length === 1 ? '' : 's'), 64 + 952 - 32, warnTop + 24 + 27);
-        ctx.textAlign = 'left';
-        var chipsTop = warnTop + 74;
-        for (var r = 0; r < rows.length; r += 1) {
-          var cx = 64 + 32;
-          var cy = chipsTop + r * (chipH + chipGap);
-          for (var ck = 0; ck < rows[r].length; ck += 1) {
-            var chp = rows[r][ck];
-            fillRound(ctx, cx, cy, chp.width, chipH, 12, 'rgba(255,184,77,.11)');
-            strokeRound(ctx, cx + 0.5, cy + 0.5, chp.width - 1, chipH - 1, 12, 'rgba(255,184,77,.3)', 1);
-            setFont(ctx, 600, 21, MONO);
-            ctx.fillStyle = '#ffe0ae';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(chp.text, cx + 16, cy + chipH / 2 + 1);
-            ctx.textBaseline = 'alphabetic';
-            cx += chp.width + chipGap;
-          }
-        }
-        cursorBottom = warnTop + warnH;
-      }
-
-      // filters note, hash line, final note
-      var filters = coverage.filters || {};
-      var bits = [];
-      if (int(filters.sourceExcluded) > 0) bits.push(fmtInt(filters.sourceExcluded) + ' from other sources');
-      if (int(filters.yearExcluded) > 0) bits.push(fmtInt(filters.yearExcluded) + ' outside ' + S.yearLabel);
-      if (int(filters.undatedExcluded) > 0) bits.push(fmtInt(filters.undatedExcluded) + ' undated');
-      var yNote = cursorBottom + 26 + 20;
-      if (bits.length > 0) {
-        setFont(ctx, 500, 25, FONT);
-        ctx.fillStyle = 'rgba(247,248,252,.55)';
-        var afterFilter = drawWrapped(ctx, 'Excluded by filters: ' + bits.join(' · ') + '.', 64, yNote, 952, 34, 'left');
-        yNote = afterFilter + 10;
-      }
-      var fps = list(coverage.schemaFingerprints);
-      var hashText =
-        'Schema fingerprints observed (' + fmtInt(fps.length) + '): ' +
-        (fps.length > 0
-          ? fps
-              .map(function (fp) {
-                return String(fp).slice(0, 28) + '…';
-              })
-              .join(' · ')
-          : 'none') +
-        ' — run --diagnose to inspect formats without exposing content.';
-      setFont(ctx, 600, 21, MONO);
-      ctx.fillStyle = 'rgba(247,248,252,.42)';
-      var hashLines = wrapLines(ctx, hashText, 952);
-      for (var hl = 0; hl < hashLines.length; hl += 1) ctx.fillText(hashLines[hl], 64, yNote + 16 + hl * 28);
-      yNote = yNote + 16 + hashLines.length * 28 + 12;
-      setFont(ctx, 500, 25, FONT);
-      ctx.fillStyle = 'rgba(247,248,252,.55)';
-      drawWrapped(
-        ctx,
-        'Corrupt or newer-format sessions degrade on their own; they never stop the rest of the story. When filing a schema-drift issue, share only the fingerprint from --diagnose.',
-        64,
-        yNote,
-        952,
-        34,
-        'left'
-      );
-    }
-
     var SLIDE_STYLE = {
       intro: { accent: '#b8ff3d', accent2: '#7c5cff' },
       volume: { accent: '#5cf2d6', accent2: '#4f7dff' },
@@ -3497,7 +3193,6 @@ button{font:inherit;color:inherit}
       tokens: { accent: '#7cf2b0', accent2: '#4f9dff' },
       personality: { accent: '#ff9f6b', accent2: '#c17cff' },
       summary: { accent: '#b8ff3d', accent2: '#7c5cff' },
-      coverage: { accent: '#a0b4ff', accent2: '#5cf2d6' },
     };
     function stateFor(slideEl) {
       var a = data || {};
@@ -3532,7 +3227,6 @@ button{font:inherit;color:inherit}
       if (id === 'tokens') return drawTokens(ctx, S);
       if (id === 'personality') return drawPersonalityFull(ctx, S);
       if (id === 'summary') return drawSummary(ctx, S);
-      if (id === 'coverage') return drawCoverage(ctx, S);
     }
     function renderSlideToCanvas(index) {
       var idx = typeof index === 'number' && Number.isFinite(index) ? Math.floor(index) : current;

@@ -18,7 +18,7 @@ export const STORY_CSP = [
   "form-action 'none'",
 ].join('; ');
 
-export const SLIDE_IDS = ['intro', 'volume', 'activity', 'records', 'models', 'projects', 'tools', 'peak', 'tokens', 'personality', 'summary', 'coverage'];
+export const SLIDE_IDS = ['intro', 'volume', 'activity', 'records', 'models', 'projects', 'tools', 'peak', 'tokens', 'personality', 'summary'];
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -34,7 +34,6 @@ const SLIDE_LABELS = {
   tokens: 'Tokens and cost',
   personality: 'Personality',
   summary: 'Summary',
-  coverage: 'Data coverage',
 };
 const SOURCE_LABELS = { 'copilot-cli': 'Copilot CLI', vscode: 'VS Code' };
 
@@ -723,81 +722,12 @@ function summarySlide(aggregate, state) {
     </div>`;
 }
 
-function coverageSlide(aggregate, state) {
-  const { coverage, yearLabel } = state;
-  const overall = coverage.overall || 'limited';
-  const overallLabel = overall === 'complete' ? 'Complete' : overall === 'partial' ? 'Partial' : 'Limited';
-  const statuses = coverage.statuses || {};
-  const sources = coverage.sources || {};
-  const metrics = coverage.metrics || {};
-  const metricDefs = [
-    ['input', 'Input tokens'],
-    ['output', 'Output tokens'],
-    ['cacheRead', 'Cache reads'],
-    ['cacheWrite', 'Cache writes'],
-    ['reasoning', 'Reasoning tokens'],
-    ['requestCount', 'Requests'],
-  ];
-  const metricRows = metricDefs
-    .map(([key, label], i) => {
-      const m = metrics[key] || { availability: 'unavailable', recordedBy: 0, partialBy: 0, missingBy: 0, sessions: 0 };
-      const avail = m.availability || 'unavailable';
-      const detail = int(m.sessions) > 0 ? `${avail} · ${formatInt(m.recordedBy)}/${formatInt(m.sessions)}` : avail;
-      const title = `${formatInt(m.recordedBy)} recorded, ${formatInt(m.partialBy)} partial, ${formatInt(m.missingBy)} missing of ${formatInt(m.sessions)} sessions`;
-      return `<div class="metric-item ${reveal(3)}" style="--i:${4 + Math.min(i, 4)}" title="${esc(title)}"><span class="metric-name">${esc(label)}</span><span class="metric-state ${esc(avail)}">${esc(detail)}</span></div>`;
-    })
-    .join('');
-  const warnings = list(coverage.warnings);
-  const shownWarnings = warnings.slice(0, 8);
-  const moreWarnings = warnings.length - shownWarnings.length;
-  const filtering = coverage.filters || {};
-  const filterBits = [];
-  if (int(filtering.sourceExcluded) > 0) filterBits.push(`${formatInt(filtering.sourceExcluded)} from other sources`);
-  if (int(filtering.yearExcluded) > 0) filterBits.push(`${formatInt(filtering.yearExcluded)} outside ${yearLabel}`);
-  if (int(filtering.undatedExcluded) > 0) filterBits.push(`${formatInt(filtering.undatedExcluded)} undated`);
-  const fingerprints = list(coverage.schemaFingerprints);
-  const sourceRow = (key, title) => {
-    const s = sources[key] || { sessions: 0, ok: 0, partial: 0, unsupported: 0 };
-    return `<div class="card cov-source ${reveal(3)}" style="--i:4">
-        <div class="cov-source-title">${title}</div>
-        <div class="cov-source-big" data-fit>${formatInt(s.sessions)}<small>sessions</small></div>
-        <div class="cov-source-meta">${int(s.sessions) === 0 ? 'No sessions found in this selection.' : `${formatInt(s.ok)} ok · ${formatInt(s.partial)} partial · ${formatInt(s.unsupported)} unsupported`}</div>
-      </div>`;
-  };
-  return `<div class="content">
-      ${eyebrow(null, 'Data coverage')}
-      <h2 class="h2 ${reveal(1)}" ${rvAttr(1)}>What the logs <span class="txt-accent">could tell.</span></h2>
-      <div class="card coverage-hero ${reveal(2)}" ${rvAttr(2)}>
-        <div class="coverage-badge ${esc(overall)}">${overallLabel}</div>
-        <div class="coverage-hero-text">
-          <b>${formatInt(statuses.ok)} clean · ${formatInt(statuses.partial)} partial · ${formatInt(statuses.unsupported)} unsupported</b>
-          <span>${overall === 'complete' ? 'Every session in view parsed cleanly and every supported counter was recorded.' : overall === 'partial' ? 'Some sessions or counters are incomplete. They are labeled partial, never silently treated as zero.' : 'Only a limited subset could be read. Unsupported metrics are hidden rather than fabricated.'}</span>
-        </div>
-      </div>
-      <div class="coverage-sources">
-        ${sourceRow('copilotCli', 'GitHub Copilot CLI')}
-        ${sourceRow('vscode', 'VS Code Copilot Chat')}
-      </div>
-      <div class="card metrics-card ${reveal(4)}" ${rvAttr(4)}>
-        <div class="card-head"><span>Metric coverage</span><span class="muted">sessions recording each field</span></div>
-        <div class="metric-grid">${metricRows}</div>
-      </div>
-      ${warnings.length > 0 ? `<div class="card warn-card ${reveal(5)}" ${rvAttr(5)}>
-          <div class="card-head"><span>Parser notes</span><span class="muted">${formatInt(warnings.length)} unique warning${warnings.length === 1 ? '' : 's'}</span></div>
-          <div class="warn-list">${shownWarnings.map((w) => `<span class="warn-chip">${esc(w)}</span>`).join('')}${moreWarnings > 0 ? `<span class="warn-chip">+${formatInt(moreWarnings)} more — run --diagnose</span>` : ''}</div>
-        </div>` : ''}
-      ${filterBits.length > 0 ? `<p class="note-line ${reveal(5)}" ${rvAttr(5)}>Excluded by filters: ${esc(filterBits.join(' · '))}.</p>` : ''}
-      <div class="hash-line ${reveal(5)}" ${rvAttr(6)}>Schema fingerprints observed (${formatInt(fingerprints.length)}): ${fingerprints.length > 0 ? fingerprints.map((fp) => `<span title="${esc(fp)}">${esc(String(fp).slice(0, 28))}…</span>`).join(' · ') : 'none'} — run --diagnose to inspect formats without exposing content.</div>
-      <p class="note-line ${reveal(5)}" ${rvAttr(6)}>Corrupt or newer-format sessions degrade on their own; they never stop the rest of the story. When filing a schema-drift issue, share only the fingerprint from --diagnose.</p>
-    </div>`;
-}
-
 // ---------- descriptors / renderer ----------
 
 export function buildSlideList(aggregate) {
   const a = aggregate || {};
   const activity = a.activity || {};
-  const coverage = a.coverage || { showSlide: false };
+  const coverage = a.coverage || {};
   const tokenSlide = a.tokenSlide || { supported: false, fields: [], costSupported: false };
   const state = {
     aggregate: a,
@@ -828,9 +758,6 @@ export function buildSlideList(aggregate) {
     { id: 'personality', accent: '#ff9f6b', accent2: '#c17cff', render: () => personalitySlide(a, state) },
     { id: 'summary', accent: '#b8ff3d', accent2: '#7c5cff', render: () => summarySlide(a, state) }
   );
-  if (coverage && coverage.showSlide) {
-    defs.push({ id: 'coverage', accent: '#a0b4ff', accent2: '#5cf2d6', render: () => coverageSlide(a, state) });
-  }
   state.tokensStepNo = 8;
   state.personalityStepNo = defs.some((d) => d.id === 'tokens') ? 9 : 8;
   return defs.map((d) => ({

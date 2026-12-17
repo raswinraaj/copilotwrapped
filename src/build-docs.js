@@ -156,7 +156,7 @@ function buildAboutHtml() {
 
   <section>
     <h2>What it is</h2>
-    <p><strong>Copilot Wrapped</strong> reads your local GitHub Copilot CLI and VS Code Copilot chat session logs and renders them as a single, self-contained animated HTML story: 12 slides covering volume, activity, records, models, projects, tools, prime time, tokens, personality, and more.</p>
+    <p><strong>Copilot Wrapped</strong> reads your local GitHub Copilot CLI and VS Code Copilot chat session logs and renders them as a single, self-contained animated HTML story: slides covering volume, activity, records, models, projects, tools, prime time, tokens (only when the data is trustworthy), personality, and a summary.</p>
     <ul>
       <li>One HTML file — open it straight from disk (<code>file://</code>) in any modern browser.</li>
       <li>Every slide exports as a <strong>1080×1920 PNG</strong> for sharing.</li>

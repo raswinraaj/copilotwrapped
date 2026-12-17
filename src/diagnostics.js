@@ -129,7 +129,6 @@ function summarizeMetrics(aggregate) {
   }
   return {
     overall: aggregate?.coverage?.overall || 'limited',
-    showCoverageSlide: Boolean(aggregate?.coverage?.showSlide),
     fields,
     tokenSlideSupported: Boolean(aggregate?.tokenSlide?.supported),
     tokenFields: Array.isArray(aggregate?.tokenSlide?.fields) ? aggregate.tokenSlide.fields : [],
@@ -253,7 +252,7 @@ export function formatDiagnostics(report) {
   formatSourceLines(lines, 'VS Code Copilot Chat', report.sources.vscode);
   lines.push('');
   lines.push('METRIC COVERAGE');
-  lines.push(`  overall: ${report.metricCoverage.overall}; coverage slide shown: ${report.metricCoverage.showCoverageSlide ? 'yes' : 'no'}`);
+  lines.push(`  overall: ${report.metricCoverage.overall}`);
   for (const [field, m] of Object.entries(report.metricCoverage.fields)) {
     lines.push(`  ${field}: availability=${m.availability}, value=${m.value === null ? 'not recorded' : m.value}, recordedBy=${m.recordedBy ?? 'n/a'}, partialBy=${m.partialBy ?? 'n/a'}, missingBy=${m.missingBy ?? 'n/a'}`);
   }

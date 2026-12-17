@@ -2,7 +2,7 @@
 
 Your year with GitHub Copilot, wrapped. `copilot-wrapped` reads **local** GitHub Copilot CLI sessions (`~/.copilot/session-state/…/events.jsonl`) and **local** VS Code Copilot chat sessions (chat snapshots and mutation logs under your VS Code user-data directories), then writes one **self-contained, animated, Spotify-Wrapped-style HTML story**. It is entirely **local and offline**: zero runtime dependencies, zero network requests at runtime, source files are only ever read. The concept is inspired by [claudewrapped](https://github.com/musfaa/claudewrapped); this is an independent implementation and copies no assets, trademarks, or code from that project.
 
-The generated story is a single HTML file you can open in any browser, keep, or share. It includes slides for session volume, activity calendar, records, models, projects, tools, your peak moment, token usage (only when data is trustworthy), a personality summary, and a coverage slide that honestly reports which metrics were actually recorded. Navigation works with arrow keys; `P` pauses, `S` shares, and any slide can be exported as a 1080×1920 PNG.
+The generated story is a single HTML file you can open in any browser, keep, or share. It includes slides for session volume, activity calendar, records, models, projects, tools, your peak moment, token usage (only when data is trustworthy), and a personality summary. Navigation works with arrow keys; `P` pauses, `S` shares, and any slide can be exported as a 1080×1920 PNG.
 
 ## Requirements
 
@@ -169,7 +169,7 @@ For each root, the scanner reads:
 ## Limitations & known caveats
 
 - **Cumulative usage counters are handled conservatively.** Copilot CLI `session.usage_checkpoint` events carry cumulative token counts. They are converted with validated monotonic deltas; a counter reset or an ambiguous baseline (e.g. a changed session start time) marks the metric `partial` rather than fabricating a delta. Per-call usage records are preferred when present; cumulative checkpoints are the fallback.
-- **Missing metrics are never silently zero.** Every usage metric carries an availability of `available`, `partial`, or `unavailable`. The coverage slide and `--diagnose` report exactly which metrics were recorded, by how many sessions, and which are missing.
+- **Missing metrics are never silently zero.** Every usage metric carries an availability of `available`, `partial`, or `unavailable`. `--diagnose` reports exactly which metrics were recorded, by how many sessions, and which are missing.
 - **Corruption degrades per session, not per run.** An unsupported, malformed, or truncated session file is skipped or marked `partial`/`unsupported` with a warning; the rest of the run continues.
 - **The cost slide appears only when it can be trusted.** It requires (1) a validated, versioned local price table — from `COPILOT_WRAPPED_PRICES` or `<ledger dir>/prices.json` — (2) a price entry for every model observed in the period, (3) all models sharing the same input/output rates (aggregated tokens are not split per model), and (4) input *and* output token metrics marked `available`. No prices are bundled or fetched; when any condition fails, no cost is shown (never an estimated zero).
 - **Duplicate sessions are deduplicated.** The same session found in multiple roots (for example a JSON snapshot plus its JSONL mutation log) is deduplicated by strong identity (source + session ID), with a successfully replayed JSONL mutation log preferred over a legacy snapshot.

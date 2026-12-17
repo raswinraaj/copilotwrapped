@@ -615,7 +615,7 @@ export function aggregateSessions(sessionsInput, options = {}) {
     synthetic,
     syntheticLabel: synthetic ? 'Synthetic demo data — not real activity' : null,
     privacyPrivate,
-    name: name || 'You',
+    name: name || null,
     totals: {
       sessions: totals.sessions,
       turns: totals.turns,
