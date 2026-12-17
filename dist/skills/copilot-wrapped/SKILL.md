@@ -1,7 +1,7 @@
 ---
 name: copilot-wrapped
 description: "Generate a Spotify-Wrapped-style, self-contained animated HTML 'year in review' story from the user's LOCAL GitHub Copilot CLI and VS Code Copilot chat sessions. Use when the user asks for a Copilot Wrapped, a year/activity retrospective, or to summarize their Copilot usage from local session data. Fully offline and read-only; it never uploads, edits, or moves session data."
-argument-hint: "[YEAR] [flags]  e.g. 2026 --private"
+argument-hint: "[YEAR] [flags]  e.g. 2026"
 ---
 
 # Copilot Wrapped
@@ -50,6 +50,11 @@ checkout. Do not fabricate a run when the tool cannot be located.
 | Custom output path | `copilot-wrapped --out story.html` |
 | Extra data roots | repeat `--copilot-dir` / `--vscode-user-data` |
 
+By default the story shows the user's real project folder names so they can
+recognize their own work. `--private` is an explicit opt-in: it replaces names
+with Project A/B/C aliases for share-safe output. Do not add `--private` unless
+the user asks for anonymized output.
+
 Default output is `~/copilot-wrapped-<year>.html`; it opens in a browser unless
 `--no-open` is passed. Report the output path back to the user.
 
@@ -61,8 +66,10 @@ Default output is `~/copilot-wrapped-<year>.html`; it opens in a browser unless
 - Everything runs offline. No uploads, analytics, CDNs, or network requests.
 - Generated HTML/JSON contains aggregates only — never raw prompts, responses,
   tool arguments/outputs, or code.
-- For anything shareable, prefer `--private` (projects become Project A/B/C); the
-  share card never includes project names or absolute paths.
+- It is the user's own data on their own machine: keep real project folder
+  names visible by default. `--private` is opt-in for share-safe output only —
+  projects become Project A/B/C and the share card never includes project names
+  or absolute paths.
 - To answer "what data did you find?" use `--diagnose` (roots, counts, formats,
   metric coverage) — it prints no conversation content.
 
