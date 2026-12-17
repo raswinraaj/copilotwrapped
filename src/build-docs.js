@@ -156,7 +156,7 @@ function buildAboutHtml() {
 
   <section>
     <h2>What it is</h2>
-    <p><strong>Copilot Wrapped</strong> reads your local GitHub Copilot CLI and VS Code Copilot chat session logs and renders them as a single, self-contained animated HTML story: slides covering volume, activity, records, models, projects, tools, prime time, tokens (only when the data is trustworthy), personality, and a summary.</p>
+    <p><strong>Copilot Wrapped</strong> reads your local GitHub Copilot CLI and VS Code Copilot chat session logs and renders them as a single, self-contained animated HTML story: slides covering volume, activity, records, models, projects, tools, prime time, tokens (only when the data is trustworthy), origin story, growth, model journey, focus, personality, and a summary.</p>
     <ul>
       <li>One HTML file — open it straight from disk (<code>file://</code>) in any modern browser.</li>
       <li>Every slide exports as a <strong>1080×1920 PNG</strong> for sharing.</li>
@@ -189,7 +189,7 @@ node bin/copilot-wrapped 2026 --private --no-open
 
 # Regenerate these documentation pages
 npm run docs</code></pre>
-    <p class="muted">Or install it as a CLI (<code>npm install -g .</code>) and run <code>copilot-wrapped</code> from anywhere. Use <code>--help</code> for the full flag list, and <code>--diagnose</code> to see where local sessions were discovered.</p>
+    <p class="muted">Quick try without installing (Node 18+ and git): <code>npx -y github:raswinraaj/copilotwrapped</code> for this year, or add <code>--all</code> for all time. To install it globally: <code>npm install -g github:raswinraaj/copilotwrapped</code>, then run <code>copilot-wrapped</code> from anywhere. Use <code>--help</code> for the full flag list, and <code>--diagnose</code> to see where local sessions were discovered.</p>
   </section>
 
   <p><a class="cta" href="index.html">Open the synthetic demo story →</a></p>

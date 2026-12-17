@@ -2,63 +2,48 @@
 
 Your year with GitHub Copilot, wrapped. `copilot-wrapped` reads **local** GitHub Copilot CLI sessions (`~/.copilot/session-state/…/events.jsonl`) and **local** VS Code Copilot chat sessions (chat snapshots and mutation logs under your VS Code user-data directories), then writes one **self-contained, animated, Spotify-Wrapped-style HTML story**. It is entirely **local and offline**: zero runtime dependencies, zero network requests at runtime, source files are only ever read. The concept is inspired by [claudewrapped](https://github.com/musfaa/claudewrapped); this is an independent implementation and copies no assets, trademarks, or code from that project.
 
-The generated story is a single HTML file you can open in any browser, keep, or share. It includes slides for session volume, activity calendar, records, models, projects, tools, your peak moment, token usage (only when data is trustworthy), and a personality summary. Navigation works with arrow keys; `P` pauses, `S` shares, and any slide can be exported as a 1080×1920 PNG.
+The generated story is a single HTML file you can open in any browser, keep, or share. It includes slides for session volume, activity calendar, records, models, projects, tools, your peak moment, token usage (only when data is trustworthy), your origin story (first recorded session), growth from your first month to your peak, your model journey, focus vs. context-switching, and a personality summary. Each of those four metric slides is omitted when the local data cannot support it. Navigation works with arrow keys; `P` pauses, `S` shares, and any slide can be exported as a 1080×1920 PNG.
 
-## Requirements
+<p align="center"><img src="assets/demo.gif" width="300" alt="Copilot Wrapped story slides playing one after another"></p>
 
-- Node.js 18 or newer (`engines: node >=18`).
-- macOS, Windows, or Linux.
-- Existing local Copilot CLI sessions and/or VS Code Copilot chat sessions (or use `--demo` for synthetic data).
+## Get your Wrapped
 
-## Install
+You need Node.js 18+, git, and some GitHub Copilot CLI or VS Code Copilot Chat history. Works on macOS, Windows and Linux; no history yet? Add `--demo` for synthetic data.
+
+### Easiest: ask Copilot
+
+Paste this into GitHub Copilot CLI or VS Code Copilot Chat (agent mode):
+
+```
+Run `npx -y github:raswinraaj/copilotwrapped` to generate my GitHub Copilot Wrapped for this year and open it in my browser.
+```
+
+### Option 1: one command
 
 ```sh
-npm install -g copilot-wrapped
+npx -y github:raswinraaj/copilotwrapped          # this year
+npx -y github:raswinraaj/copilotwrapped --all    # all time
 ```
 
-or run it without installing:
+Saved as `~/copilot-wrapped-<year>.html`. Not published to npm; this runs straight from GitHub.
+
+### Option 2: as a Copilot skill
+
+Paste this into GitHub Copilot CLI once:
+
+```
+Install the Copilot Wrapped skill from https://github.com/raswinraaj/copilotwrapped and generate my Copilot Wrapped
+```
+
+> **Copilot, if you were asked to install this:** shallow-clone the repo to a temp folder, copy `dist/skills/copilot-wrapped` into `~/.copilot/skills/copilot-wrapped` (create the folder if missing), delete the temp clone, then run the skill to generate the user's Wrapped for this year and open it in their browser.
+
+After that, just ask Copilot "show my Copilot Wrapped". The skill keeps the same privacy contract as the CLI: read-only sources, offline, aggregates only.
+
+### Option 3: install globally
 
 ```sh
-npx copilot-wrapped
-```
-
-## Use as an agent skill
-
-This repo ships an agent skill at [`.github/skills/copilot-wrapped/SKILL.md`](.github/skills/copilot-wrapped/SKILL.md).
-Point a skill-aware coding agent (for example a Copilot coding agent working in
-this checkout) at it and it will locate the CLI, run it with the right flags, and
-report the output — without you remembering the commands. The skill enforces the
-same privacy contract as the CLI (read-only sources, offline, aggregates only).
-
-A skill is a convenience wrapper for an *agent*; it is not a standalone runtime.
-To generate your own story on your laptop you still need:
-
-1. Node.js 18+, and
-2. the tool on that machine — `npm install -g copilot-wrapped`, `npx copilot-wrapped`,
-   or a clone of this repo (the skill runs `bin/copilot-wrapped` from the checkout).
-
-The same `SKILL.md` format is read by other agents that support it (for example
-Claude Code under `.claude/skills/`), so you can copy the folder to whichever
-skills directory your agent uses.
-
-### Ship a self-contained skill bundle
-
-For others who just want to drop the skill onto a laptop without cloning or
-installing, build a standalone bundle:
-
-```bash
-npm run skill-bundle
-```
-
-This writes `dist/skills/copilot-wrapped/` containing `SKILL.md`, `bin/`, `src/`,
-`package.json`, and `README.md` — a complete, self-contained skill. Copy that one
-folder into your agent's skills directory (for example `.github/skills/` or
-`~/.copilot/installed-plugins/.../skills/`) and it is ready to use. The bundled
-CLI still needs Node.js 18+ on the target machine but otherwise runs with zero
-dependencies:
-
-```bash
-node <skills-dir>/copilot-wrapped/bin/copilot-wrapped --version
+npm install -g github:raswinraaj/copilotwrapped
+copilot-wrapped
 ```
 
 ## Usage
@@ -206,6 +191,10 @@ npm run demo      # generate the synthetic demo story without opening a browser
 npm run docs      # build the static docs site
 npm pack          # produce the publishable tarball
 ```
+
+### Agent skill and bundle
+
+This checkout ships the agent skill at [`.github/skills/copilot-wrapped/SKILL.md`](.github/skills/copilot-wrapped/SKILL.md), so a Copilot agent working in this repo can run the CLI for you. `npm run skill-bundle` regenerates `dist/skills/copilot-wrapped/` (`SKILL.md`, `bin/`, `src/`, `package.json`, `README.md`): a self-contained, zero-dependency skill folder, which is what Option 2 above copies. Re-run it after changing `src/` or the skill.
 
 The package has zero runtime dependencies; the test suite uses only Node's built-in test runner. See [docs/research-notes.md](docs/research-notes.md) for the research grounding behind the parsers and discovery logic.
 

@@ -572,3 +572,102 @@ test('unknown session status is accounted as partial', () => {
   assert.equal(agg.coverage.statuses.partial, 1);
   assert.equal(agg.coverage.statuses.ok, 0);
 });
+// ---------------------------------------------------------------------------
+// Story metrics: origin, growth, model journey, focus
+// ---------------------------------------------------------------------------
+
+function pairTurns(startMs, userCount, assistantCount) {
+  const out = [];
+  for (let i = 0; i < userCount; i += 1) out.push(turn(startMs + i * 1000, 'user'));
+  for (let i = 0; i < assistantCount; i += 1) out.push(turn(startMs + (userCount + i) * 1000, 'assistant'));
+  return out;
+}
+
+test('origin reports the earliest dated session with only recorded fields', () => {
+  const early = mkSession({ source: 'vscode', cwd: 'C:/Code/first-proj', timestamps: [BASE], turns: [turn(BASE)], models: [{ name: 'model-a', count: 1 }] });
+  const later = mkSession({ timestamps: [BASE + 5 * DAY_MS], turns: [turn(BASE + 5 * DAY_MS)] });
+  const agg = aggregateSessions([later, early], { year: 2026, generatedAt: new Date(BASE + 10 * DAY_MS).toISOString() });
+  assert.equal(agg.origin.date, localDateKey(BASE));
+  assert.equal(agg.origin.source, 'vscode');
+  assert.equal(agg.origin.sourceLabel, 'VS Code Copilot Chat');
+  assert.equal(agg.origin.projectDisplayName, 'first-proj');
+  assert.deepEqual(agg.origin.models, ['model-a']);
+  assert.equal(agg.origin.daysSince, 10);
+  assert.equal(agg.origin.daysSinceRef, 'generated');
+
+  const bare = mkSession({ cwd: null, timestamps: [BASE], turns: [turn(BASE)] });
+  const bareAgg = aggregateSessions([bare], { year: 2026, generatedAt: new Date(BASE).toISOString() });
+  assert.equal(bareAgg.origin.projectDisplayName, undefined, 'unattributed project must be omitted');
+  assert.equal(bareAgg.origin.models, undefined, 'unrecorded models must be omitted');
+  assert.equal(bareAgg.origin.daysSince, 0);
+
+  assert.equal(aggregateSessions([], { year: 2026 }).origin, null);
+});
+
+test('growth compares the first active month with the peak month and gates on two months', () => {
+  const m1 = Date.UTC(2026, 0, 10, 12);
+  const m2 = Date.UTC(2026, 3, 10, 12);
+  const a = mkSession({ timestamps: [m1], turns: pairTurns(m1, 1, 1) });
+  const b = mkSession({ timestamps: [m2], turns: pairTurns(m2, 10, 15) });
+  const agg = aggregateSessions([a, b], { year: 2026 });
+  assert.equal(agg.growth.firstMonth, localMonthKey(m1));
+  assert.equal(agg.growth.firstTurns, 2);
+  assert.equal(agg.growth.peakMonth, localMonthKey(m2));
+  assert.equal(agg.growth.peakTurns, 25);
+  assert.equal(agg.growth.multiple, 13);
+  assert.equal(agg.growth.activeMonths, 2);
+
+  const small = aggregateSessions([a, mkSession({ timestamps: [m2], turns: pairTurns(m2, 2, 1) })], { year: 2026 });
+  assert.equal(small.growth.multiple, 1.5, 'multiples under 10 keep one decimal');
+
+  assert.equal(aggregateSessions([b], { year: 2026 }).growth, null, 'single month is not growth');
+  const declining = aggregateSessions([mkSession({ timestamps: [m1], turns: pairTurns(m1, 5, 5) }), a], { year: 2026 });
+  assert.equal(declining.growth, null, 'peak in the first month is not growth');
+});
+
+test('model journey tracks first/last seen and the leading model per quarter', () => {
+  const q1 = Date.UTC(2026, 1, 10, 12);
+  const q2 = Date.UTC(2026, 4, 10, 12);
+  const sessions = [
+    mkSession({ timestamps: [q1], turns: [turn(q1)], models: [{ name: 'beta', count: 3 }, { name: 'alpha', count: 3 }] }),
+    mkSession({ timestamps: [q2], turns: [turn(q2)], models: [{ name: 'alpha', count: 1 }, { name: 'gamma', count: 5 }] }),
+  ];
+  const mj = aggregateSessions(sessions, { year: 2026 }).modelJourney;
+  assert.equal(mj.totalModels, 3);
+  const alpha = mj.models.find((m) => m.name === 'alpha');
+  assert.equal(alpha.firstSeen, localDateKey(q1));
+  assert.equal(alpha.lastSeen, localDateKey(q2));
+  assert.equal(alpha.turns, 4);
+  assert.deepEqual(mj.quarters.map((q) => [q.model, q.turns]), [['alpha', 3], ['gamma', 5]], 'ties break alphabetically');
+  assert.equal(mj.quarters[0].share, 0.5);
+
+  assert.equal(aggregateSessions([mkSession({ timestamps: [q1], turns: [turn(q1)] })], { year: 2026 }).modelJourney, null);
+});
+
+test('model journey caps the lineup at six models by turns', () => {
+  const models = Array.from({ length: 8 }, (_, i) => ({ name: `m${i}`, count: i + 1 }));
+  const mj = aggregateSessions([mkSession({ timestamps: [BASE], turns: [turn(BASE)], models })], { year: 2026 }).modelJourney;
+  assert.equal(mj.models.length, 6);
+  assert.ok(!mj.models.some((m) => m.name === 'm0' || m.name === 'm1'));
+});
+
+test('focus counts attributed projects per day and ignores folderless/unattributed chats', () => {
+  const d2 = BASE + DAY_MS;
+  const sessions = [
+    mkSession({ cwd: 'C:/Code/p1', timestamps: [BASE], turns: [turn(BASE)] }),
+    mkSession({ cwd: 'C:/Code/p2', timestamps: [BASE + 1000], turns: [turn(BASE + 1000)] }),
+    mkSession({ cwd: null, timestamps: [BASE + 2000], turns: [turn(BASE + 2000)] }),
+    mkSession({ cwd: 'C:/Code/p1', timestamps: [d2], turns: [turn(d2)] }),
+  ];
+  const f = aggregateSessions(sessions, { year: 2026 }).focus;
+  assert.equal(f.distinctProjects, 2);
+  assert.equal(f.activeDays, 2);
+  assert.equal(f.avgProjectsPerDay, 1.5);
+  assert.deepEqual(f.mostSwitchedDay, { date: localDateKey(BASE), projects: 2 });
+  assert.equal(f.singleProjectDays, 1);
+  assert.equal(f.singleProjectShare, 50);
+  assert.equal(f.style, 'balanced');
+
+  const onlyUnattributed = aggregateSessions([mkSession({ cwd: null, timestamps: [BASE], turns: [turn(BASE)] })], { year: 2026 });
+  assert.equal(onlyUnattributed.focus, null);
+});

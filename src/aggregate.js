@@ -121,6 +121,155 @@ function sessionEndMs(session, timestamps) {
   return null;
 }
 
+const FOCUS_EXCLUDED_KEYS = new Set(['folderless', 'unattributed']);
+const SOURCE_LABELS = { 'copilot-cli': 'GitHub Copilot CLI', vscode: 'VS Code Copilot Chat' };
+
+function isAttributedProjectKey(key) {
+  return typeof key === 'string' && key !== '' && !FOCUS_EXCLUDED_KEYS.has(key);
+}
+
+function roundTo(value, digits) {
+  const f = 10 ** digits;
+  return Math.round(value * f) / f;
+}
+
+function localQuarterKey(ms) {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-Q${Math.floor(d.getMonth() / 3) + 1}`;
+}
+
+/**
+ * Earliest dated session in view. Fields that were never recorded are omitted
+ * rather than filled in. Project names follow the same aliasing as the
+ * Projects slide because the record keeps a `projectKey`.
+ */
+function computeOrigin(sortedRecords, activity, generatedAt) {
+  const first = sortedRecords.find((r) => r.startMs !== null);
+  if (!first) return null;
+  const date = localDateKey(first.startMs);
+  const origin = { date };
+  if (SOURCE_LABELS[first.source]) {
+    origin.source = first.source;
+    origin.sourceLabel = SOURCE_LABELS[first.source];
+  }
+  if (isAttributedProjectKey(first.projectKey)) {
+    origin.projectKey = first.projectKey;
+    origin.projectDisplayName = first.projectDisplayName;
+  }
+  if (first.models.length) origin.models = [...first.models].sort();
+  const generatedMs = parseIsoMs(generatedAt);
+  let refKey = generatedMs !== null ? localDateKey(generatedMs) : null;
+  let ref = 'generated';
+  if (!refKey || dayNumber(refKey) < dayNumber(date)) {
+    refKey = activity.range ? activity.range.end : null;
+    ref = 'lastActive';
+  }
+  if (refKey && dayNumber(refKey) >= dayNumber(date)) {
+    origin.daysSince = dayNumber(refKey) - dayNumber(date);
+    origin.daysSinceRef = ref;
+  }
+  return origin;
+}
+
+/** Then-vs-now: first active month against the busiest month. */
+function computeGrowth(monthly) {
+  const active = monthly.filter((m) => m.turns > 0);
+  if (active.length < 2) return null;
+  const first = active[0];
+  let peak = active[0];
+  for (const m of active) if (m.turns > peak.turns) peak = m;
+  if (peak.month === first.month) return null;
+  const ratio = peak.turns / first.turns;
+  return {
+    firstMonth: first.month,
+    firstTurns: first.turns,
+    peakMonth: peak.month,
+    peakTurns: peak.turns,
+    multiple: ratio >= 10 ? Math.round(ratio) : roundTo(ratio, 1),
+    activeMonths: active.length,
+  };
+}
+
+/** When each model first and last showed up, plus the leading model per quarter. */
+function computeModelJourney(sortedRecords) {
+  const byModel = new Map();
+  const quarters = new Map();
+  for (const r of sortedRecords) {
+    if (r.startMs === null || !r.modelCounts || r.modelCounts.size === 0) continue;
+    const lastMs = r.endMs !== null && r.endMs >= r.startMs ? r.endMs : r.startMs;
+    const qKey = localQuarterKey(r.startMs);
+    if (!quarters.has(qKey)) quarters.set(qKey, new Map());
+    const q = quarters.get(qKey);
+    for (const [name, count] of r.modelCounts) {
+      const m = byModel.get(name) || { name, firstMs: r.startMs, lastMs, turns: 0 };
+      if (r.startMs < m.firstMs) m.firstMs = r.startMs;
+      if (lastMs > m.lastMs) m.lastMs = lastMs;
+      m.turns += count;
+      byModel.set(name, m);
+      q.set(name, (q.get(name) || 0) + count);
+    }
+  }
+  if (byModel.size === 0) return null;
+  const top = [...byModel.values()]
+    .sort((a, b) => b.turns - a.turns || a.name.localeCompare(b.name))
+    .slice(0, 6)
+    .map((m) => ({ name: m.name, firstSeen: localDateKey(m.firstMs), lastSeen: localDateKey(m.lastMs), turns: m.turns }))
+    .sort((a, b) => a.firstSeen.localeCompare(b.firstSeen) || b.turns - a.turns || a.name.localeCompare(b.name));
+  const quarterLeaders = [...quarters.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([quarter, counts]) => {
+      let model = null;
+      let turns = 0;
+      let total = 0;
+      for (const [name, count] of counts) {
+        total += count;
+        if (count > turns || (count === turns && model !== null && name.localeCompare(model) < 0)) {
+          model = name;
+          turns = count;
+        }
+      }
+      return { quarter, model, turns, share: total > 0 ? roundTo(turns / total, 2) : null };
+    });
+  return { totalModels: byModel.size, models: top, quarters: quarterLeaders };
+}
+
+/** How many attributed projects were touched per active day. */
+function computeFocus(sortedRecords) {
+  const days = new Map();
+  const projects = new Set();
+  for (const r of sortedRecords) {
+    if (r.startMs === null || !isAttributedProjectKey(r.projectKey)) continue;
+    const key = localDateKey(r.startMs);
+    if (!days.has(key)) days.set(key, new Set());
+    days.get(key).add(r.projectKey);
+    projects.add(r.projectKey);
+  }
+  if (days.size === 0) return null;
+  let sum = 0;
+  let single = 0;
+  let busiest = null;
+  for (const date of [...days.keys()].sort()) {
+    const n = days.get(date).size;
+    sum += n;
+    if (n === 1) single += 1;
+    if (!busiest || n > busiest.projects) busiest = { date, projects: n };
+  }
+  const avgProjectsPerDay = roundTo(sum / days.size, 1);
+  const singleProjectShare = Math.round((single / days.size) * 100);
+  let style = 'balanced';
+  if (singleProjectShare >= 60) style = 'deep';
+  else if (avgProjectsPerDay >= 2.5) style = 'juggler';
+  return {
+    distinctProjects: projects.size,
+    activeDays: days.size,
+    avgProjectsPerDay,
+    mostSwitchedDay: busiest,
+    singleProjectDays: single,
+    singleProjectShare,
+    style,
+  };
+}
+
 /**
  * Deterministic personality derived solely from aggregate numbers/labels.
  * It never reads project names, prompts, responses or any raw content.
@@ -325,12 +474,14 @@ export function aggregateSessions(sessionsInput, options = {}) {
 
     // Models
     const sessionModelNames = new Set();
+    const sessionModelCounts = new Map();
     for (const model of session.models || []) {
       if (!model || typeof model.name !== 'string' || !model.name.trim()) continue;
       const modelName = model.name.trim().slice(0, 120);
       const count = finiteNonNegative(model.count) ?? 0;
       if (count <= 0) continue;
       sessionModelNames.add(modelName);
+      sessionModelCounts.set(modelName, (sessionModelCounts.get(modelName) || 0) + count);
       if (!modelMap.has(modelName)) modelMap.set(modelName, { name: modelName, turns: 0, sessions: 0 });
       modelMap.get(modelName).turns += count;
     }
@@ -371,6 +522,7 @@ export function aggregateSessions(sessionsInput, options = {}) {
       createdAt: session.createdAt || null,
       updatedAt: session.updatedAt || null,
       models: [...sessionModelNames],
+      modelCounts: sessionModelCounts,
     });
   }
 
@@ -522,6 +674,11 @@ export function aggregateSessions(sessionsInput, options = {}) {
     marathonSession: marathonSession ? safeRecord(marathonSession) : null,
   };
 
+  const origin = computeOrigin(sortedRecords, activity, generatedAt);
+  const growth = computeGrowth(monthly);
+  const modelJourney = computeModelJourney(sortedRecords);
+  const focus = computeFocus(sortedRecords);
+
   // Usage aggregation with honest availability.
   const usage = { input: null, output: null, cacheRead: null, cacheWrite: null, reasoning: null, requestCount: null };
   const metricAvailability = { input: 'unavailable', output: 'unavailable', cacheRead: 'unavailable', cacheWrite: 'unavailable', reasoning: 'unavailable', requestCount: 'unavailable' };
@@ -637,6 +794,10 @@ export function aggregateSessions(sessionsInput, options = {}) {
     },
     cost,
     personality,
+    origin,
+    growth,
+    modelJourney,
+    focus,
     topProject: projects[0] || null,
     topModel: models[0] || null,
     topTool: tools[0] || null,

@@ -149,6 +149,26 @@ export function storyRuntime() {
     function sourceLabel(source) {
       return source === 'copilot-cli' ? 'Copilot CLI' : source === 'vscode' ? 'VS Code' : 'Unknown source';
     }
+    function fmtMonthKey(key) {
+      var m = /^(\d{4})-(\d{2})$/.exec(String(key || ''));
+      return m ? MONTHS_SHORT[Number(m[2]) - 1] + ' ' + m[1] : '—';
+    }
+    function fmtQuarterKey(key) {
+      var m = /^(\d{4})-Q([1-4])$/.exec(String(key || ''));
+      return m ? 'Q' + m[2] + ' ' + m[1] : '—';
+    }
+    function fmtRatio(value) {
+      return finite(value) ? value.toFixed(1) : '—';
+    }
+    function fmtMultiple(value) {
+      if (!finite(value)) return '—';
+      return Number.isInteger(value) ? fmtInt(value) : value.toFixed(1);
+    }
+    var FOCUS_STYLES = {
+      deep: { title: 'Deep focuser', blurb: 'Most active days stayed with a single project.' },
+      juggler: { title: 'Context juggler', blurb: 'A typical active day spread across several projects.' },
+      balanced: { title: 'Balanced switcher', blurb: 'A mix of single-project days and multi-project days.' },
+    };
     function outcomeText(tool) {
       var parts = [];
       if (finite(tool.success)) parts.push(fmtInt(tool.success) + ' success');
@@ -2036,7 +2056,7 @@ export function storyRuntime() {
       var accent = S.accent;
       var accent2 = S.accent2;
       var hasTokens = !!(S.aggregate.cost || (S.tokenSlide && S.tokenSlide.supported));
-      var stepNo = hasTokens ? 9 : 8;
+      var stepNo = finite(S.stepNo) && S.stepNo > 0 ? S.stepNo : hasTokens ? 9 : 8;
       drawEyebrow(ctx, pad2(stepNo) + ' · Your Copilot personality', accent);
       var cardTop = 244;
       var padX = 44, padTop = 40;
@@ -2134,7 +2154,7 @@ export function storyRuntime() {
       var accent = S.accent;
       var accent2 = S.accent2;
       var hasTokens = !!(S.aggregate.cost || (S.tokenSlide && S.tokenSlide.supported));
-      var stepNo = hasTokens ? 9 : 8;
+      var stepNo = finite(S.stepNo) && S.stepNo > 0 ? S.stepNo : hasTokens ? 9 : 8;
       drawEyebrow(ctx, pad2(stepNo) + ' · Your Copilot personality', accent);
       var cardTop = 244;
       var padX = 44, padTop = 40;
@@ -2441,6 +2461,258 @@ export function storyRuntime() {
       );
     }
 
+    // ---------- origin / growth / journey / focus ----------
+    // Shrinks the number until number + unit fit the card width, so large
+    // values are never clipped at the right edge of the export.
+    function drawBigStat(ctx, o) {
+      drawCard(ctx, o.x, o.y, o.w, o.h);
+      var padX = 36;
+      var innerW = o.w - padX * 2;
+      setFont(ctx, 800, 25, FONT);
+      setTracking(ctx, '3.75px');
+      ctx.fillStyle = o.accent;
+      ctx.textAlign = 'left';
+      ctx.fillText(String(o.label).toUpperCase(), o.x + padX, o.y + 64);
+      setTracking(ctx, '0px');
+      var unitW = 0;
+      if (o.unit) {
+        setFont(ctx, 800, 40, FONT);
+        unitW = ctx.measureText(o.unit).width + 14;
+      }
+      var size = fitFont(ctx, o.number, Math.max(80, innerW - unitW), o.start || 172, 40, 900, FONT);
+      var base = o.numBase || o.y + o.h - (o.meta && !o.metaTop ? 84 : 44);
+      setFont(ctx, 900, size, FONT);
+      setTracking(ctx, '-0.06em');
+      ctx.fillStyle = o.accentNum
+        ? makeGrad(ctx, o.x + padX, base - size, o.x + padX + 360, base, [[0.06, '#ffffff'], [0.6, o.accent], [1, o.accent2]])
+        : '#f7f8fc';
+      ctx.fillText(o.number, o.x + padX, base);
+      var nw = ctx.measureText(o.number).width;
+      setTracking(ctx, '0px');
+      if (o.unit) {
+        setFont(ctx, 800, 40, FONT);
+        ctx.fillStyle = o.accent;
+        ctx.fillText(o.unit, o.x + padX + nw + 14, base);
+      }
+      if (o.meta) {
+        var metaY = o.metaTop ? o.y + 110 : o.y + o.h - 30;
+        var ms = fitFont(ctx, o.meta, innerW, 27, 21, 600, FONT);
+        drawFittedText(ctx, o.meta, o.x + padX, metaY, innerW, 600, ms, 'rgba(247,248,252,.65)');
+      }
+    }
+    function drawBottomNote(ctx, text) {
+      var nb = bottomNoteBaseline(ctx, text, 952);
+      drawNote(ctx, text, nb.first, 952);
+      return nb.prevBottom;
+    }
+    function drawGradText(ctx, text, x, baseline, maxW, start, min, accent, accent2) {
+      var size = fitFont(ctx, text, maxW, start, min, 900, FONT);
+      setFont(ctx, 900, size, FONT);
+      setTracking(ctx, '-0.04em');
+      ctx.fillStyle = makeGrad(ctx, x, baseline - size, x + Math.min(maxW, 700), baseline, [[0.04, '#ffffff'], [0.62, accent], [1, accent2]]);
+      ctx.fillText(text, x, baseline);
+      setTracking(ctx, '0px');
+      return size;
+    }
+    function drawCardLabel(ctx, text, x, y, accent) {
+      setFont(ctx, 800, 24, FONT);
+      setTracking(ctx, '4.3px');
+      ctx.fillStyle = accent;
+      ctx.textAlign = 'left';
+      ctx.fillText(String(text).toUpperCase(), x, y);
+      setTracking(ctx, '0px');
+    }
+
+    function drawOrigin(ctx, S) {
+      var o = S.aggregate.origin || {};
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Origin story', 'Where it all *began.*', accent, accent2) + 10;
+      var heroH = 230;
+      drawCard(ctx, 64, top, 952, heroH);
+      drawCardLabel(ctx, 'First recorded session', 104, top + 64, accent);
+      drawGradText(ctx, fmtDateKey(o.date), 104, top + 180, 872, 110, 48, accent, accent2);
+      var y = top + heroH + 26;
+      if (finite(o.daysSince)) {
+        drawBigStat(ctx, {
+          x: 64, y: y, w: 952, h: 330, label: 'Since then', number: fmtInt(o.daysSince),
+          unit: int(o.daysSince) === 1 ? 'day' : 'days', accentNum: true, accent: accent, accent2: accent2,
+          meta: 'from your first recorded session ' + (o.daysSinceRef === 'lastActive' ? 'to your latest one' : 'to the day this story was made'),
+        });
+        y += 330 + 26;
+      }
+      var facts = [];
+      if (o.sourceLabel) facts.push(['Where', o.sourceLabel]);
+      if (o.projectDisplayName) facts.push([S.privacyPrivate ? 'Project · alias' : 'Project', o.projectDisplayName]);
+      if (list(o.models).length) facts.push([list(o.models).length === 1 ? 'Model' : 'Models', list(o.models).join(', ')]);
+      if (facts.length) {
+        var rowH = 70;
+        var cardH = 40 + facts.length * rowH;
+        drawCard(ctx, 64, y, 952, cardH);
+        for (var i = 0; i < facts.length; i += 1) {
+          var base = y + 66 + i * rowH;
+          setFont(ctx, 800, 22, FONT);
+          setTracking(ctx, '3px');
+          ctx.fillStyle = accent;
+          ctx.fillText(facts[i][0].toUpperCase(), 104, base);
+          setTracking(ctx, '0px');
+          var vs = fitFont(ctx, facts[i][1], 872 - 250, 34, 22, 800, FONT);
+          drawFittedText(ctx, facts[i][1], 104 + 250, base, 872 - 250, 800, vs, '#f7f8fc');
+        }
+      }
+      drawBottomNote(ctx, 'The earliest dated session in view. Only details your local logs recorded are shown; anything missing is left out, not guessed.');
+    }
+
+    function drawGrowth(ctx, S) {
+      var g = S.aggregate.growth || {};
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Growth', 'From first steps to *full stride.*', accent, accent2) + 10;
+      var cardH = 360;
+      drawBigStat(ctx, { x: 64, y: top, w: 466, h: cardH, label: 'Then', number: fmtInt(g.firstTurns), unit: 'turns', meta: fmtMonthKey(g.firstMonth) + ' · first active month', metaTop: true, accent: accent, accent2: accent2 });
+      drawBigStat(ctx, { x: 550, y: top, w: 466, h: cardH, label: 'Peak', number: fmtInt(g.peakTurns), unit: 'turns', meta: fmtMonthKey(g.peakMonth) + ' · busiest month', metaTop: true, accentNum: true, accent: accent, accent2: accent2 });
+      var gy = top + cardH + 26;
+      var gh = 380;
+      drawCard(ctx, 64, gy, 952, gh);
+      drawCardLabel(ctx, 'Growth multiple', 104, gy + 64, accent);
+      var mult = fmtMultiple(g.multiple) + '×';
+      var size = fitFont(ctx, mult, 872, 220, 60, 900, FONT);
+      setFont(ctx, 900, size, FONT);
+      setTracking(ctx, '-0.06em');
+      ctx.fillStyle = makeGrad(ctx, 104, gy + 90, 104 + 700, gy + 280, [[0.06, '#ffffff'], [0.58, accent], [1, accent2]]);
+      ctx.fillText(mult, 104, gy + 270);
+      setTracking(ctx, '0px');
+      var ms = fitFont(ctx, 'more turns in your peak month than in your first', 872, 34, 22, 700, FONT);
+      drawFittedText(ctx, 'more turns in your peak month than in your first', 104, gy + 336, 872, 700, ms, 'rgba(247,248,252,.78)');
+      drawBottomNote(ctx, 'Compares your first active month with your busiest one across ' + fmtInt(g.activeMonths) + ' active months on record. Months with no turns are not counted.');
+    }
+
+    function dayNo(key) {
+      var p = parseDateKey(key);
+      return p ? Math.floor(Date.UTC(p.y, p.m - 1, p.d) / 86400000) : 0;
+    }
+    function drawJourney(ctx, S) {
+      var mj = S.aggregate.modelJourney || {};
+      var models = list(mj.models);
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Model journey', 'Your *model journey.*', accent, accent2) + 10;
+      var noteText = 'Based only on sessions where local logs recorded a model name. Dates use each session\'s start and end.';
+      var noteTop = bottomNoteBaseline(ctx, noteText, 952).prevBottom;
+      var rowH = 100;
+      var cardH = 92 + models.length * rowH;
+      drawCard(ctx, 64, top, 952, cardH);
+      setFont(ctx, 800, 29, FONT);
+      ctx.fillStyle = '#f7f8fc';
+      ctx.fillText('First seen → last seen', 100, top + 62);
+      var more = int(mj.totalModels) > models.length ? ' · top ' + models.length + ' of ' + fmtInt(mj.totalModels) + ' by turns' : '';
+      setFont(ctx, 600, 23, FONT);
+      ctx.fillStyle = 'rgba(247,248,252,.5)';
+      ctx.textAlign = 'right';
+      ctx.fillText('by first use' + more, 980, top + 62);
+      ctx.textAlign = 'left';
+      var min = Infinity;
+      var max = -Infinity;
+      for (var k = 0; k < models.length; k += 1) {
+        min = Math.min(min, dayNo(models[k].firstSeen));
+        max = Math.max(max, dayNo(models[k].lastSeen));
+      }
+      var span = max - min;
+      var grad = makeGrad(ctx, 100, 0, 980, 0, [[0, accent], [1, accent2]]);
+      for (var i = 0; i < models.length; i += 1) {
+        var m = models[i];
+        var ry = top + 92 + i * rowH;
+        var val = fmtInt(m.turns);
+        setFont(ctx, 600, 22, FONT);
+        var uw = ctx.measureText(' turns').width;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(247,248,252,.52)';
+        ctx.fillText(' turns', 980, ry + 30);
+        setFont(ctx, 800, 28, FONT);
+        var vw = ctx.measureText(val).width;
+        ctx.fillStyle = '#f7f8fc';
+        ctx.fillText(val, 980 - uw, ry + 30);
+        ctx.textAlign = 'left';
+        drawFittedText(ctx, m.name, 100, ry + 30, 880 - vw - uw - 24, 700, 28, 'rgba(247,248,252,.9)');
+        var left = span > 0 ? (dayNo(m.firstSeen) - min) / span : 0;
+        var width = span > 0 ? Math.max(0.02, (dayNo(m.lastSeen) - dayNo(m.firstSeen)) / span) : 1;
+        left = Math.min(0.98, left);
+        width = Math.min(1 - left, width);
+        fillRound(ctx, 100, ry + 46, 880, 14, 7, 'rgba(255,255,255,.09)');
+        fillRound(ctx, 100 + 880 * left, ry + 46, Math.max(14, 880 * width), 14, 7, grad);
+        setFont(ctx, 600, 22, FONT);
+        ctx.fillStyle = 'rgba(247,248,252,.52)';
+        ctx.fillText(m.firstSeen === m.lastSeen ? fmtDateKey(m.firstSeen) : fmtDateRange(m.firstSeen, m.lastSeen), 100, ry + 88);
+      }
+      // Quarter leaders: keep the most recent rows that fit above the note.
+      var quarters = list(mj.quarters).slice(-6);
+      var qy = top + cardH + 26;
+      var cellH = 96;
+      var gap = 12;
+      var avail = noteTop - 24 - qy;
+      var maxRows = Math.floor((avail - 72 + gap) / (cellH + gap));
+      if (maxRows > 0 && quarters.length) {
+        var rows = Math.min(maxRows, Math.ceil(quarters.length / 2));
+        quarters = quarters.slice(-rows * 2);
+        rows = Math.ceil(quarters.length / 2);
+        var qh = 72 + rows * cellH + (rows - 1) * gap + 28;
+        drawCard(ctx, 64, qy, 952, qh);
+        setFont(ctx, 800, 29, FONT);
+        ctx.fillStyle = '#f7f8fc';
+        ctx.fillText('Leading model by quarter', 100, qy + 58);
+        var cw = (880 - 14) / 2;
+        for (var q = 0; q < quarters.length; q += 1) {
+          var cx = 100 + (q % 2) * (cw + 14);
+          var cy = qy + 80 + Math.floor(q / 2) * (cellH + gap);
+          fillRound(ctx, cx, cy, cw, cellH, 22, 'rgba(255,255,255,.05)');
+          strokeRound(ctx, cx + 0.5, cy + 0.5, cw - 1, cellH - 1, 22, 'rgba(255,255,255,.1)', 1);
+          setFont(ctx, 800, 20, FONT);
+          setTracking(ctx, '2.5px');
+          ctx.fillStyle = accent;
+          ctx.fillText(fmtQuarterKey(quarters[q].quarter).toUpperCase(), cx + 20, cy + 30);
+          setTracking(ctx, '0px');
+          drawFittedText(ctx, quarters[q].model || '—', cx + 20, cy + 62, cw - 40, 800, 26, '#f7f8fc');
+          if (finite(quarters[q].share)) {
+            setFont(ctx, 600, 19, FONT);
+            ctx.fillStyle = 'rgba(247,248,252,.5)';
+            ctx.fillText(Math.round(quarters[q].share * 100) + '% of attributed turns', cx + 20, cy + 86);
+          }
+        }
+      }
+      drawBottomNote(ctx, noteText);
+    }
+
+    function drawFocus(ctx, S) {
+      var f = S.aggregate.focus || {};
+      var style = FOCUS_STYLES[f.style] || FOCUS_STYLES.balanced;
+      var busy = f.mostSwitchedDay || {};
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Focus', 'Deep focus or *juggling act?*', accent, accent2) + 10;
+      var heroH = 250;
+      drawCard(ctx, 64, top, 952, heroH);
+      drawCardLabel(ctx, 'Your style', 104, top + 64, accent);
+      drawGradText(ctx, style.title, 104, top + 160, 872, 92, 48, accent, accent2);
+      var bs = fitFont(ctx, style.blurb, 872, 32, 22, 700, FONT);
+      drawFittedText(ctx, style.blurb, 104, top + 214, 872, 700, bs, 'rgba(247,248,252,.78)');
+      var y = top + heroH + 26;
+      drawBigStat(ctx, {
+        x: 64, y: y, w: 466, h: 330, label: 'Projects / day', number: fmtRatio(f.avgProjectsPerDay), unit: 'avg', accentNum: true,
+        meta: fmtInt(f.distinctProjects) + (int(f.distinctProjects) === 1 ? ' project' : ' projects') + ' · ' + fmtInt(f.activeDays) + ' days',
+        accent: accent, accent2: accent2,
+      });
+      drawBigStat(ctx, {
+        x: 550, y: y, w: 466, h: 330, label: 'Single-project', number: fmtInt(f.singleProjectShare) + '%',
+        meta: fmtInt(f.singleProjectDays) + ' of ' + fmtInt(f.activeDays) + ' days on one project', accent: accent, accent2: accent2,
+      });
+      y += 330 + 26;
+      drawBigStat(ctx, {
+        x: 64, y: y, w: 952, h: 300, label: 'Most context-switched day', number: fmtInt(busy.projects),
+        unit: int(busy.projects) === 1 ? 'project' : 'projects', meta: fmtDateKey(busy.date), start: 150, accent: accent, accent2: accent2,
+      });
+      drawBottomNote(ctx, 'Distinct attributed projects per day, by session start. Folderless and unattributed chats are left out of switching counts.');
+    }
+
     var SLIDE_STYLE = {
       intro: { accent: '#b8ff3d', accent2: '#7c5cff' },
       volume: { accent: '#5cf2d6', accent2: '#4f7dff' },
@@ -2451,6 +2723,10 @@ export function storyRuntime() {
       tools: { accent: '#5ad8ff', accent2: '#b8ff3d' },
       peak: { accent: '#ffd55c', accent2: '#ff8a5c' },
       tokens: { accent: '#7cf2b0', accent2: '#4f9dff' },
+      origin: { accent: '#7cc4ff', accent2: '#b48cff' },
+      growth: { accent: '#5cf2d6', accent2: '#b8ff3d' },
+      journey: { accent: '#5ad8ff', accent2: '#ff7ac6' },
+      focus: { accent: '#ff7ac6', accent2: '#ffb84d' },
       personality: { accent: '#ff9f6b', accent2: '#c17cff' },
       summary: { accent: '#b8ff3d', accent2: '#7c5cff' },
     };
@@ -2485,6 +2761,10 @@ export function storyRuntime() {
       if (id === 'tools') return drawTools(ctx, S);
       if (id === 'peak') return drawPeak(ctx, S);
       if (id === 'tokens') return drawTokens(ctx, S);
+      if (id === 'origin') return drawOrigin(ctx, S);
+      if (id === 'growth') return drawGrowth(ctx, S);
+      if (id === 'journey') return drawJourney(ctx, S);
+      if (id === 'focus') return drawFocus(ctx, S);
       if (id === 'personality') return drawPersonalityFull(ctx, S);
       if (id === 'summary') return drawSummary(ctx, S);
     }
@@ -2493,6 +2773,7 @@ export function storyRuntime() {
       idx = clamp(idx, 0, Math.max(0, total - 1));
       var el = slides[idx] || slides[0] || null;
       var S = stateFor(el);
+      S.stepNo = idx;
       var canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;

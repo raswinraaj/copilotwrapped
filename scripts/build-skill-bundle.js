@@ -68,6 +68,11 @@ if (!fs.existsSync(SKILL_SRC)) {
   fs.copyFileSync(SKILL_SRC, path.join(OUT, 'SKILL.md'));
   count += 1;
 
+  // assets/ (the README demo GIF) is not bundled, so drop its image reference.
+  const bundledReadme = path.join(OUT, 'README.md');
+  const readme = fs.readFileSync(bundledReadme, 'utf8');
+  fs.writeFileSync(bundledReadme, readme.replace(/^<p align="center"><img src="assets\/[^\n]*\n\n?/m, ''));
+
   console.log(`Bundled ${count} file(s) into ${OUT}`);
   console.log(`Run it with:  node "${path.join(OUT, 'bin', 'copilot-wrapped')}" --version`);
 }

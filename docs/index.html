@@ -28,6 +28,10 @@ button{font:inherit;color:inherit}
 .slide[data-slide="tools"]{--accent:#5ad8ff;--accent2:#b8ff3d;--bg1:rgba(90,216,255,.28);--bg2:rgba(184,255,61,.16)}
 .slide[data-slide="peak"]{--accent:#ffd55c;--accent2:#ff8a5c;--bg1:rgba(255,138,92,.28);--bg2:rgba(255,213,92,.18)}
 .slide[data-slide="tokens"]{--accent:#7cf2b0;--accent2:#4f9dff;--bg1:rgba(79,157,255,.30);--bg2:rgba(124,242,176,.20)}
+.slide[data-slide="origin"]{--accent:#7cc4ff;--accent2:#b48cff;--bg1:rgba(180,140,255,.30);--bg2:rgba(124,196,255,.20)}
+.slide[data-slide="growth"]{--accent:#5cf2d6;--accent2:#b8ff3d;--bg1:rgba(92,242,214,.28);--bg2:rgba(184,255,61,.18)}
+.slide[data-slide="journey"]{--accent:#5ad8ff;--accent2:#ff7ac6;--bg1:rgba(90,216,255,.28);--bg2:rgba(255,122,198,.20)}
+.slide[data-slide="focus"]{--accent:#ff7ac6;--accent2:#ffb84d;--bg1:rgba(255,122,198,.28);--bg2:rgba(255,184,77,.20)}
 .slide[data-slide="personality"]{--accent:#ff9f6b;--accent2:#c17cff;--bg1:rgba(193,124,255,.32);--bg2:rgba(255,159,107,.20)}
 .slide[data-slide="summary"]{--accent:#b8ff3d;--accent2:#7c5cff;--bg1:rgba(124,92,255,.36);--bg2:rgba(184,255,61,.18)}
 .bg-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -206,6 +210,29 @@ button{font:inherit;color:inherit}
 .note-line{font-size:25px;line-height:1.36;color:rgba(247,248,252,.55);font-weight:500}
 .pill-row{display:flex;flex-wrap:wrap;gap:12px}
 
+/* Origin / growth / journey / focus */
+.fact-card{padding:28px 38px;display:flex;flex-direction:column;gap:18px}
+.fact-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:baseline}
+.fact-k{font-size:23px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.fact-v{font-size:34px;font-weight:800;color:#f7f8fc;overflow-wrap:anywhere;line-height:1.2}
+.growth-card{padding:36px 40px;display:flex;flex-direction:column;gap:10px}
+.growth-v{display:flex;min-width:0}
+.growth-num{font-size:220px;line-height:.9;font-weight:900;letter-spacing:-.06em;white-space:nowrap;background:linear-gradient(135deg,#fff 6%,var(--accent) 58%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lineup-sub{grid-column:1 / -1;font-size:22px;font-weight:600;color:rgba(247,248,252,.52)}
+.lineup-card.fit{flex:none}
+.journey{display:flex;flex-direction:column;gap:16px}
+.journey-row{display:flex;flex-direction:column;gap:6px}
+.journey-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.journey-track{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.09)}
+.journey-track>i{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:left center}
+.slide.active .journey-track>i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(380ms + var(--i,0)*90ms)}
+.quarter-card{padding:28px 36px;display:flex;flex-direction:column;gap:16px}
+.quarter-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quarter-cell{display:flex;flex-direction:column;gap:2px;padding:12px 20px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);min-width:0}
+.quarter-k{font-size:21px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quarter-v{font-size:27px;font-weight:800;color:#f7f8fc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quarter-s{font-size:20px;font-weight:600;color:rgba(247,248,252,.5)}
+
 /* Peak */
 .clock-wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;flex:1;min-height:0;justify-content:center}
 .clock{position:relative;width:620px;height:600px;flex:none}
@@ -359,7 +386,7 @@ button{font:inherit;color:inherit}
       </div>
       <div class="intro-hint reveal" style="--i:6"><span class="hint-arrow" aria-hidden="true">→</span><span>Tap the sides or press → to begin</span></div>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>01 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>01 / 15</span></footer>
       </section>
 <section class="slide" id="slide-volume" data-slide="volume" data-accent="#5cf2d6" data-accent2="#4f7dff" aria-label="Year in volume slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -407,7 +434,7 @@ button{font:inherit;color:inherit}
       
       <p class="note-line reveal" style="--i:6">Source split is by sessions. CLI and VS Code sessions are never merged just because they look alike.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>02 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>02 / 15</span></footer>
       </section>
 <section class="slide" id="slide-activity" data-slide="activity" data-accent="#b8ff3d" data-accent2="#22c9a5" aria-label="Activity slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -442,7 +469,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:6">Dates and hours use the local time zone of the machine that ran Copilot Wrapped.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>03 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>03 / 15</span></footer>
       </section>
 <section class="slide" id="slide-records" data-slide="records" data-accent="#ffb84d" data-accent2="#ff5d7a" aria-label="Records slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -474,7 +501,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:5">Tracked span runs from the first to the last timestamp in the session. Estimated active time caps idle gaps at 10 minutes.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>04 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>04 / 15</span></footer>
       </section>
 <section class="slide" id="slide-models" data-slide="models" data-accent="#9d8cff" data-accent2="#5ad8ff" aria-label="Models slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -506,7 +533,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:6">Model attribution appears only where local logs recorded it. Lineup bars count attributed assistant turns.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>05 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>05 / 15</span></footer>
       </section>
 <section class="slide" id="slide-projects" data-slide="projects" data-accent="#ff7ac6" data-accent2="#8f6bff" aria-label="Projects slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -546,7 +573,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:6">Project names come from local workspace metadata. Only workspace-level names appear here — never full paths.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>06 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>06 / 15</span></footer>
       </section>
 <section class="slide" id="slide-tools" data-slide="tools" data-accent="#5ad8ff" data-accent2="#b8ff3d" aria-label="Tools slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -597,7 +624,7 @@ button{font:inherit;color:inherit}
         </div>
       <p class="note-line reveal" style="--i:6">Success and failure counts appear only where the source explicitly recorded an outcome; missing outcomes are not treated as successes.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>07 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>07 / 15</span></footer>
       </section>
 <section class="slide" id="slide-peak" data-slide="peak" data-accent="#ffd55c" data-accent2="#ff8a5c" aria-label="Prime time slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -627,7 +654,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="note-line reveal" style="--i:4">Local time on the machine that generated this story. Timestamps are never rounded into a different hour just to fill the clock.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>08 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>08 / 15</span></footer>
       </section>
 <section class="slide" id="slide-tokens" data-slide="tokens" data-accent="#7cf2b0" data-accent2="#4f9dff" aria-label="Tokens and cost slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -667,7 +694,129 @@ button{font:inherit;color:inherit}
       </div></div>
       <p class="note-line reveal" style="--i:6">Only counters actually recorded in local logs are shown. “Partial” means some sessions did not record that field; missing values are never treated as zero.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>09 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>09 / 15</span></footer>
+      </section>
+<section class="slide" id="slide-origin" data-slide="origin" data-accent="#7cc4ff" data-accent2="#b48cff" aria-label="Origin story slide" aria-roledescription="slide" aria-hidden="true" inert>
+        <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+        <div class="gridlines" aria-hidden="true"></div>
+        <header class="brandbar">
+          <div class="brand"><span class="mark" aria-hidden="true"></span><span>Copilot Wrapped</span></div>
+          <div class="brand-right"><span class="pill synthetic">Synthetic demo</span><span class="pill subtle">2026</span></div>
+        </header>
+        <div class="slide-body" style="display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:2"><div class="content">
+      <div class="eyebrow reveal" style="--i:0">09 · Origin story</div>
+      <h2 class="h2 reveal" style="--i:1">Where it all <span class="txt-accent">began.</span></h2>
+      <div class="card hero-model reveal" style="--i:2">
+        <div class="card-label">First recorded session</div>
+        <div class="hero-big-name grad">Jan 12, 2026</div>
+      </div>
+      <div class="card record reveal pop" style="--i:3">
+        <div class="record-k">Since then</div>
+        <div class="record-v"><span class="record-num accent" data-fit>338</span><span class="record-unit">days</span></div>
+        <div class="record-meta">from your first recorded session to the day this story was made</div>
+      </div>
+      <div class="card fact-card reveal" style="--i:4"><div class="fact-row reveal" style="--i:4"><span class="fact-k">Where</span><span class="fact-v">GitHub Copilot CLI</span></div><div class="fact-row reveal" style="--i:5"><span class="fact-k">Project</span><span class="fact-v">demo-workspace</span></div><div class="fact-row reveal" style="--i:6"><span class="fact-k">Model</span><span class="fact-v">gpt-5.2</span></div></div>
+      <p class="note-line reveal" style="--i:7">The earliest dated session in view. Only details your local logs recorded are shown; anything missing is left out, not guessed.</p>
+    </div></div>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>10 / 15</span></footer>
+      </section>
+<section class="slide" id="slide-growth" data-slide="growth" data-accent="#5cf2d6" data-accent2="#b8ff3d" aria-label="Growth slide" aria-roledescription="slide" aria-hidden="true" inert>
+        <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+        <div class="gridlines" aria-hidden="true"></div>
+        <header class="brandbar">
+          <div class="brand"><span class="mark" aria-hidden="true"></span><span>Copilot Wrapped</span></div>
+          <div class="brand-right"><span class="pill synthetic">Synthetic demo</span><span class="pill subtle">2026</span></div>
+        </header>
+        <div class="slide-body" style="display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:2"><div class="content">
+      <div class="eyebrow reveal" style="--i:0">10 · Growth</div>
+      <h2 class="h2 reveal" style="--i:1">From first steps to <span class="txt-accent">full stride.</span></h2>
+      <div class="record-grid">
+        <div class="card record reveal" style="--i:2">
+          <div class="record-k">Then</div>
+          <div class="record-meta">Jan 2026 · first active month</div>
+          <div class="record-v"><span class="record-num" data-fit>18</span><span class="record-unit">turns</span></div>
+        </div>
+        <div class="card record reveal pop" style="--i:3">
+          <div class="record-k">Peak</div>
+          <div class="record-meta">Mar 2026 · busiest month</div>
+          <div class="record-v"><span class="record-num accent" data-fit>34</span><span class="record-unit">turns</span></div>
+        </div>
+      </div>
+      <div class="card growth-card reveal pop" style="--i:4">
+        <div class="card-label">Growth multiple</div>
+        <div class="growth-v"><span class="growth-num" data-fit>1.9×</span></div>
+        <div class="hero-meta">more turns in your peak month than in your first</div>
+      </div>
+      <p class="note-line reveal" style="--i:6">Compares your first active month with your busiest one across 12 active months on record. Months with no turns are not counted.</p>
+    </div></div>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>11 / 15</span></footer>
+      </section>
+<section class="slide" id="slide-journey" data-slide="journey" data-accent="#5ad8ff" data-accent2="#ff7ac6" aria-label="Model journey slide" aria-roledescription="slide" aria-hidden="true" inert>
+        <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+        <div class="gridlines" aria-hidden="true"></div>
+        <header class="brandbar">
+          <div class="brand"><span class="mark" aria-hidden="true"></span><span>Copilot Wrapped</span></div>
+          <div class="brand-right"><span class="pill synthetic">Synthetic demo</span><span class="pill subtle">2026</span></div>
+        </header>
+        <div class="slide-body" style="display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:2"><div class="content">
+      <div class="eyebrow reveal" style="--i:0">11 · Model journey</div>
+      <h2 class="h2 reveal" style="--i:1">Your <span class="txt-accent">model journey.</span></h2>
+      <div class="card lineup-card fit reveal" style="--i:2">
+        <div class="lineup-title"><span>First seen → last seen</span><span class="muted">by first use</span></div>
+        <div class="journey"><div class="journey-row reveal" style="--i:4">
+          <div class="journey-head"><span class="lineup-name">gpt-5.2</span><span class="lineup-val">23<small>turns</small></span></div>
+          <div class="journey-track"><i style="left:0.0%;width:67.6%"></i></div>
+          <span class="lineup-sub">Jan 12 – Aug 19, 2026</span>
+        </div><div class="journey-row reveal" style="--i:5">
+          <div class="journey-head"><span class="lineup-name">claude-sonnet-4.5</span><span class="lineup-val">49<small>turns</small></span></div>
+          <div class="journey-track"><i style="left:2.5%;width:97.5%"></i></div>
+          <span class="lineup-sub">Jan 20 – Dec 2, 2026</span>
+        </div><div class="journey-row reveal" style="--i:6">
+          <div class="journey-head"><span class="lineup-name">gpt-5.2-codex</span><span class="lineup-val">5<small>turns</small></span></div>
+          <div class="journey-track"><i style="left:19.1%;width:26.5%"></i></div>
+          <span class="lineup-sub">Mar 15 – Jun 9, 2026</span>
+        </div></div>
+      </div>
+      <div class="card quarter-card reveal" style="--i:5"><div class="lineup-title"><span>Leading model by quarter</span></div><div class="quarter-grid"><div class="quarter-cell"><span class="quarter-k">Q1 2026</span><span class="quarter-v">claude-sonnet-4.5</span><span class="quarter-s">61% of attributed turns</span></div><div class="quarter-cell"><span class="quarter-k">Q2 2026</span><span class="quarter-v">claude-sonnet-4.5</span><span class="quarter-s">75% of attributed turns</span></div><div class="quarter-cell"><span class="quarter-k">Q3 2026</span><span class="quarter-v">gpt-5.2</span><span class="quarter-s">67% of attributed turns</span></div><div class="quarter-cell"><span class="quarter-k">Q4 2026</span><span class="quarter-v">claude-sonnet-4.5</span><span class="quarter-s">100% of attributed turns</span></div></div></div>
+      <p class="note-line reveal" style="--i:6">Based only on sessions where local logs recorded a model name. Dates use each session's start and end.</p>
+    </div></div>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>12 / 15</span></footer>
+      </section>
+<section class="slide" id="slide-focus" data-slide="focus" data-accent="#ff7ac6" data-accent2="#ffb84d" aria-label="Focus slide" aria-roledescription="slide" aria-hidden="true" inert>
+        <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+        <div class="gridlines" aria-hidden="true"></div>
+        <header class="brandbar">
+          <div class="brand"><span class="mark" aria-hidden="true"></span><span>Copilot Wrapped</span></div>
+          <div class="brand-right"><span class="pill synthetic">Synthetic demo</span><span class="pill subtle">2026</span></div>
+        </header>
+        <div class="slide-body" style="display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:2"><div class="content">
+      <div class="eyebrow reveal" style="--i:0">12 · Focus</div>
+      <h2 class="h2 reveal" style="--i:1">Deep focus or <span class="txt-accent">juggling act?</span></h2>
+      <div class="card hero-model reveal pop" style="--i:2">
+        <div class="card-label">Your style</div>
+        <div class="hero-big-name grad">Deep focuser</div>
+        <div class="hero-meta">Most active days stayed with a single project.</div>
+      </div>
+      <div class="record-grid">
+        <div class="card record reveal" style="--i:3">
+          <div class="record-k">Projects per day</div>
+          <div class="record-v"><span class="record-num accent" data-fit>1.1</span><span class="record-unit">avg</span></div>
+          <div class="record-meta">across 17 active days · 4 projects in all</div>
+        </div>
+        <div class="card record reveal pop" style="--i:4">
+          <div class="record-k">Single-project days</div>
+          <div class="record-v"><span class="record-num" data-fit>88%</span></div>
+          <div class="record-meta">15 of 17 days on just one project</div>
+        </div>
+      </div>
+      <div class="card record reveal" style="--i:5">
+        <div class="record-k">Most context-switched day</div>
+        <div class="record-v"><span class="record-num" data-fit>2</span><span class="record-unit">projects</span></div>
+        <div class="record-meta">Mar 14, 2026</div>
+      </div>
+      <p class="note-line reveal" style="--i:6">Distinct attributed projects per day, by session start. Folderless and unattributed chats are left out of switching counts.</p>
+    </div></div>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>13 / 15</span></footer>
       </section>
 <section class="slide" id="slide-personality" data-slide="personality" data-accent="#ff9f6b" data-accent2="#c17cff" aria-label="Personality slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -677,7 +826,7 @@ button{font:inherit;color:inherit}
           <div class="brand-right"><span class="pill synthetic">Synthetic demo</span><span class="pill subtle">2026</span></div>
         </header>
         <div class="slide-body" style="display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:2"><div class="content">
-      <div class="eyebrow reveal" style="--i:0">09 · Your Copilot personality</div>
+      <div class="eyebrow reveal" style="--i:0">13 · Your Copilot personality</div>
       <div class="card persona-card reveal pop" style="--i:1">
         <div class="persona-glow" aria-hidden="true"></div>
         <div class="persona-kicker">You are…</div>
@@ -687,7 +836,7 @@ button{font:inherit;color:inherit}
       </div>
       <p class="fineprint reveal" style="--i:2">Deterministic and rule-based: this reading is built only from the aggregates in this story, with no AI model asked to guess who you are. In private mode the same traits are computed from aliases and counts, never names.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>10 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>14 / 15</span></footer>
       </section>
 <section class="slide" id="slide-summary" data-slide="summary" data-accent="#b8ff3d" data-accent2="#7c5cff" aria-label="Summary slide" aria-roledescription="slide" aria-hidden="true" inert>
         <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
@@ -717,11 +866,11 @@ button{font:inherit;color:inherit}
       </div>
       <p class="fineprint reveal" style="--i:2">This share card is intentionally project-free: it never contains project names, workspace identities, file paths, prompts or responses. Use Save PNG for this slide or Share to send the image.</p>
     </div></div>
-        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>11 / 11</span></footer>
+        <footer class="slidefoot"><span>Local-only · nothing left your machine</span><span>15 / 15</span></footer>
       </section></div>
   </div>
   <div id="chrome">
-    <nav class="progress" id="progress" aria-label="Story progress"><button class="seg" type="button" data-goto="0" aria-label="Go to slide 1 of 11: Intro" title="Intro"><span class="fill"></span></button><button class="seg" type="button" data-goto="1" aria-label="Go to slide 2 of 11: Year in volume" title="Year in volume"><span class="fill"></span></button><button class="seg" type="button" data-goto="2" aria-label="Go to slide 3 of 11: Activity" title="Activity"><span class="fill"></span></button><button class="seg" type="button" data-goto="3" aria-label="Go to slide 4 of 11: Records" title="Records"><span class="fill"></span></button><button class="seg" type="button" data-goto="4" aria-label="Go to slide 5 of 11: Models" title="Models"><span class="fill"></span></button><button class="seg" type="button" data-goto="5" aria-label="Go to slide 6 of 11: Projects" title="Projects"><span class="fill"></span></button><button class="seg" type="button" data-goto="6" aria-label="Go to slide 7 of 11: Tools" title="Tools"><span class="fill"></span></button><button class="seg" type="button" data-goto="7" aria-label="Go to slide 8 of 11: Prime time" title="Prime time"><span class="fill"></span></button><button class="seg" type="button" data-goto="8" aria-label="Go to slide 9 of 11: Tokens and cost" title="Tokens and cost"><span class="fill"></span></button><button class="seg" type="button" data-goto="9" aria-label="Go to slide 10 of 11: Personality" title="Personality"><span class="fill"></span></button><button class="seg" type="button" data-goto="10" aria-label="Go to slide 11 of 11: Summary" title="Summary"><span class="fill"></span></button></nav>
+    <nav class="progress" id="progress" aria-label="Story progress"><button class="seg" type="button" data-goto="0" aria-label="Go to slide 1 of 15: Intro" title="Intro"><span class="fill"></span></button><button class="seg" type="button" data-goto="1" aria-label="Go to slide 2 of 15: Year in volume" title="Year in volume"><span class="fill"></span></button><button class="seg" type="button" data-goto="2" aria-label="Go to slide 3 of 15: Activity" title="Activity"><span class="fill"></span></button><button class="seg" type="button" data-goto="3" aria-label="Go to slide 4 of 15: Records" title="Records"><span class="fill"></span></button><button class="seg" type="button" data-goto="4" aria-label="Go to slide 5 of 15: Models" title="Models"><span class="fill"></span></button><button class="seg" type="button" data-goto="5" aria-label="Go to slide 6 of 15: Projects" title="Projects"><span class="fill"></span></button><button class="seg" type="button" data-goto="6" aria-label="Go to slide 7 of 15: Tools" title="Tools"><span class="fill"></span></button><button class="seg" type="button" data-goto="7" aria-label="Go to slide 8 of 15: Prime time" title="Prime time"><span class="fill"></span></button><button class="seg" type="button" data-goto="8" aria-label="Go to slide 9 of 15: Tokens and cost" title="Tokens and cost"><span class="fill"></span></button><button class="seg" type="button" data-goto="9" aria-label="Go to slide 10 of 15: Origin story" title="Origin story"><span class="fill"></span></button><button class="seg" type="button" data-goto="10" aria-label="Go to slide 11 of 15: Growth" title="Growth"><span class="fill"></span></button><button class="seg" type="button" data-goto="11" aria-label="Go to slide 12 of 15: Model journey" title="Model journey"><span class="fill"></span></button><button class="seg" type="button" data-goto="12" aria-label="Go to slide 13 of 15: Focus" title="Focus"><span class="fill"></span></button><button class="seg" type="button" data-goto="13" aria-label="Go to slide 14 of 15: Personality" title="Personality"><span class="fill"></span></button><button class="seg" type="button" data-goto="14" aria-label="Go to slide 15 of 15: Summary" title="Summary"><span class="fill"></span></button></nav>
     <div class="controls">
       <div id="exportNote" aria-hidden="true"></div>
       <div class="utility">
@@ -739,7 +888,7 @@ button{font:inherit;color:inherit}
     <p class="sr-only">Use the left and right arrow keys or tap the sides of the story to navigate. Press P to pause or play, and S to share the current slide. Each slide exports as a 1080 by 1920 PNG.</p>
   </div>
 </div>
-<script id="wrapped-data" type="application/json">{"schemaVersion":1,"generatedAt":"2026-12-16T12:00:00.000Z","year":2026,"yearLabel":"2026","all":false,"sourceSelection":"all","synthetic":true,"syntheticLabel":"Synthetic demo data — not real activity","privacyPrivate":false,"name":"Demo Explorer","totals":{"sessions":20,"turns":154,"userTurns":77,"assistantTurns":77,"sources":{"copilotCli":{"label":"GitHub Copilot CLI","sessions":12,"turns":84,"userTurns":42,"assistantTurns":42},"vscode":{"label":"VS Code Copilot Chat","sessions":8,"turns":70,"userTurns":35,"assistantTurns":35}}},"activity":{"activeDays":18,"estimatedActiveMs":18120000,"activeTimeIsEstimate":true,"idleGapCapMs":600000,"daily":[{"date":"2026-01-12","turns":8},{"date":"2026-01-20","turns":10},{"date":"2026-02-03","turns":6},{"date":"2026-02-14","turns":8},{"date":"2026-03-14","turns":12},{"date":"2026-03-15","turns":4},{"date":"2026-03-16","turns":6},{"date":"2026-03-17","turns":4},{"date":"2026-03-18","turns":8},{"date":"2026-04-22","turns":8},{"date":"2026-05-08","turns":10},{"date":"2026-06-09","turns":6},{"date":"2026-07-04","turns":6},{"date":"2026-08-19","turns":18},{"date":"2026-09-30","turns":12},{"date":"2026-10-12","turns":8},{"date":"2026-11-05","turns":12},{"date":"2026-12-02","turns":8}],"monthly":[{"month":"2026-01","turns":18},{"month":"2026-02","turns":14},{"month":"2026-03","turns":34},{"month":"2026-04","turns":8},{"month":"2026-05","turns":10},{"month":"2026-06","turns":6},{"month":"2026-07","turns":6},{"month":"2026-08","turns":18},{"month":"2026-09","turns":12},{"month":"2026-10","turns":8},{"month":"2026-11","turns":12},{"month":"2026-12","turns":8}],"weekdays":[{"weekday":"Mon","index":0,"turns":22},{"weekday":"Tue","index":1,"turns":26},{"weekday":"Wed","index":2,"turns":54},{"weekday":"Thu","index":3,"turns":12},{"weekday":"Fri","index":4,"turns":10},{"weekday":"Sat","index":5,"turns":26},{"weekday":"Sun","index":6,"turns":4}],"hours":[0,0,0,0,0,0,0,0,0,0,0,0,0,56,33,65,0,0,0,0,0,0,0,0],"busiestDay":{"date":"2026-08-19","turns":18},"primeHour":{"hour":15,"turns":65},"busiestWeekday":{"weekday":"Wed","index":2,"turns":54},"range":{"start":"2026-01-12","end":"2026-12-02"},"longestStreak":{"days":5,"start":"2026-03-14","end":"2026-03-18"},"longestSession":{"source":"copilot-cli","projectKey":"p_bd47b8225ce9e8477528","projectDisplayName":"docs-site","turns":12,"userTurns":6,"assistantTurns":6,"durationMs":2760000,"estimatedActiveMs":2760000,"models":["claude-sonnet-4.5"],"startedAt":"2026-09-30T08:00:00.000Z","endedAt":"2026-09-30T08:46:00.000Z"},"marathonSession":{"source":"copilot-cli","projectKey":"p_bd47b8225ce9e8477528","projectDisplayName":"docs-site","turns":12,"userTurns":6,"assistantTurns":6,"durationMs":2760000,"estimatedActiveMs":2760000,"models":["claude-sonnet-4.5"],"startedAt":"2026-09-30T08:00:00.000Z","endedAt":"2026-09-30T08:46:00.000Z"}},"projects":[{"normalizedKey":"p_3e3072498a1f0c4e16cb","displayName":"demo-workspace","sessions":6,"turns":52,"estimatedActiveMs":5640000},{"normalizedKey":"p_1fffcc348a5947c98fae","displayName":"analytics-kit","sessions":5,"turns":36,"estimatedActiveMs":3480000},{"normalizedKey":"p_fe781130e524b03bbd48","displayName":"design-system","sessions":5,"turns":34,"estimatedActiveMs":3960000},{"normalizedKey":"p_bd47b8225ce9e8477528","displayName":"docs-site","sessions":3,"turns":24,"estimatedActiveMs":4140000},{"normalizedKey":"folderless","displayName":"Folderless","sessions":1,"turns":8,"estimatedActiveMs":1020000}],"models":[{"name":"claude-sonnet-4.5","turns":49,"sessions":12},{"name":"gpt-5.2","turns":23,"sessions":6},{"name":"gpt-5.2-codex","turns":5,"sessions":2}],"tools":[{"name":"copilot_editFile","count":31,"success":25,"failure":6},{"name":"shell","count":28,"success":27,"failure":1},{"name":"apply_patch","count":24,"success":24,"failure":null},{"name":"read_file","count":19,"success":19,"failure":null},{"name":"run_in_terminal","count":19,"success":19,"failure":null},{"name":"copilot_readFile","count":18,"success":null,"failure":null},{"name":"grep","count":8,"success":null,"failure":null},{"name":"web_fetch","count":5,"success":null,"failure":null},{"name":"copilot_search","count":2,"success":null,"failure":null}],"files":{"extensions":[{"extension":".ts","count":35},{"extension":".js","count":20},{"extension":".tsx","count":14},{"extension":".md","count":10},{"extension":".json","count":6},{"extension":".css","count":4}],"categories":[{"category":"code","count":69},{"category":"markup","count":10},{"category":"data","count":6},{"category":"styles","count":4}]},"usage":{"input":123000,"output":29540,"cacheRead":54000,"cacheWrite":9690,"reasoning":3870,"requestCount":77},"metricAvailability":{"input":"partial","output":"available","cacheRead":"available","cacheWrite":"available","reasoning":"available","requestCount":"available"},"tokenSlide":{"supported":true,"fields":["input","output","cacheRead","cacheWrite","reasoning"],"costSupported":false},"cost":null,"personality":{"title":"Afternoon Builder Hybrid Operator","blurb":"Afternoon Builder Hybrid Operator: 154 turns across 20 sessions, with toolsmith tendencies and an estimated 302 active minutes.","traits":["Balanced across CLI (55%) and VS Code (45%)","Afternoon focus with a 15:00 peak","9 distinct tools recorded","5 projects in view","5-day active streak","High-volume marathoner"],"labels":{"time":"Afternoon Builder","source":"Hybrid Operator","tools":"Toolsmith"}},"topProject":{"normalizedKey":"p_3e3072498a1f0c4e16cb","displayName":"demo-workspace","sessions":6,"turns":52,"estimatedActiveMs":5640000},"topModel":{"name":"claude-sonnet-4.5","turns":49,"sessions":12},"topTool":{"name":"copilot_editFile","count":31,"success":25,"failure":6},"coverage":{"overall":"partial","showSlide":true,"sources":{"copilotCli":{"sessions":12,"ok":12,"partial":0,"unsupported":0},"vscode":{"sessions":8,"ok":6,"partial":2,"unsupported":0}},"statuses":{"ok":18,"partial":2,"unsupported":0},"sourceConfidence":{"high":20,"medium":0,"low":0},"metrics":{"input":{"availability":"partial","recordedBy":20,"partialBy":2,"missingBy":0,"sessions":20,"unit":"tokens"},"output":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"cacheRead":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"cacheWrite":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"reasoning":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"requestCount":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"requests"}},"warnings":["input_tokens_partial_semantics"],"sessionsWithWarnings":2,"filters":{"source":"all","year":2026,"sourceExcluded":0,"yearExcluded":0,"undatedExcluded":0},"schemaFingerprints":["sha256:60bb580c5d23b91324bf3dccc833d23dac245241a887260b14e409e07e5f4019","sha256:e09df865251d6877427de079dd36f9b7fa0ef5a5e628d5ab22a50443ffe85719"]}}</script>
+<script id="wrapped-data" type="application/json">{"schemaVersion":1,"generatedAt":"2026-12-16T12:00:00.000Z","year":2026,"yearLabel":"2026","all":false,"sourceSelection":"all","synthetic":true,"syntheticLabel":"Synthetic demo data — not real activity","privacyPrivate":false,"name":"Demo Explorer","totals":{"sessions":20,"turns":154,"userTurns":77,"assistantTurns":77,"sources":{"copilotCli":{"label":"GitHub Copilot CLI","sessions":12,"turns":84,"userTurns":42,"assistantTurns":42},"vscode":{"label":"VS Code Copilot Chat","sessions":8,"turns":70,"userTurns":35,"assistantTurns":35}}},"activity":{"activeDays":18,"estimatedActiveMs":18120000,"activeTimeIsEstimate":true,"idleGapCapMs":600000,"daily":[{"date":"2026-01-12","turns":8},{"date":"2026-01-20","turns":10},{"date":"2026-02-03","turns":6},{"date":"2026-02-14","turns":8},{"date":"2026-03-14","turns":12},{"date":"2026-03-15","turns":4},{"date":"2026-03-16","turns":6},{"date":"2026-03-17","turns":4},{"date":"2026-03-18","turns":8},{"date":"2026-04-22","turns":8},{"date":"2026-05-08","turns":10},{"date":"2026-06-09","turns":6},{"date":"2026-07-04","turns":6},{"date":"2026-08-19","turns":18},{"date":"2026-09-30","turns":12},{"date":"2026-10-12","turns":8},{"date":"2026-11-05","turns":12},{"date":"2026-12-02","turns":8}],"monthly":[{"month":"2026-01","turns":18},{"month":"2026-02","turns":14},{"month":"2026-03","turns":34},{"month":"2026-04","turns":8},{"month":"2026-05","turns":10},{"month":"2026-06","turns":6},{"month":"2026-07","turns":6},{"month":"2026-08","turns":18},{"month":"2026-09","turns":12},{"month":"2026-10","turns":8},{"month":"2026-11","turns":12},{"month":"2026-12","turns":8}],"weekdays":[{"weekday":"Mon","index":0,"turns":22},{"weekday":"Tue","index":1,"turns":26},{"weekday":"Wed","index":2,"turns":54},{"weekday":"Thu","index":3,"turns":12},{"weekday":"Fri","index":4,"turns":10},{"weekday":"Sat","index":5,"turns":26},{"weekday":"Sun","index":6,"turns":4}],"hours":[0,0,0,0,0,0,0,0,0,0,0,0,0,56,33,65,0,0,0,0,0,0,0,0],"busiestDay":{"date":"2026-08-19","turns":18},"primeHour":{"hour":15,"turns":65},"busiestWeekday":{"weekday":"Wed","index":2,"turns":54},"range":{"start":"2026-01-12","end":"2026-12-02"},"longestStreak":{"days":5,"start":"2026-03-14","end":"2026-03-18"},"longestSession":{"source":"copilot-cli","projectKey":"p_bd47b8225ce9e8477528","projectDisplayName":"docs-site","turns":12,"userTurns":6,"assistantTurns":6,"durationMs":2760000,"estimatedActiveMs":2760000,"models":["claude-sonnet-4.5"],"startedAt":"2026-09-30T08:00:00.000Z","endedAt":"2026-09-30T08:46:00.000Z"},"marathonSession":{"source":"copilot-cli","projectKey":"p_bd47b8225ce9e8477528","projectDisplayName":"docs-site","turns":12,"userTurns":6,"assistantTurns":6,"durationMs":2760000,"estimatedActiveMs":2760000,"models":["claude-sonnet-4.5"],"startedAt":"2026-09-30T08:00:00.000Z","endedAt":"2026-09-30T08:46:00.000Z"}},"projects":[{"normalizedKey":"p_3e3072498a1f0c4e16cb","displayName":"demo-workspace","sessions":6,"turns":52,"estimatedActiveMs":5640000},{"normalizedKey":"p_1fffcc348a5947c98fae","displayName":"analytics-kit","sessions":5,"turns":36,"estimatedActiveMs":3480000},{"normalizedKey":"p_fe781130e524b03bbd48","displayName":"design-system","sessions":5,"turns":34,"estimatedActiveMs":3960000},{"normalizedKey":"p_bd47b8225ce9e8477528","displayName":"docs-site","sessions":3,"turns":24,"estimatedActiveMs":4140000},{"normalizedKey":"folderless","displayName":"Folderless","sessions":1,"turns":8,"estimatedActiveMs":1020000}],"models":[{"name":"claude-sonnet-4.5","turns":49,"sessions":12},{"name":"gpt-5.2","turns":23,"sessions":6},{"name":"gpt-5.2-codex","turns":5,"sessions":2}],"tools":[{"name":"copilot_editFile","count":31,"success":25,"failure":6},{"name":"shell","count":28,"success":27,"failure":1},{"name":"apply_patch","count":24,"success":24,"failure":null},{"name":"read_file","count":19,"success":19,"failure":null},{"name":"run_in_terminal","count":19,"success":19,"failure":null},{"name":"copilot_readFile","count":18,"success":null,"failure":null},{"name":"grep","count":8,"success":null,"failure":null},{"name":"web_fetch","count":5,"success":null,"failure":null},{"name":"copilot_search","count":2,"success":null,"failure":null}],"files":{"extensions":[{"extension":".ts","count":35},{"extension":".js","count":20},{"extension":".tsx","count":14},{"extension":".md","count":10},{"extension":".json","count":6},{"extension":".css","count":4}],"categories":[{"category":"code","count":69},{"category":"markup","count":10},{"category":"data","count":6},{"category":"styles","count":4}]},"usage":{"input":123000,"output":29540,"cacheRead":54000,"cacheWrite":9690,"reasoning":3870,"requestCount":77},"metricAvailability":{"input":"partial","output":"available","cacheRead":"available","cacheWrite":"available","reasoning":"available","requestCount":"available"},"tokenSlide":{"supported":true,"fields":["input","output","cacheRead","cacheWrite","reasoning"],"costSupported":false},"cost":null,"personality":{"title":"Afternoon Builder Hybrid Operator","blurb":"Afternoon Builder Hybrid Operator: 154 turns across 20 sessions, with toolsmith tendencies and an estimated 302 active minutes.","traits":["Balanced across CLI (55%) and VS Code (45%)","Afternoon focus with a 15:00 peak","9 distinct tools recorded","5 projects in view","5-day active streak","High-volume marathoner"],"labels":{"time":"Afternoon Builder","source":"Hybrid Operator","tools":"Toolsmith"}},"origin":{"date":"2026-01-12","source":"copilot-cli","sourceLabel":"GitHub Copilot CLI","projectKey":"p_3e3072498a1f0c4e16cb","projectDisplayName":"demo-workspace","models":["gpt-5.2"],"daysSince":338,"daysSinceRef":"generated"},"growth":{"firstMonth":"2026-01","firstTurns":18,"peakMonth":"2026-03","peakTurns":34,"multiple":1.9,"activeMonths":12},"modelJourney":{"totalModels":3,"models":[{"name":"gpt-5.2","firstSeen":"2026-01-12","lastSeen":"2026-08-19","turns":23},{"name":"claude-sonnet-4.5","firstSeen":"2026-01-20","lastSeen":"2026-12-02","turns":49},{"name":"gpt-5.2-codex","firstSeen":"2026-03-15","lastSeen":"2026-06-09","turns":5}],"quarters":[{"quarter":"2026-Q1","model":"claude-sonnet-4.5","turns":20,"share":0.61},{"quarter":"2026-Q2","model":"claude-sonnet-4.5","turns":9,"share":0.75},{"quarter":"2026-Q3","model":"gpt-5.2","turns":12,"share":0.67},{"quarter":"2026-Q4","model":"claude-sonnet-4.5","turns":14,"share":1}]},"focus":{"distinctProjects":4,"activeDays":17,"avgProjectsPerDay":1.1,"mostSwitchedDay":{"date":"2026-03-14","projects":2},"singleProjectDays":15,"singleProjectShare":88,"style":"deep"},"topProject":{"normalizedKey":"p_3e3072498a1f0c4e16cb","displayName":"demo-workspace","sessions":6,"turns":52,"estimatedActiveMs":5640000},"topModel":{"name":"claude-sonnet-4.5","turns":49,"sessions":12},"topTool":{"name":"copilot_editFile","count":31,"success":25,"failure":6},"coverage":{"overall":"partial","showSlide":true,"sources":{"copilotCli":{"sessions":12,"ok":12,"partial":0,"unsupported":0},"vscode":{"sessions":8,"ok":6,"partial":2,"unsupported":0}},"statuses":{"ok":18,"partial":2,"unsupported":0},"sourceConfidence":{"high":20,"medium":0,"low":0},"metrics":{"input":{"availability":"partial","recordedBy":20,"partialBy":2,"missingBy":0,"sessions":20,"unit":"tokens"},"output":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"cacheRead":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"cacheWrite":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"reasoning":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"requestCount":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"requests"}},"warnings":["input_tokens_partial_semantics"],"sessionsWithWarnings":2,"filters":{"source":"all","year":2026,"sourceExcluded":0,"yearExcluded":0,"undatedExcluded":0},"schemaFingerprints":["sha256:60bb580c5d23b91324bf3dccc833d23dac245241a887260b14e409e07e5f4019","sha256:e09df865251d6877427de079dd36f9b7fa0ef5a5e628d5ab22a50443ffe85719"]}}</script>
 <script>(function storyRuntime() {
   'use strict';
   if (window.__wrappedBooted) return;
@@ -889,6 +1038,26 @@ button{font:inherit;color:inherit}
     function sourceLabel(source) {
       return source === 'copilot-cli' ? 'Copilot CLI' : source === 'vscode' ? 'VS Code' : 'Unknown source';
     }
+    function fmtMonthKey(key) {
+      var m = /^(\d{4})-(\d{2})$/.exec(String(key || ''));
+      return m ? MONTHS_SHORT[Number(m[2]) - 1] + ' ' + m[1] : '—';
+    }
+    function fmtQuarterKey(key) {
+      var m = /^(\d{4})-Q([1-4])$/.exec(String(key || ''));
+      return m ? 'Q' + m[2] + ' ' + m[1] : '—';
+    }
+    function fmtRatio(value) {
+      return finite(value) ? value.toFixed(1) : '—';
+    }
+    function fmtMultiple(value) {
+      if (!finite(value)) return '—';
+      return Number.isInteger(value) ? fmtInt(value) : value.toFixed(1);
+    }
+    var FOCUS_STYLES = {
+      deep: { title: 'Deep focuser', blurb: 'Most active days stayed with a single project.' },
+      juggler: { title: 'Context juggler', blurb: 'A typical active day spread across several projects.' },
+      balanced: { title: 'Balanced switcher', blurb: 'A mix of single-project days and multi-project days.' },
+    };
     function outcomeText(tool) {
       var parts = [];
       if (finite(tool.success)) parts.push(fmtInt(tool.success) + ' success');
@@ -2776,7 +2945,7 @@ button{font:inherit;color:inherit}
       var accent = S.accent;
       var accent2 = S.accent2;
       var hasTokens = !!(S.aggregate.cost || (S.tokenSlide && S.tokenSlide.supported));
-      var stepNo = hasTokens ? 9 : 8;
+      var stepNo = finite(S.stepNo) && S.stepNo > 0 ? S.stepNo : hasTokens ? 9 : 8;
       drawEyebrow(ctx, pad2(stepNo) + ' · Your Copilot personality', accent);
       var cardTop = 244;
       var padX = 44, padTop = 40;
@@ -2874,7 +3043,7 @@ button{font:inherit;color:inherit}
       var accent = S.accent;
       var accent2 = S.accent2;
       var hasTokens = !!(S.aggregate.cost || (S.tokenSlide && S.tokenSlide.supported));
-      var stepNo = hasTokens ? 9 : 8;
+      var stepNo = finite(S.stepNo) && S.stepNo > 0 ? S.stepNo : hasTokens ? 9 : 8;
       drawEyebrow(ctx, pad2(stepNo) + ' · Your Copilot personality', accent);
       var cardTop = 244;
       var padX = 44, padTop = 40;
@@ -3181,6 +3350,258 @@ button{font:inherit;color:inherit}
       );
     }
 
+    // ---------- origin / growth / journey / focus ----------
+    // Shrinks the number until number + unit fit the card width, so large
+    // values are never clipped at the right edge of the export.
+    function drawBigStat(ctx, o) {
+      drawCard(ctx, o.x, o.y, o.w, o.h);
+      var padX = 36;
+      var innerW = o.w - padX * 2;
+      setFont(ctx, 800, 25, FONT);
+      setTracking(ctx, '3.75px');
+      ctx.fillStyle = o.accent;
+      ctx.textAlign = 'left';
+      ctx.fillText(String(o.label).toUpperCase(), o.x + padX, o.y + 64);
+      setTracking(ctx, '0px');
+      var unitW = 0;
+      if (o.unit) {
+        setFont(ctx, 800, 40, FONT);
+        unitW = ctx.measureText(o.unit).width + 14;
+      }
+      var size = fitFont(ctx, o.number, Math.max(80, innerW - unitW), o.start || 172, 40, 900, FONT);
+      var base = o.numBase || o.y + o.h - (o.meta && !o.metaTop ? 84 : 44);
+      setFont(ctx, 900, size, FONT);
+      setTracking(ctx, '-0.06em');
+      ctx.fillStyle = o.accentNum
+        ? makeGrad(ctx, o.x + padX, base - size, o.x + padX + 360, base, [[0.06, '#ffffff'], [0.6, o.accent], [1, o.accent2]])
+        : '#f7f8fc';
+      ctx.fillText(o.number, o.x + padX, base);
+      var nw = ctx.measureText(o.number).width;
+      setTracking(ctx, '0px');
+      if (o.unit) {
+        setFont(ctx, 800, 40, FONT);
+        ctx.fillStyle = o.accent;
+        ctx.fillText(o.unit, o.x + padX + nw + 14, base);
+      }
+      if (o.meta) {
+        var metaY = o.metaTop ? o.y + 110 : o.y + o.h - 30;
+        var ms = fitFont(ctx, o.meta, innerW, 27, 21, 600, FONT);
+        drawFittedText(ctx, o.meta, o.x + padX, metaY, innerW, 600, ms, 'rgba(247,248,252,.65)');
+      }
+    }
+    function drawBottomNote(ctx, text) {
+      var nb = bottomNoteBaseline(ctx, text, 952);
+      drawNote(ctx, text, nb.first, 952);
+      return nb.prevBottom;
+    }
+    function drawGradText(ctx, text, x, baseline, maxW, start, min, accent, accent2) {
+      var size = fitFont(ctx, text, maxW, start, min, 900, FONT);
+      setFont(ctx, 900, size, FONT);
+      setTracking(ctx, '-0.04em');
+      ctx.fillStyle = makeGrad(ctx, x, baseline - size, x + Math.min(maxW, 700), baseline, [[0.04, '#ffffff'], [0.62, accent], [1, accent2]]);
+      ctx.fillText(text, x, baseline);
+      setTracking(ctx, '0px');
+      return size;
+    }
+    function drawCardLabel(ctx, text, x, y, accent) {
+      setFont(ctx, 800, 24, FONT);
+      setTracking(ctx, '4.3px');
+      ctx.fillStyle = accent;
+      ctx.textAlign = 'left';
+      ctx.fillText(String(text).toUpperCase(), x, y);
+      setTracking(ctx, '0px');
+    }
+
+    function drawOrigin(ctx, S) {
+      var o = S.aggregate.origin || {};
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Origin story', 'Where it all *began.*', accent, accent2) + 10;
+      var heroH = 230;
+      drawCard(ctx, 64, top, 952, heroH);
+      drawCardLabel(ctx, 'First recorded session', 104, top + 64, accent);
+      drawGradText(ctx, fmtDateKey(o.date), 104, top + 180, 872, 110, 48, accent, accent2);
+      var y = top + heroH + 26;
+      if (finite(o.daysSince)) {
+        drawBigStat(ctx, {
+          x: 64, y: y, w: 952, h: 330, label: 'Since then', number: fmtInt(o.daysSince),
+          unit: int(o.daysSince) === 1 ? 'day' : 'days', accentNum: true, accent: accent, accent2: accent2,
+          meta: 'from your first recorded session ' + (o.daysSinceRef === 'lastActive' ? 'to your latest one' : 'to the day this story was made'),
+        });
+        y += 330 + 26;
+      }
+      var facts = [];
+      if (o.sourceLabel) facts.push(['Where', o.sourceLabel]);
+      if (o.projectDisplayName) facts.push([S.privacyPrivate ? 'Project · alias' : 'Project', o.projectDisplayName]);
+      if (list(o.models).length) facts.push([list(o.models).length === 1 ? 'Model' : 'Models', list(o.models).join(', ')]);
+      if (facts.length) {
+        var rowH = 70;
+        var cardH = 40 + facts.length * rowH;
+        drawCard(ctx, 64, y, 952, cardH);
+        for (var i = 0; i < facts.length; i += 1) {
+          var base = y + 66 + i * rowH;
+          setFont(ctx, 800, 22, FONT);
+          setTracking(ctx, '3px');
+          ctx.fillStyle = accent;
+          ctx.fillText(facts[i][0].toUpperCase(), 104, base);
+          setTracking(ctx, '0px');
+          var vs = fitFont(ctx, facts[i][1], 872 - 250, 34, 22, 800, FONT);
+          drawFittedText(ctx, facts[i][1], 104 + 250, base, 872 - 250, 800, vs, '#f7f8fc');
+        }
+      }
+      drawBottomNote(ctx, 'The earliest dated session in view. Only details your local logs recorded are shown; anything missing is left out, not guessed.');
+    }
+
+    function drawGrowth(ctx, S) {
+      var g = S.aggregate.growth || {};
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Growth', 'From first steps to *full stride.*', accent, accent2) + 10;
+      var cardH = 360;
+      drawBigStat(ctx, { x: 64, y: top, w: 466, h: cardH, label: 'Then', number: fmtInt(g.firstTurns), unit: 'turns', meta: fmtMonthKey(g.firstMonth) + ' · first active month', metaTop: true, accent: accent, accent2: accent2 });
+      drawBigStat(ctx, { x: 550, y: top, w: 466, h: cardH, label: 'Peak', number: fmtInt(g.peakTurns), unit: 'turns', meta: fmtMonthKey(g.peakMonth) + ' · busiest month', metaTop: true, accentNum: true, accent: accent, accent2: accent2 });
+      var gy = top + cardH + 26;
+      var gh = 380;
+      drawCard(ctx, 64, gy, 952, gh);
+      drawCardLabel(ctx, 'Growth multiple', 104, gy + 64, accent);
+      var mult = fmtMultiple(g.multiple) + '×';
+      var size = fitFont(ctx, mult, 872, 220, 60, 900, FONT);
+      setFont(ctx, 900, size, FONT);
+      setTracking(ctx, '-0.06em');
+      ctx.fillStyle = makeGrad(ctx, 104, gy + 90, 104 + 700, gy + 280, [[0.06, '#ffffff'], [0.58, accent], [1, accent2]]);
+      ctx.fillText(mult, 104, gy + 270);
+      setTracking(ctx, '0px');
+      var ms = fitFont(ctx, 'more turns in your peak month than in your first', 872, 34, 22, 700, FONT);
+      drawFittedText(ctx, 'more turns in your peak month than in your first', 104, gy + 336, 872, 700, ms, 'rgba(247,248,252,.78)');
+      drawBottomNote(ctx, 'Compares your first active month with your busiest one across ' + fmtInt(g.activeMonths) + ' active months on record. Months with no turns are not counted.');
+    }
+
+    function dayNo(key) {
+      var p = parseDateKey(key);
+      return p ? Math.floor(Date.UTC(p.y, p.m - 1, p.d) / 86400000) : 0;
+    }
+    function drawJourney(ctx, S) {
+      var mj = S.aggregate.modelJourney || {};
+      var models = list(mj.models);
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Model journey', 'Your *model journey.*', accent, accent2) + 10;
+      var noteText = 'Based only on sessions where local logs recorded a model name. Dates use each session\'s start and end.';
+      var noteTop = bottomNoteBaseline(ctx, noteText, 952).prevBottom;
+      var rowH = 100;
+      var cardH = 92 + models.length * rowH;
+      drawCard(ctx, 64, top, 952, cardH);
+      setFont(ctx, 800, 29, FONT);
+      ctx.fillStyle = '#f7f8fc';
+      ctx.fillText('First seen → last seen', 100, top + 62);
+      var more = int(mj.totalModels) > models.length ? ' · top ' + models.length + ' of ' + fmtInt(mj.totalModels) + ' by turns' : '';
+      setFont(ctx, 600, 23, FONT);
+      ctx.fillStyle = 'rgba(247,248,252,.5)';
+      ctx.textAlign = 'right';
+      ctx.fillText('by first use' + more, 980, top + 62);
+      ctx.textAlign = 'left';
+      var min = Infinity;
+      var max = -Infinity;
+      for (var k = 0; k < models.length; k += 1) {
+        min = Math.min(min, dayNo(models[k].firstSeen));
+        max = Math.max(max, dayNo(models[k].lastSeen));
+      }
+      var span = max - min;
+      var grad = makeGrad(ctx, 100, 0, 980, 0, [[0, accent], [1, accent2]]);
+      for (var i = 0; i < models.length; i += 1) {
+        var m = models[i];
+        var ry = top + 92 + i * rowH;
+        var val = fmtInt(m.turns);
+        setFont(ctx, 600, 22, FONT);
+        var uw = ctx.measureText(' turns').width;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(247,248,252,.52)';
+        ctx.fillText(' turns', 980, ry + 30);
+        setFont(ctx, 800, 28, FONT);
+        var vw = ctx.measureText(val).width;
+        ctx.fillStyle = '#f7f8fc';
+        ctx.fillText(val, 980 - uw, ry + 30);
+        ctx.textAlign = 'left';
+        drawFittedText(ctx, m.name, 100, ry + 30, 880 - vw - uw - 24, 700, 28, 'rgba(247,248,252,.9)');
+        var left = span > 0 ? (dayNo(m.firstSeen) - min) / span : 0;
+        var width = span > 0 ? Math.max(0.02, (dayNo(m.lastSeen) - dayNo(m.firstSeen)) / span) : 1;
+        left = Math.min(0.98, left);
+        width = Math.min(1 - left, width);
+        fillRound(ctx, 100, ry + 46, 880, 14, 7, 'rgba(255,255,255,.09)');
+        fillRound(ctx, 100 + 880 * left, ry + 46, Math.max(14, 880 * width), 14, 7, grad);
+        setFont(ctx, 600, 22, FONT);
+        ctx.fillStyle = 'rgba(247,248,252,.52)';
+        ctx.fillText(m.firstSeen === m.lastSeen ? fmtDateKey(m.firstSeen) : fmtDateRange(m.firstSeen, m.lastSeen), 100, ry + 88);
+      }
+      // Quarter leaders: keep the most recent rows that fit above the note.
+      var quarters = list(mj.quarters).slice(-6);
+      var qy = top + cardH + 26;
+      var cellH = 96;
+      var gap = 12;
+      var avail = noteTop - 24 - qy;
+      var maxRows = Math.floor((avail - 72 + gap) / (cellH + gap));
+      if (maxRows > 0 && quarters.length) {
+        var rows = Math.min(maxRows, Math.ceil(quarters.length / 2));
+        quarters = quarters.slice(-rows * 2);
+        rows = Math.ceil(quarters.length / 2);
+        var qh = 72 + rows * cellH + (rows - 1) * gap + 28;
+        drawCard(ctx, 64, qy, 952, qh);
+        setFont(ctx, 800, 29, FONT);
+        ctx.fillStyle = '#f7f8fc';
+        ctx.fillText('Leading model by quarter', 100, qy + 58);
+        var cw = (880 - 14) / 2;
+        for (var q = 0; q < quarters.length; q += 1) {
+          var cx = 100 + (q % 2) * (cw + 14);
+          var cy = qy + 80 + Math.floor(q / 2) * (cellH + gap);
+          fillRound(ctx, cx, cy, cw, cellH, 22, 'rgba(255,255,255,.05)');
+          strokeRound(ctx, cx + 0.5, cy + 0.5, cw - 1, cellH - 1, 22, 'rgba(255,255,255,.1)', 1);
+          setFont(ctx, 800, 20, FONT);
+          setTracking(ctx, '2.5px');
+          ctx.fillStyle = accent;
+          ctx.fillText(fmtQuarterKey(quarters[q].quarter).toUpperCase(), cx + 20, cy + 30);
+          setTracking(ctx, '0px');
+          drawFittedText(ctx, quarters[q].model || '—', cx + 20, cy + 62, cw - 40, 800, 26, '#f7f8fc');
+          if (finite(quarters[q].share)) {
+            setFont(ctx, 600, 19, FONT);
+            ctx.fillStyle = 'rgba(247,248,252,.5)';
+            ctx.fillText(Math.round(quarters[q].share * 100) + '% of attributed turns', cx + 20, cy + 86);
+          }
+        }
+      }
+      drawBottomNote(ctx, noteText);
+    }
+
+    function drawFocus(ctx, S) {
+      var f = S.aggregate.focus || {};
+      var style = FOCUS_STYLES[f.style] || FOCUS_STYLES.balanced;
+      var busy = f.mostSwitchedDay || {};
+      var accent = S.accent;
+      var accent2 = S.accent2;
+      var top = drawHeader(ctx, pad2(S.stepNo) + ' · Focus', 'Deep focus or *juggling act?*', accent, accent2) + 10;
+      var heroH = 250;
+      drawCard(ctx, 64, top, 952, heroH);
+      drawCardLabel(ctx, 'Your style', 104, top + 64, accent);
+      drawGradText(ctx, style.title, 104, top + 160, 872, 92, 48, accent, accent2);
+      var bs = fitFont(ctx, style.blurb, 872, 32, 22, 700, FONT);
+      drawFittedText(ctx, style.blurb, 104, top + 214, 872, 700, bs, 'rgba(247,248,252,.78)');
+      var y = top + heroH + 26;
+      drawBigStat(ctx, {
+        x: 64, y: y, w: 466, h: 330, label: 'Projects / day', number: fmtRatio(f.avgProjectsPerDay), unit: 'avg', accentNum: true,
+        meta: fmtInt(f.distinctProjects) + (int(f.distinctProjects) === 1 ? ' project' : ' projects') + ' · ' + fmtInt(f.activeDays) + ' days',
+        accent: accent, accent2: accent2,
+      });
+      drawBigStat(ctx, {
+        x: 550, y: y, w: 466, h: 330, label: 'Single-project', number: fmtInt(f.singleProjectShare) + '%',
+        meta: fmtInt(f.singleProjectDays) + ' of ' + fmtInt(f.activeDays) + ' days on one project', accent: accent, accent2: accent2,
+      });
+      y += 330 + 26;
+      drawBigStat(ctx, {
+        x: 64, y: y, w: 952, h: 300, label: 'Most context-switched day', number: fmtInt(busy.projects),
+        unit: int(busy.projects) === 1 ? 'project' : 'projects', meta: fmtDateKey(busy.date), start: 150, accent: accent, accent2: accent2,
+      });
+      drawBottomNote(ctx, 'Distinct attributed projects per day, by session start. Folderless and unattributed chats are left out of switching counts.');
+    }
+
     var SLIDE_STYLE = {
       intro: { accent: '#b8ff3d', accent2: '#7c5cff' },
       volume: { accent: '#5cf2d6', accent2: '#4f7dff' },
@@ -3191,6 +3612,10 @@ button{font:inherit;color:inherit}
       tools: { accent: '#5ad8ff', accent2: '#b8ff3d' },
       peak: { accent: '#ffd55c', accent2: '#ff8a5c' },
       tokens: { accent: '#7cf2b0', accent2: '#4f9dff' },
+      origin: { accent: '#7cc4ff', accent2: '#b48cff' },
+      growth: { accent: '#5cf2d6', accent2: '#b8ff3d' },
+      journey: { accent: '#5ad8ff', accent2: '#ff7ac6' },
+      focus: { accent: '#ff7ac6', accent2: '#ffb84d' },
       personality: { accent: '#ff9f6b', accent2: '#c17cff' },
       summary: { accent: '#b8ff3d', accent2: '#7c5cff' },
     };
@@ -3225,6 +3650,10 @@ button{font:inherit;color:inherit}
       if (id === 'tools') return drawTools(ctx, S);
       if (id === 'peak') return drawPeak(ctx, S);
       if (id === 'tokens') return drawTokens(ctx, S);
+      if (id === 'origin') return drawOrigin(ctx, S);
+      if (id === 'growth') return drawGrowth(ctx, S);
+      if (id === 'journey') return drawJourney(ctx, S);
+      if (id === 'focus') return drawFocus(ctx, S);
       if (id === 'personality') return drawPersonalityFull(ctx, S);
       if (id === 'summary') return drawSummary(ctx, S);
     }
@@ -3233,6 +3662,7 @@ button{font:inherit;color:inherit}
       idx = clamp(idx, 0, Math.max(0, total - 1));
       var el = slides[idx] || slides[0] || null;
       var S = stateFor(el);
+      S.stepNo = idx;
       var canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;

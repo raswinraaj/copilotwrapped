@@ -539,3 +539,67 @@ test('without --no-open the written story is handed to deps.openBrowser', async 
     rmTmp(tmp);
   }
 });
+// ---------------------------------------------------------------------------
+// Story metric slides: origin, growth, model journey, focus.
+// ---------------------------------------------------------------------------
+
+const METRIC_SLIDES = ['origin', 'growth', 'journey', 'focus'];
+
+function slideIdsOf(html) {
+  return [...html.matchAll(/<section class="slide[^"]*" id="slide-([a-z]+)"/g)].map((m) => m[1]);
+}
+
+test('demo story renders all four metric slides with consecutive eyebrow numbers', async () => {
+  const tmp = mkTmp('cw-e2e-metrics-');
+  try {
+    const outFile = path.join(tmp, 'story.html');
+    const { code } = await run(['--demo', '--no-open', '--out', outFile]);
+    assert.equal(code, 0);
+    const html = fs.readFileSync(outFile, 'utf8');
+    const ids = slideIdsOf(html);
+    for (const id of METRIC_SLIDES) assert.ok(ids.includes(id), `demo story missing ${id} slide`);
+    assert.deepEqual(ids.slice(ids.indexOf('origin'), ids.indexOf('focus') + 1), METRIC_SLIDES);
+    assert.ok(ids.indexOf('origin') > ids.indexOf('peak') && ids.indexOf('focus') < ids.indexOf('personality'));
+    const numbers = [...html.matchAll(/<div class="eyebrow reveal" style="--i:0">(\d{2}) · /g)].map((m) => Number(m[1]));
+    assert.deepEqual(numbers, numbers.map((_, i) => i + 1), 'eyebrow numbers must be consecutive');
+  } finally {
+    rmTmp(tmp);
+  }
+});
+
+test('--demo --private aliases the origin project like the Projects slide', async () => {
+  const { code, out } = await run(['--demo', '--private', '--json']);
+  assert.equal(code, 0);
+  const agg = JSON.parse(out);
+  assert.match(agg.origin.projectDisplayName, /^Project [A-Z]+$/);
+  assert.match(agg.origin.projectKey, /^private-[a-z]+$/);
+});
+
+test('single-month fixture omits the growth slide and leaks no raw content', async () => {
+  const tmp = mkTmp('cw-e2e-metrics-fixture-');
+  try {
+    const cliRoot = writeCliFixture(tmp);
+    const outFile = path.join(tmp, 'story.html');
+    const { code } = await run(
+      ['--copilot-dir', cliRoot, '--year', '2026', '--no-open', '--out', outFile],
+      { env: hermeticEnv(tmp), homeDir: path.join(tmp, 'home') },
+    );
+    assert.equal(code, 0);
+    const html = fs.readFileSync(outFile, 'utf8');
+    const ids = slideIdsOf(html);
+    assert.ok(ids.includes('origin'), 'origin slide should render for a dated session');
+    assert.ok(!ids.includes('growth'), 'growth slide must be omitted with a single active month');
+    assertNoSecrets(html, 'metric slides HTML');
+    assert.ok(!html.includes(SECRET_PATH), 'metric slides leaked the fixture cwd path');
+    assert.ok(!html.includes('sess-complete-001'), 'metric slides leaked a session id');
+  } finally {
+    rmTmp(tmp);
+  }
+});
+
+test('an empty selection renders none of the metric slides', async () => {
+  const { buildSlideList } = await import('../src/story.js');
+  const { aggregateSessions } = await import('../src/aggregate.js');
+  const ids = buildSlideList(aggregateSessions([], { year: 2026 })).map((s) => s.id);
+  for (const id of METRIC_SLIDES) assert.ok(!ids.includes(id), `${id} slide rendered without data`);
+});

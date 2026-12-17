@@ -18,7 +18,7 @@ export const STORY_CSP = [
   "form-action 'none'",
 ].join('; ');
 
-export const SLIDE_IDS = ['intro', 'volume', 'activity', 'records', 'models', 'projects', 'tools', 'peak', 'tokens', 'personality', 'summary'];
+export const SLIDE_IDS = ['intro', 'volume', 'activity', 'records', 'models', 'projects', 'tools', 'peak', 'tokens', 'origin', 'growth', 'journey', 'focus', 'personality', 'summary'];
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -32,6 +32,10 @@ const SLIDE_LABELS = {
   tools: 'Tools',
   peak: 'Prime time',
   tokens: 'Tokens and cost',
+  origin: 'Origin story',
+  growth: 'Growth',
+  journey: 'Model journey',
+  focus: 'Focus',
   personality: 'Personality',
   summary: 'Summary',
 };
@@ -103,6 +107,32 @@ function formatDateRange(startKey, endKey) {
   if (a.y === b.y) return `${MONTHS_SHORT[a.m - 1]} ${a.d} – ${MONTHS_SHORT[b.m - 1]} ${b.d}, ${a.y}`;
   return `${formatDateKey(a.key)} – ${formatDateKey(b.key)}`;
 }
+
+export function formatMonthKey(key) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(key || ''));
+  if (!m) return '—';
+  return `${MONTHS_SHORT[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+export function formatQuarterKey(key) {
+  const m = /^(\d{4})-Q([1-4])$/.exec(String(key || ''));
+  return m ? `Q${m[2]} ${m[1]}` : '—';
+}
+
+export function formatRatio(value) {
+  return finite(value) ? value.toFixed(1) : '—';
+}
+
+export function formatMultiple(value) {
+  if (!finite(value)) return '—';
+  return Number.isInteger(value) ? formatInt(value) : value.toFixed(1);
+}
+
+export const FOCUS_STYLES = {
+  deep: { title: 'Deep focuser', blurb: 'Most active days stayed with a single project.' },
+  juggler: { title: 'Context juggler', blurb: 'A typical active day spread across several projects.' },
+  balanced: { title: 'Balanced switcher', blurb: 'A mix of single-project days and multi-project days.' },
+};
 
 export function formatCostValue(cost) {
   if (!cost || !finite(cost.totalCost)) return '—';
@@ -658,6 +688,133 @@ function tokensSlide(aggregate, state) {
     </div>`;
 }
 
+function originSlide(aggregate, state) {
+  const o = aggregate.origin;
+  const facts = [];
+  if (o.sourceLabel) facts.push(['Where', esc(o.sourceLabel)]);
+  if (o.projectDisplayName) facts.push([aggregate.privacyPrivate ? 'Project · private alias' : 'Project', esc(o.projectDisplayName)]);
+  if (list(o.models).length) facts.push([list(o.models).length === 1 ? 'Model' : 'Models', esc(list(o.models).join(', '))]);
+  const factRows = facts
+    .map(([k, v], i) => `<div class="fact-row ${reveal(3)}" ${rvAttr(4 + i)}><span class="fact-k">${k}</span><span class="fact-v">${v}</span></div>`)
+    .join('');
+  const days = finite(o.daysSince)
+    ? `<div class="card record ${reveal(3, 'pop')}" ${rvAttr(3)}>
+        <div class="record-k">Since then</div>
+        <div class="record-v"><span class="record-num accent" data-fit>${formatInt(o.daysSince)}</span><span class="record-unit">${int(o.daysSince) === 1 ? 'day' : 'days'}</span></div>
+        <div class="record-meta">from your first recorded session ${o.daysSinceRef === 'lastActive' ? 'to your latest one' : 'to the day this story was made'}</div>
+      </div>`
+    : '';
+  return `<div class="content">
+      ${eyebrow(state.stepNos.origin, 'Origin story')}
+      <h2 class="h2 ${reveal(1)}" ${rvAttr(1)}>Where it all <span class="txt-accent">began.</span></h2>
+      <div class="card hero-model ${reveal(2)}" ${rvAttr(2)}>
+        <div class="card-label">First recorded session</div>
+        <div class="hero-big-name grad">${esc(formatDateKey(o.date))}</div>
+      </div>
+      ${days}
+      ${factRows ? `<div class="card fact-card ${reveal(3)}" ${rvAttr(4)}>${factRows}</div>` : ''}
+      <p class="note-line ${reveal(5)}" ${rvAttr(7)}>The earliest dated session in view. Only details your local logs recorded are shown; anything missing is left out, not guessed.</p>
+    </div>`;
+}
+
+function growthSlide(aggregate, state) {
+  const g = aggregate.growth;
+  return `<div class="content">
+      ${eyebrow(state.stepNos.growth, 'Growth')}
+      <h2 class="h2 ${reveal(1)}" ${rvAttr(1)}>From first steps to <span class="txt-accent">full stride.</span></h2>
+      <div class="record-grid">
+        <div class="card record ${reveal(2)}" ${rvAttr(2)}>
+          <div class="record-k">Then</div>
+          <div class="record-meta">${esc(formatMonthKey(g.firstMonth))} · first active month</div>
+          <div class="record-v"><span class="record-num" data-fit>${formatInt(g.firstTurns)}</span><span class="record-unit">turns</span></div>
+        </div>
+        <div class="card record ${reveal(2, 'pop')}" ${rvAttr(3)}>
+          <div class="record-k">Peak</div>
+          <div class="record-meta">${esc(formatMonthKey(g.peakMonth))} · busiest month</div>
+          <div class="record-v"><span class="record-num accent" data-fit>${formatInt(g.peakTurns)}</span><span class="record-unit">turns</span></div>
+        </div>
+      </div>
+      <div class="card growth-card ${reveal(3, 'pop')}" ${rvAttr(4)}>
+        <div class="card-label">Growth multiple</div>
+        <div class="growth-v"><span class="growth-num" data-fit>${esc(formatMultiple(g.multiple))}×</span></div>
+        <div class="hero-meta">more turns in your peak month than in your first</div>
+      </div>
+      <p class="note-line ${reveal(5)}" ${rvAttr(6)}>Compares your first active month with your busiest one across ${formatInt(g.activeMonths)} active months on record. Months with no turns are not counted.</p>
+    </div>`;
+}
+
+function journeySlide(aggregate, state) {
+  const mj = aggregate.modelJourney;
+  const models = list(mj.models);
+  const dayNo = (key) => {
+    const d = utcDateFromKey(key);
+    return d ? Math.floor(d.getTime() / 86400000) : 0;
+  };
+  const min = models.reduce((m, x) => Math.min(m, dayNo(x.firstSeen)), Infinity);
+  const max = models.reduce((m, x) => Math.max(m, dayNo(x.lastSeen)), -Infinity);
+  const span = max - min;
+  const rows = models
+    .map((m, i) => {
+      const left = span > 0 ? ((dayNo(m.firstSeen) - min) / span) * 100 : 0;
+      const width = span > 0 ? Math.max(2, ((dayNo(m.lastSeen) - dayNo(m.firstSeen)) / span) * 100) : 100;
+      const range = m.firstSeen === m.lastSeen ? formatDateKey(m.firstSeen) : formatDateRange(m.firstSeen, m.lastSeen);
+      return `<div class="journey-row ${reveal(3 + Math.min(i, 3))}" style="--i:${4 + i}">
+          <div class="journey-head"><span class="lineup-name">${esc(m.name)}</span><span class="lineup-val">${formatInt(m.turns)}<small>turns</small></span></div>
+          <div class="journey-track"><i style="left:${Math.min(98, left).toFixed(1)}%;width:${Math.min(100 - Math.min(98, left), width).toFixed(1)}%"></i></div>
+          <span class="lineup-sub">${esc(range)}</span>
+        </div>`;
+    })
+    .join('');
+  const quarters = list(mj.quarters).slice(-4);
+  const qCells = quarters
+    .map((q) => `<div class="quarter-cell"><span class="quarter-k">${esc(formatQuarterKey(q.quarter))}</span><span class="quarter-v">${esc(q.model)}</span>${finite(q.share) ? `<span class="quarter-s">${Math.round(q.share * 100)}% of attributed turns</span>` : ''}</div>`)
+    .join('');
+  const more = int(mj.totalModels) > models.length ? ` · top ${models.length} of ${formatInt(mj.totalModels)} by turns` : '';
+  return `<div class="content">
+      ${eyebrow(state.stepNos.journey, 'Model journey')}
+      <h2 class="h2 ${reveal(1)}" ${rvAttr(1)}>Your <span class="txt-accent">model journey.</span></h2>
+      <div class="card lineup-card fit ${reveal(2)}" ${rvAttr(2)}>
+        <div class="lineup-title"><span>First seen → last seen</span><span class="muted">${esc(`by first use${more}`)}</span></div>
+        <div class="journey">${rows}</div>
+      </div>
+      ${qCells ? `<div class="card quarter-card ${reveal(4)}" ${rvAttr(5)}><div class="lineup-title"><span>Leading model by quarter</span></div><div class="quarter-grid">${qCells}</div></div>` : ''}
+      <p class="note-line ${reveal(5)}" ${rvAttr(6)}>Based only on sessions where local logs recorded a model name. Dates use each session's start and end.</p>
+    </div>`;
+}
+
+function focusSlide(aggregate, state) {
+  const f = aggregate.focus;
+  const style = FOCUS_STYLES[f.style] || FOCUS_STYLES.balanced;
+  const busy = f.mostSwitchedDay;
+  return `<div class="content">
+      ${eyebrow(state.stepNos.focus, 'Focus')}
+      <h2 class="h2 ${reveal(1)}" ${rvAttr(1)}>Deep focus or <span class="txt-accent">juggling act?</span></h2>
+      <div class="card hero-model ${reveal(2, 'pop')}" ${rvAttr(2)}>
+        <div class="card-label">Your style</div>
+        <div class="hero-big-name grad">${esc(style.title)}</div>
+        <div class="hero-meta">${esc(style.blurb)}</div>
+      </div>
+      <div class="record-grid">
+        <div class="card record ${reveal(3)}" ${rvAttr(3)}>
+          <div class="record-k">Projects per day</div>
+          <div class="record-v"><span class="record-num accent" data-fit>${esc(formatRatio(f.avgProjectsPerDay))}</span><span class="record-unit">avg</span></div>
+          <div class="record-meta">across ${formatInt(f.activeDays)} active ${int(f.activeDays) === 1 ? 'day' : 'days'} · ${formatInt(f.distinctProjects)} ${int(f.distinctProjects) === 1 ? 'project' : 'projects'} in all</div>
+        </div>
+        <div class="card record ${reveal(3, 'pop')}" ${rvAttr(4)}>
+          <div class="record-k">Single-project days</div>
+          <div class="record-v"><span class="record-num" data-fit>${formatInt(f.singleProjectShare)}%</span></div>
+          <div class="record-meta">${formatInt(f.singleProjectDays)} of ${formatInt(f.activeDays)} days on just one project</div>
+        </div>
+      </div>
+      <div class="card record ${reveal(4)}" ${rvAttr(5)}>
+        <div class="record-k">Most context-switched day</div>
+        <div class="record-v"><span class="record-num" data-fit>${formatInt(busy.projects)}</span><span class="record-unit">${int(busy.projects) === 1 ? 'project' : 'projects'}</span></div>
+        <div class="record-meta">${esc(formatDateKey(busy.date))}</div>
+      </div>
+      <p class="note-line ${reveal(5)}" ${rvAttr(6)}>Distinct attributed projects per day, by session start. Folderless and unattributed chats are left out of switching counts.</p>
+    </div>`;
+}
+
 function personalitySlide(aggregate, state) {
   const p = state.personality;
   const labels = p.labels || {};
@@ -754,12 +911,24 @@ export function buildSlideList(aggregate) {
   if (tokenSlide.supported || a.cost) {
     defs.push({ id: 'tokens', accent: '#7cf2b0', accent2: '#4f9dff', render: () => tokensSlide(a, state) });
   }
+  if (a.origin && a.origin.date) defs.push({ id: 'origin', accent: '#7cc4ff', accent2: '#b48cff', render: () => originSlide(a, state) });
+  if (a.growth) defs.push({ id: 'growth', accent: '#5cf2d6', accent2: '#b8ff3d', render: () => growthSlide(a, state) });
+  if (a.modelJourney && list(a.modelJourney.models).length) {
+    defs.push({ id: 'journey', accent: '#5ad8ff', accent2: '#ff7ac6', render: () => journeySlide(a, state) });
+  }
+  if (a.focus && a.focus.mostSwitchedDay) defs.push({ id: 'focus', accent: '#ff7ac6', accent2: '#ffb84d', render: () => focusSlide(a, state) });
   defs.push(
     { id: 'personality', accent: '#ff9f6b', accent2: '#c17cff', render: () => personalitySlide(a, state) },
     { id: 'summary', accent: '#b8ff3d', accent2: '#7c5cff', render: () => summarySlide(a, state) }
   );
-  state.tokensStepNo = 8;
-  state.personalityStepNo = defs.some((d) => d.id === 'tokens') ? 9 : 8;
+  // Eyebrow numbers follow slide position so they stay consecutive when
+  // optional slides are omitted (intro is unnumbered at index 0).
+  state.stepNos = {};
+  defs.forEach((d, i) => {
+    state.stepNos[d.id] = i;
+  });
+  state.tokensStepNo = state.stepNos.tokens;
+  state.personalityStepNo = state.stepNos.personality;
   return defs.map((d) => ({
     id: d.id,
     label: SLIDE_LABELS[d.id] || d.id,
