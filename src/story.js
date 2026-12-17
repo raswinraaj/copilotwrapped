@@ -287,25 +287,25 @@ function volumeSlide(aggregate, state) {
       <div class="hero-volume">
         <div class="card vol-card ${reveal(2)}" ${rvAttr(2)}>
           <div class="vol-label">Sessions</div>
-          <div class="vol-num">${formatInt(sessions)}</div>
+          <div class="vol-num" data-fit>${formatInt(sessions)}</div>
           <div class="vol-sub">${formatInt(state.activity.activeDays)} active days</div>
         </div>
         <div class="card vol-card ${reveal(2, 'pop')}" ${rvAttr(3)}>
           <div class="vol-label">Turns</div>
-          <div class="vol-num small">${formatInt(totals.turns)}</div>
+          <div class="vol-num small" data-fit>${formatInt(totals.turns)}</div>
           <div class="vol-sub">${formatInt(totals.userTurns)} you · ${formatInt(totals.assistantTurns)} Copilot</div>
         </div>
       </div>
       <div class="source-grid">
         <div class="card source-card cli ${reveal(3)}" ${rvAttr(4)}>
           <div class="source-name"><span class="source-dot"></span>GitHub Copilot CLI</div>
-          <div class="source-big"><b>${formatInt(cliSessions)}</b><span>sessions</span></div>
+          <div class="source-big"><b data-fit>${formatInt(cliSessions)}</b><span>sessions</span></div>
           <div class="source-meta">${formatInt(cli.turns)} turns · ${formatInt(cli.userTurns)} yours</div>
           <div class="bar"><i style="--w:${sessions > 0 ? cliShare : 0}%"></i></div>
         </div>
         <div class="card source-card vs ${reveal(3)}" ${rvAttr(4)}>
           <div class="source-name"><span class="source-dot"></span>VS Code Copilot Chat</div>
-          <div class="source-big"><b>${formatInt(vsSessions)}</b><span>sessions</span></div>
+          <div class="source-big"><b data-fit>${formatInt(vsSessions)}</b><span>sessions</span></div>
           <div class="source-meta">${formatInt(vs.turns)} turns · ${formatInt(vs.userTurns)} yours</div>
           <div class="bar"><i style="--w:${sessions > 0 ? vsShare : 0}%"></i></div>
         </div>
@@ -347,12 +347,12 @@ function activitySlide(aggregate, state) {
       <div class="activity-top">
         <div class="card time-card ${reveal(2)}" ${rvAttr(2)}>
           <div class="card-label">Estimated active time</div>
-          <div class="time-big">${formatDuration(activity.estimatedActiveMs)}</div>
+          <div class="time-big" data-fit>${formatDuration(activity.estimatedActiveMs)}</div>
           <div class="card-note">Joining activity timestamps and capping idle gaps at 10 minutes. This is an estimate, not a stopwatch.</div>
         </div>
         <div class="card mini-card ${reveal(2, 'pop')}" ${rvAttr(3)}>
           <div class="card-label">Active days</div>
-          <div class="mini-big">${formatInt(activity.activeDays)}</div>
+          <div class="mini-big" data-fit>${formatInt(activity.activeDays)}</div>
           <div class="mini-label">days with at least one turn</div>
         </div>
       </div>
@@ -378,7 +378,7 @@ function recordsSlide(aggregate, state) {
   const streakMeta = streakDays > 0 ? formatDateRange(streak.start, streak.end) : 'No activity streak yet';
   const busyMeta = busy ? formatDateKey(busy.date) : 'No dated turns yet';
   const marathon = mar
-    ? `<div class="marathon-num">${formatInt(mar.turns)}<span>turns</span></div>
+    ? `<div class="marathon-num" data-fit>${formatInt(mar.turns)}<span>turns</span></div>
        <div class="marathon-meta">${formatDuration(mar.estimatedActiveMs)} estimated active · ${formatDuration(mar.durationMs)} tracked span</div>
        <div class="marathon-sub">Source: ${esc(sourceLabel(mar.source))}${list(mar.models).length ? ` · Models: ${esc(list(mar.models).join(', '))}` : ' · No model names recorded'}</div>`
     : `<div class="marathon-meta">No timestamped sessions are available yet.</div><div class="marathon-sub">A marathon session appears once local logs include timestamped turns.</div>`;
@@ -388,12 +388,12 @@ function recordsSlide(aggregate, state) {
       <div class="record-grid">
         <div class="card record ${reveal(2)}" ${rvAttr(2)}>
           <div class="record-k">Longest streak</div>
-          <div class="record-v"><span class="record-num accent">${formatInt(streakDays)}</span><span class="record-unit">${streakDays === 1 ? 'day' : 'days'}</span></div>
+          <div class="record-v"><span class="record-num accent" data-fit>${formatInt(streakDays)}</span><span class="record-unit">${streakDays === 1 ? 'day' : 'days'}</span></div>
           <div class="record-meta">${esc(streakMeta)}</div>
         </div>
         <div class="card record ${reveal(2, 'pop')}" ${rvAttr(3)}>
           <div class="record-k">Biggest day</div>
-          <div class="record-v"><span class="record-num">${busy ? formatInt(busy.turns) : '—'}</span><span class="record-unit">turns</span></div>
+          <div class="record-v"><span class="record-num" data-fit>${busy ? formatInt(busy.turns) : '—'}</span><span class="record-unit">turns</span></div>
           <div class="record-meta">${esc(busyMeta)}</div>
         </div>
       </div>
@@ -616,7 +616,7 @@ function tokensSlide(aggregate, state) {
   const hero = cost
     ? `<div class="card cost-card ${reveal(2)}" ${rvAttr(2)}>
         <div class="card-label">Estimated cost</div>
-        <div class="cost-big">${esc(currencyDigits)}</div>
+        <div class="cost-big" data-fit>${esc(currencyDigits)}</div>
         <div class="card-note">Local price table ${esc(String(cost.priceTableVersion || 'unversioned'))} · ${esc(String(cost.currency || 'USD'))} · estimated from token counters, not a bill.</div>
       </div>`
     : `<div class="callout ${reveal(2)}" ${rvAttr(2)}><span class="callout-mark">i</span><span>Cost omitted: a complete local price table and complete input and output counters are both required. Unsupported cost is never guessed.</span></div>`;
@@ -760,7 +760,7 @@ function coverageSlide(aggregate, state) {
     const s = sources[key] || { sessions: 0, ok: 0, partial: 0, unsupported: 0 };
     return `<div class="card cov-source ${reveal(3)}" style="--i:4">
         <div class="cov-source-title">${title}</div>
-        <div class="cov-source-big">${formatInt(s.sessions)}<small>sessions</small></div>
+        <div class="cov-source-big" data-fit>${formatInt(s.sessions)}<small>sessions</small></div>
         <div class="cov-source-meta">${int(s.sessions) === 0 ? 'No sessions found in this selection.' : `${formatInt(s.ok)} ok · ${formatInt(s.partial)} partial · ${formatInt(s.unsupported)} unsupported`}</div>
       </div>`;
   };

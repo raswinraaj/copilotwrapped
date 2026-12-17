@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 /* Volume */
 .hero-volume{display:grid;grid-template-columns:1.08fr .92fr;gap:20px;align-items:stretch}
 .vol-card{padding:36px 40px;display:flex;flex-direction:column;gap:10px}
-.vol-num{font-size:206px;line-height:.86;font-weight:900;letter-spacing:-.06em;background:linear-gradient(135deg,#fff 4%,var(--accent) 64%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vol-num{font-size:206px;line-height:.86;font-weight:900;letter-spacing:-.06em;white-space:nowrap;background:linear-gradient(135deg,#fff 4%,var(--accent) 64%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .vol-num.small{font-size:170px;background:none;color:#f7f8fc;-webkit-text-fill-color:#f7f8fc}
 .vol-label{font-size:32px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,248,252,.8)}
 .vol-sub{font-size:27px;font-weight:600;color:rgba(247,248,252,.55);line-height:1.3}
@@ -119,7 +119,7 @@ button{font:inherit;color:inherit}
 .source-name{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800;color:#f7f8fc}
 .source-dot{width:18px;height:18px;border-radius:50%;background:var(--src);box-shadow:0 0 18px var(--src);flex:none}
 .source-big{display:flex;align-items:baseline;gap:12px}
-.source-big b{font-size:82px;line-height:.9;font-weight:900;letter-spacing:-.04em;color:var(--src)}
+.source-big b{font-size:82px;line-height:.9;font-weight:900;letter-spacing:-.04em;white-space:nowrap;color:var(--src)}
 .source-big span{font-size:28px;font-weight:700;color:rgba(247,248,252,.62)}
 .source-meta{font-size:26px;font-weight:600;color:rgba(247,248,252,.6)}
 .bar{height:18px;border-radius:999px;background:rgba(255,255,255,.11);overflow:hidden}
@@ -136,10 +136,10 @@ button{font:inherit;color:inherit}
 /* Activity */
 .activity-top{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
 .time-card{display:flex;flex-direction:column;gap:8px;padding:32px 36px}
-.time-big{font-size:118px;line-height:.95;font-weight:900;letter-spacing:-.045em;color:#f7f8fc}
+.time-big{font-size:118px;line-height:.95;font-weight:900;letter-spacing:-.045em;white-space:nowrap;color:#f7f8fc}
 .time-big span{font-size:42px;font-weight:800;color:var(--accent);margin-left:12px;letter-spacing:0}
 .mini-card{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:30px 34px}
-.mini-big{font-size:86px;line-height:.92;font-weight:900;letter-spacing:-.04em;color:var(--accent)}
+.mini-big{font-size:86px;line-height:.92;font-weight:900;letter-spacing:-.04em;white-space:nowrap;color:var(--accent)}
 .mini-label{font-size:26px;font-weight:700;color:rgba(247,248,252,.62);line-height:1.25}
 .heat-card{display:flex;flex-direction:column;gap:20px;padding:30px 34px}
 .heatmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:1fr;gap:3px 2px;height:116px}
@@ -165,12 +165,12 @@ button{font:inherit;color:inherit}
 .record{padding:34px 36px;display:flex;flex-direction:column;gap:10px;min-height:330px}
 .record-k{font-size:25px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
 .record-v{display:flex;align-items:baseline;gap:14px;margin-top:auto}
-.record-num{font-size:172px;line-height:.82;font-weight:900;letter-spacing:-.06em;color:#f7f8fc}
+.record-num{font-size:172px;line-height:.82;font-weight:900;letter-spacing:-.06em;white-space:nowrap;color:#f7f8fc}
 .record-num.accent{background:linear-gradient(135deg,#fff 6%,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .record-unit{font-size:40px;font-weight:800;color:var(--accent)}
 .record-meta{font-size:27px;font-weight:600;color:rgba(247,248,252,.65);line-height:1.3}
 .record-marathon{margin-top:0;padding:36px 40px;display:flex;flex-direction:column;gap:8px;flex:1}
-.marathon-num{font-size:112px;line-height:.9;font-weight:900;letter-spacing:-.045em;color:#f7f8fc;margin-top:10px}
+.marathon-num{font-size:112px;line-height:.9;font-weight:900;letter-spacing:-.045em;white-space:nowrap;color:#f7f8fc;margin-top:10px}
 .marathon-num span{font-size:40px;font-weight:800;color:var(--accent);margin-left:14px;letter-spacing:0}
 .marathon-meta{font-size:30px;font-weight:700;color:rgba(247,248,252,.78);line-height:1.35}
 .marathon-sub{font-size:25px;font-weight:600;color:rgba(247,248,252,.55);line-height:1.35}
@@ -241,7 +241,7 @@ button{font:inherit;color:inherit}
 
 /* Tokens */
 .cost-card{padding:32px 38px;display:flex;flex-direction:column;gap:8px}
-.cost-big{font-size:116px;line-height:.95;font-weight:900;letter-spacing:-.045em;background:linear-gradient(135deg,#fff 6%,var(--accent) 62%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cost-big{font-size:116px;line-height:.95;font-weight:900;letter-spacing:-.045em;white-space:nowrap;background:linear-gradient(135deg,#fff 6%,var(--accent) 62%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .token-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .token-card{padding:28px 32px;display:flex;flex-direction:column;gap:8px;min-height:188px}
 .token-label{font-size:24px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:rgba(247,248,252,.62)}
@@ -291,7 +291,7 @@ button{font:inherit;color:inherit}
 .coverage-sources{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .cov-source{padding:26px 32px;display:flex;flex-direction:column;gap:8px}
 .cov-source-title{font-size:27px;font-weight:800;color:rgba(247,248,252,.82)}
-.cov-source-big{font-size:72px;line-height:.95;font-weight:900;letter-spacing:-.04em;color:var(--accent)}
+.cov-source-big{font-size:72px;line-height:.95;font-weight:900;letter-spacing:-.04em;white-space:nowrap;color:var(--accent)}
 .cov-source-big small{font-size:25px;font-weight:700;color:rgba(247,248,252,.55);margin-left:10px;letter-spacing:0}
 .cov-source-meta{font-size:24px;font-weight:600;color:rgba(247,248,252,.58);line-height:1.35}
 .metrics-card{padding:28px 34px;display:flex;flex-direction:column;gap:16px}
@@ -403,25 +403,25 @@ button{font:inherit;color:inherit}
       <div class="hero-volume">
         <div class="card vol-card reveal" style="--i:2">
           <div class="vol-label">Sessions</div>
-          <div class="vol-num">20</div>
+          <div class="vol-num" data-fit>20</div>
           <div class="vol-sub">18 active days</div>
         </div>
         <div class="card vol-card reveal pop" style="--i:3">
           <div class="vol-label">Turns</div>
-          <div class="vol-num small">154</div>
+          <div class="vol-num small" data-fit>154</div>
           <div class="vol-sub">77 you · 77 Copilot</div>
         </div>
       </div>
       <div class="source-grid">
         <div class="card source-card cli reveal" style="--i:4">
           <div class="source-name"><span class="source-dot"></span>GitHub Copilot CLI</div>
-          <div class="source-big"><b>12</b><span>sessions</span></div>
+          <div class="source-big"><b data-fit>12</b><span>sessions</span></div>
           <div class="source-meta">84 turns · 42 yours</div>
           <div class="bar"><i style="--w:60%"></i></div>
         </div>
         <div class="card source-card vs reveal" style="--i:4">
           <div class="source-name"><span class="source-dot"></span>VS Code Copilot Chat</div>
-          <div class="source-big"><b>8</b><span>sessions</span></div>
+          <div class="source-big"><b data-fit>8</b><span>sessions</span></div>
           <div class="source-meta">70 turns · 35 yours</div>
           <div class="bar"><i style="--w:40%"></i></div>
         </div>
@@ -451,12 +451,12 @@ button{font:inherit;color:inherit}
       <div class="activity-top">
         <div class="card time-card reveal" style="--i:2">
           <div class="card-label">Estimated active time</div>
-          <div class="time-big">5h 2m</div>
+          <div class="time-big" data-fit>5h 2m</div>
           <div class="card-note">Joining activity timestamps and capping idle gaps at 10 minutes. This is an estimate, not a stopwatch.</div>
         </div>
         <div class="card mini-card reveal pop" style="--i:3">
           <div class="card-label">Active days</div>
-          <div class="mini-big">18</div>
+          <div class="mini-big" data-fit>18</div>
           <div class="mini-label">days with at least one turn</div>
         </div>
       </div>
@@ -486,18 +486,18 @@ button{font:inherit;color:inherit}
       <div class="record-grid">
         <div class="card record reveal" style="--i:2">
           <div class="record-k">Longest streak</div>
-          <div class="record-v"><span class="record-num accent">5</span><span class="record-unit">days</span></div>
+          <div class="record-v"><span class="record-num accent" data-fit>5</span><span class="record-unit">days</span></div>
           <div class="record-meta">Mar 14 – Mar 18, 2026</div>
         </div>
         <div class="card record reveal pop" style="--i:3">
           <div class="record-k">Biggest day</div>
-          <div class="record-v"><span class="record-num">18</span><span class="record-unit">turns</span></div>
+          <div class="record-v"><span class="record-num" data-fit>18</span><span class="record-unit">turns</span></div>
           <div class="record-meta">Aug 19, 2026</div>
         </div>
       </div>
       <div class="card record-marathon reveal" style="--i:4">
         <div class="record-k">Marathon session</div>
-        <div class="marathon-num">12<span>turns</span></div>
+        <div class="marathon-num" data-fit>12<span>turns</span></div>
        <div class="marathon-meta">46m estimated active · 46m tracked span</div>
        <div class="marathon-sub">Source: Copilot CLI · Models: claude-sonnet-4.5</div>
       </div>
@@ -768,12 +768,12 @@ button{font:inherit;color:inherit}
       <div class="coverage-sources">
         <div class="card cov-source reveal" style="--i:4">
         <div class="cov-source-title">GitHub Copilot CLI</div>
-        <div class="cov-source-big">12<small>sessions</small></div>
+        <div class="cov-source-big" data-fit>12<small>sessions</small></div>
         <div class="cov-source-meta">12 ok · 0 partial · 0 unsupported</div>
       </div>
         <div class="card cov-source reveal" style="--i:4">
         <div class="cov-source-title">VS Code Copilot Chat</div>
-        <div class="cov-source-big">8<small>sessions</small></div>
+        <div class="cov-source-big" data-fit>8<small>sessions</small></div>
         <div class="cov-source-meta">6 ok · 2 partial · 0 unsupported</div>
       </div>
       </div>
@@ -811,7 +811,7 @@ button{font:inherit;color:inherit}
     <p class="sr-only">Use the left and right arrow keys or tap the sides of the story to navigate. Press P to pause or play, and S to share the current slide. Each slide exports as a 1080 by 1920 PNG.</p>
   </div>
 </div>
-<script id="wrapped-data" type="application/json">"{\"schemaVersion\":1,\"generatedAt\":\"2026-12-16T12:00:00.000Z\",\"year\":2026,\"yearLabel\":\"2026\",\"all\":false,\"sourceSelection\":\"all\",\"synthetic\":true,\"syntheticLabel\":\"Synthetic demo data — not real activity\",\"privacyPrivate\":false,\"name\":\"Demo Explorer\",\"totals\":{\"sessions\":20,\"turns\":154,\"userTurns\":77,\"assistantTurns\":77,\"sources\":{\"copilotCli\":{\"label\":\"GitHub Copilot CLI\",\"sessions\":12,\"turns\":84,\"userTurns\":42,\"assistantTurns\":42},\"vscode\":{\"label\":\"VS Code Copilot Chat\",\"sessions\":8,\"turns\":70,\"userTurns\":35,\"assistantTurns\":35}}},\"activity\":{\"activeDays\":18,\"estimatedActiveMs\":18120000,\"activeTimeIsEstimate\":true,\"idleGapCapMs\":600000,\"daily\":[{\"date\":\"2026-01-12\",\"turns\":8},{\"date\":\"2026-01-20\",\"turns\":10},{\"date\":\"2026-02-03\",\"turns\":6},{\"date\":\"2026-02-14\",\"turns\":8},{\"date\":\"2026-03-14\",\"turns\":12},{\"date\":\"2026-03-15\",\"turns\":4},{\"date\":\"2026-03-16\",\"turns\":6},{\"date\":\"2026-03-17\",\"turns\":4},{\"date\":\"2026-03-18\",\"turns\":8},{\"date\":\"2026-04-22\",\"turns\":8},{\"date\":\"2026-05-08\",\"turns\":10},{\"date\":\"2026-06-09\",\"turns\":6},{\"date\":\"2026-07-04\",\"turns\":6},{\"date\":\"2026-08-19\",\"turns\":18},{\"date\":\"2026-09-30\",\"turns\":12},{\"date\":\"2026-10-12\",\"turns\":8},{\"date\":\"2026-11-05\",\"turns\":12},{\"date\":\"2026-12-02\",\"turns\":8}],\"monthly\":[{\"month\":\"2026-01\",\"turns\":18},{\"month\":\"2026-02\",\"turns\":14},{\"month\":\"2026-03\",\"turns\":34},{\"month\":\"2026-04\",\"turns\":8},{\"month\":\"2026-05\",\"turns\":10},{\"month\":\"2026-06\",\"turns\":6},{\"month\":\"2026-07\",\"turns\":6},{\"month\":\"2026-08\",\"turns\":18},{\"month\":\"2026-09\",\"turns\":12},{\"month\":\"2026-10\",\"turns\":8},{\"month\":\"2026-11\",\"turns\":12},{\"month\":\"2026-12\",\"turns\":8}],\"weekdays\":[{\"weekday\":\"Mon\",\"index\":0,\"turns\":22},{\"weekday\":\"Tue\",\"index\":1,\"turns\":26},{\"weekday\":\"Wed\",\"index\":2,\"turns\":54},{\"weekday\":\"Thu\",\"index\":3,\"turns\":12},{\"weekday\":\"Fri\",\"index\":4,\"turns\":10},{\"weekday\":\"Sat\",\"index\":5,\"turns\":26},{\"weekday\":\"Sun\",\"index\":6,\"turns\":4}],\"hours\":[0,0,0,0,0,0,0,0,0,0,0,0,0,56,33,65,0,0,0,0,0,0,0,0],\"busiestDay\":{\"date\":\"2026-08-19\",\"turns\":18},\"primeHour\":{\"hour\":15,\"turns\":65},\"busiestWeekday\":{\"weekday\":\"Wed\",\"index\":2,\"turns\":54},\"range\":{\"start\":\"2026-01-12\",\"end\":\"2026-12-02\"},\"longestStreak\":{\"days\":5,\"start\":\"2026-03-14\",\"end\":\"2026-03-18\"},\"longestSession\":{\"source\":\"copilot-cli\",\"projectKey\":\"p_bd47b8225ce9e8477528\",\"projectDisplayName\":\"docs-site\",\"turns\":12,\"userTurns\":6,\"assistantTurns\":6,\"durationMs\":2760000,\"estimatedActiveMs\":2760000,\"models\":[\"claude-sonnet-4.5\"],\"startedAt\":\"2026-09-30T08:00:00.000Z\",\"endedAt\":\"2026-09-30T08:46:00.000Z\"},\"marathonSession\":{\"source\":\"copilot-cli\",\"projectKey\":\"p_bd47b8225ce9e8477528\",\"projectDisplayName\":\"docs-site\",\"turns\":12,\"userTurns\":6,\"assistantTurns\":6,\"durationMs\":2760000,\"estimatedActiveMs\":2760000,\"models\":[\"claude-sonnet-4.5\"],\"startedAt\":\"2026-09-30T08:00:00.000Z\",\"endedAt\":\"2026-09-30T08:46:00.000Z\"}},\"projects\":[{\"normalizedKey\":\"p_3e3072498a1f0c4e16cb\",\"displayName\":\"demo-workspace\",\"sessions\":6,\"turns\":52,\"estimatedActiveMs\":5640000},{\"normalizedKey\":\"p_1fffcc348a5947c98fae\",\"displayName\":\"analytics-kit\",\"sessions\":5,\"turns\":36,\"estimatedActiveMs\":3480000},{\"normalizedKey\":\"p_fe781130e524b03bbd48\",\"displayName\":\"design-system\",\"sessions\":5,\"turns\":34,\"estimatedActiveMs\":3960000},{\"normalizedKey\":\"p_bd47b8225ce9e8477528\",\"displayName\":\"docs-site\",\"sessions\":3,\"turns\":24,\"estimatedActiveMs\":4140000},{\"normalizedKey\":\"folderless\",\"displayName\":\"Folderless\",\"sessions\":1,\"turns\":8,\"estimatedActiveMs\":1020000}],\"models\":[{\"name\":\"claude-sonnet-4.5\",\"turns\":49,\"sessions\":12},{\"name\":\"gpt-5.2\",\"turns\":23,\"sessions\":6},{\"name\":\"gpt-5.2-codex\",\"turns\":5,\"sessions\":2}],\"tools\":[{\"name\":\"copilot_editFile\",\"count\":31,\"success\":25,\"failure\":6},{\"name\":\"shell\",\"count\":28,\"success\":27,\"failure\":1},{\"name\":\"apply_patch\",\"count\":24,\"success\":24,\"failure\":null},{\"name\":\"read_file\",\"count\":19,\"success\":19,\"failure\":null},{\"name\":\"run_in_terminal\",\"count\":19,\"success\":19,\"failure\":null},{\"name\":\"copilot_readFile\",\"count\":18,\"success\":null,\"failure\":null},{\"name\":\"grep\",\"count\":8,\"success\":null,\"failure\":null},{\"name\":\"web_fetch\",\"count\":5,\"success\":null,\"failure\":null},{\"name\":\"copilot_search\",\"count\":2,\"success\":null,\"failure\":null}],\"files\":{\"extensions\":[{\"extension\":\".ts\",\"count\":35},{\"extension\":\".js\",\"count\":20},{\"extension\":\".tsx\",\"count\":14},{\"extension\":\".md\",\"count\":10},{\"extension\":\".json\",\"count\":6},{\"extension\":\".css\",\"count\":4}],\"categories\":[{\"category\":\"code\",\"count\":69},{\"category\":\"markup\",\"count\":10},{\"category\":\"data\",\"count\":6},{\"category\":\"styles\",\"count\":4}]},\"usage\":{\"input\":123000,\"output\":29540,\"cacheRead\":54000,\"cacheWrite\":9690,\"reasoning\":3870,\"requestCount\":77},\"metricAvailability\":{\"input\":\"partial\",\"output\":\"available\",\"cacheRead\":\"available\",\"cacheWrite\":\"available\",\"reasoning\":\"available\",\"requestCount\":\"available\"},\"tokenSlide\":{\"supported\":true,\"fields\":[\"input\",\"output\",\"cacheRead\",\"cacheWrite\",\"reasoning\"],\"costSupported\":false},\"cost\":null,\"personality\":{\"title\":\"Afternoon Builder Hybrid Operator\",\"blurb\":\"Afternoon Builder Hybrid Operator: 154 turns across 20 sessions, with toolsmith tendencies and an estimated 302 active minutes.\",\"traits\":[\"Balanced across CLI (55%) and VS Code (45%)\",\"Afternoon focus with a 15:00 peak\",\"9 distinct tools recorded\",\"5 projects in view\",\"5-day active streak\",\"High-volume marathoner\"],\"labels\":{\"time\":\"Afternoon Builder\",\"source\":\"Hybrid Operator\",\"tools\":\"Toolsmith\"}},\"topProject\":{\"normalizedKey\":\"p_3e3072498a1f0c4e16cb\",\"displayName\":\"demo-workspace\",\"sessions\":6,\"turns\":52,\"estimatedActiveMs\":5640000},\"topModel\":{\"name\":\"claude-sonnet-4.5\",\"turns\":49,\"sessions\":12},\"topTool\":{\"name\":\"copilot_editFile\",\"count\":31,\"success\":25,\"failure\":6},\"coverage\":{\"overall\":\"partial\",\"showSlide\":true,\"sources\":{\"copilotCli\":{\"sessions\":12,\"ok\":12,\"partial\":0,\"unsupported\":0},\"vscode\":{\"sessions\":8,\"ok\":6,\"partial\":2,\"unsupported\":0}},\"statuses\":{\"ok\":18,\"partial\":2,\"unsupported\":0},\"sourceConfidence\":{\"high\":20,\"medium\":0,\"low\":0},\"metrics\":{\"input\":{\"availability\":\"partial\",\"recordedBy\":20,\"partialBy\":2,\"missingBy\":0,\"sessions\":20,\"unit\":\"tokens\"},\"output\":{\"availability\":\"available\",\"recordedBy\":20,\"partialBy\":0,\"missingBy\":0,\"sessions\":20,\"unit\":\"tokens\"},\"cacheRead\":{\"availability\":\"available\",\"recordedBy\":20,\"partialBy\":0,\"missingBy\":0,\"sessions\":20,\"unit\":\"tokens\"},\"cacheWrite\":{\"availability\":\"available\",\"recordedBy\":20,\"partialBy\":0,\"missingBy\":0,\"sessions\":20,\"unit\":\"tokens\"},\"reasoning\":{\"availability\":\"available\",\"recordedBy\":20,\"partialBy\":0,\"missingBy\":0,\"sessions\":20,\"unit\":\"tokens\"},\"requestCount\":{\"availability\":\"available\",\"recordedBy\":20,\"partialBy\":0,\"missingBy\":0,\"sessions\":20,\"unit\":\"requests\"}},\"warnings\":[\"input_tokens_partial_semantics\"],\"sessionsWithWarnings\":2,\"filters\":{\"source\":\"all\",\"year\":2026,\"sourceExcluded\":0,\"yearExcluded\":0,\"undatedExcluded\":0},\"schemaFingerprints\":[\"sha256:60bb580c5d23b91324bf3dccc833d23dac245241a887260b14e409e07e5f4019\",\"sha256:e09df865251d6877427de079dd36f9b7fa0ef5a5e628d5ab22a50443ffe85719\"]}}"</script>
+<script id="wrapped-data" type="application/json">{"schemaVersion":1,"generatedAt":"2026-12-16T12:00:00.000Z","year":2026,"yearLabel":"2026","all":false,"sourceSelection":"all","synthetic":true,"syntheticLabel":"Synthetic demo data — not real activity","privacyPrivate":false,"name":"Demo Explorer","totals":{"sessions":20,"turns":154,"userTurns":77,"assistantTurns":77,"sources":{"copilotCli":{"label":"GitHub Copilot CLI","sessions":12,"turns":84,"userTurns":42,"assistantTurns":42},"vscode":{"label":"VS Code Copilot Chat","sessions":8,"turns":70,"userTurns":35,"assistantTurns":35}}},"activity":{"activeDays":18,"estimatedActiveMs":18120000,"activeTimeIsEstimate":true,"idleGapCapMs":600000,"daily":[{"date":"2026-01-12","turns":8},{"date":"2026-01-20","turns":10},{"date":"2026-02-03","turns":6},{"date":"2026-02-14","turns":8},{"date":"2026-03-14","turns":12},{"date":"2026-03-15","turns":4},{"date":"2026-03-16","turns":6},{"date":"2026-03-17","turns":4},{"date":"2026-03-18","turns":8},{"date":"2026-04-22","turns":8},{"date":"2026-05-08","turns":10},{"date":"2026-06-09","turns":6},{"date":"2026-07-04","turns":6},{"date":"2026-08-19","turns":18},{"date":"2026-09-30","turns":12},{"date":"2026-10-12","turns":8},{"date":"2026-11-05","turns":12},{"date":"2026-12-02","turns":8}],"monthly":[{"month":"2026-01","turns":18},{"month":"2026-02","turns":14},{"month":"2026-03","turns":34},{"month":"2026-04","turns":8},{"month":"2026-05","turns":10},{"month":"2026-06","turns":6},{"month":"2026-07","turns":6},{"month":"2026-08","turns":18},{"month":"2026-09","turns":12},{"month":"2026-10","turns":8},{"month":"2026-11","turns":12},{"month":"2026-12","turns":8}],"weekdays":[{"weekday":"Mon","index":0,"turns":22},{"weekday":"Tue","index":1,"turns":26},{"weekday":"Wed","index":2,"turns":54},{"weekday":"Thu","index":3,"turns":12},{"weekday":"Fri","index":4,"turns":10},{"weekday":"Sat","index":5,"turns":26},{"weekday":"Sun","index":6,"turns":4}],"hours":[0,0,0,0,0,0,0,0,0,0,0,0,0,56,33,65,0,0,0,0,0,0,0,0],"busiestDay":{"date":"2026-08-19","turns":18},"primeHour":{"hour":15,"turns":65},"busiestWeekday":{"weekday":"Wed","index":2,"turns":54},"range":{"start":"2026-01-12","end":"2026-12-02"},"longestStreak":{"days":5,"start":"2026-03-14","end":"2026-03-18"},"longestSession":{"source":"copilot-cli","projectKey":"p_bd47b8225ce9e8477528","projectDisplayName":"docs-site","turns":12,"userTurns":6,"assistantTurns":6,"durationMs":2760000,"estimatedActiveMs":2760000,"models":["claude-sonnet-4.5"],"startedAt":"2026-09-30T08:00:00.000Z","endedAt":"2026-09-30T08:46:00.000Z"},"marathonSession":{"source":"copilot-cli","projectKey":"p_bd47b8225ce9e8477528","projectDisplayName":"docs-site","turns":12,"userTurns":6,"assistantTurns":6,"durationMs":2760000,"estimatedActiveMs":2760000,"models":["claude-sonnet-4.5"],"startedAt":"2026-09-30T08:00:00.000Z","endedAt":"2026-09-30T08:46:00.000Z"}},"projects":[{"normalizedKey":"p_3e3072498a1f0c4e16cb","displayName":"demo-workspace","sessions":6,"turns":52,"estimatedActiveMs":5640000},{"normalizedKey":"p_1fffcc348a5947c98fae","displayName":"analytics-kit","sessions":5,"turns":36,"estimatedActiveMs":3480000},{"normalizedKey":"p_fe781130e524b03bbd48","displayName":"design-system","sessions":5,"turns":34,"estimatedActiveMs":3960000},{"normalizedKey":"p_bd47b8225ce9e8477528","displayName":"docs-site","sessions":3,"turns":24,"estimatedActiveMs":4140000},{"normalizedKey":"folderless","displayName":"Folderless","sessions":1,"turns":8,"estimatedActiveMs":1020000}],"models":[{"name":"claude-sonnet-4.5","turns":49,"sessions":12},{"name":"gpt-5.2","turns":23,"sessions":6},{"name":"gpt-5.2-codex","turns":5,"sessions":2}],"tools":[{"name":"copilot_editFile","count":31,"success":25,"failure":6},{"name":"shell","count":28,"success":27,"failure":1},{"name":"apply_patch","count":24,"success":24,"failure":null},{"name":"read_file","count":19,"success":19,"failure":null},{"name":"run_in_terminal","count":19,"success":19,"failure":null},{"name":"copilot_readFile","count":18,"success":null,"failure":null},{"name":"grep","count":8,"success":null,"failure":null},{"name":"web_fetch","count":5,"success":null,"failure":null},{"name":"copilot_search","count":2,"success":null,"failure":null}],"files":{"extensions":[{"extension":".ts","count":35},{"extension":".js","count":20},{"extension":".tsx","count":14},{"extension":".md","count":10},{"extension":".json","count":6},{"extension":".css","count":4}],"categories":[{"category":"code","count":69},{"category":"markup","count":10},{"category":"data","count":6},{"category":"styles","count":4}]},"usage":{"input":123000,"output":29540,"cacheRead":54000,"cacheWrite":9690,"reasoning":3870,"requestCount":77},"metricAvailability":{"input":"partial","output":"available","cacheRead":"available","cacheWrite":"available","reasoning":"available","requestCount":"available"},"tokenSlide":{"supported":true,"fields":["input","output","cacheRead","cacheWrite","reasoning"],"costSupported":false},"cost":null,"personality":{"title":"Afternoon Builder Hybrid Operator","blurb":"Afternoon Builder Hybrid Operator: 154 turns across 20 sessions, with toolsmith tendencies and an estimated 302 active minutes.","traits":["Balanced across CLI (55%) and VS Code (45%)","Afternoon focus with a 15:00 peak","9 distinct tools recorded","5 projects in view","5-day active streak","High-volume marathoner"],"labels":{"time":"Afternoon Builder","source":"Hybrid Operator","tools":"Toolsmith"}},"topProject":{"normalizedKey":"p_3e3072498a1f0c4e16cb","displayName":"demo-workspace","sessions":6,"turns":52,"estimatedActiveMs":5640000},"topModel":{"name":"claude-sonnet-4.5","turns":49,"sessions":12},"topTool":{"name":"copilot_editFile","count":31,"success":25,"failure":6},"coverage":{"overall":"partial","showSlide":true,"sources":{"copilotCli":{"sessions":12,"ok":12,"partial":0,"unsupported":0},"vscode":{"sessions":8,"ok":6,"partial":2,"unsupported":0}},"statuses":{"ok":18,"partial":2,"unsupported":0},"sourceConfidence":{"high":20,"medium":0,"low":0},"metrics":{"input":{"availability":"partial","recordedBy":20,"partialBy":2,"missingBy":0,"sessions":20,"unit":"tokens"},"output":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"cacheRead":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"cacheWrite":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"reasoning":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"tokens"},"requestCount":{"availability":"available","recordedBy":20,"partialBy":0,"missingBy":0,"sessions":20,"unit":"requests"}},"warnings":["input_tokens_partial_semantics"],"sessionsWithWarnings":2,"filters":{"source":"all","year":2026,"sourceExcluded":0,"yearExcluded":0,"undatedExcluded":0},"schemaFingerprints":["sha256:60bb580c5d23b91324bf3dccc833d23dac245241a887260b14e409e07e5f4019","sha256:e09df865251d6877427de079dd36f9b7fa0ef5a5e628d5ab22a50443ffe85719"]}}</script>
 <script>(function storyRuntime() {
   'use strict';
   if (window.__wrappedBooted) return;
@@ -823,6 +823,8 @@ button{font:inherit;color:inherit}
     if (dataEl) {
       try {
         data = JSON.parse(dataEl.textContent || '{}') || {};
+        // Tolerate a double-encoded payload (a JSON string wrapping the object).
+        if (typeof data === 'string') data = JSON.parse(data) || {};
       } catch (e) {
         data = {};
       }
@@ -3590,6 +3592,47 @@ button{font:inherit;color:inherit}
       if (framed) deck.classList.add('framed');
       else deck.classList.remove('framed');
     }
+    // Shrink data-fit stat numbers until they fit inside their card, mirroring
+    // the canvas renderer's fitFont for the on-screen DOM path. Layout metrics
+    // are unaffected by the deck's transform scale, so this is scale-safe.
+    function fitDomNumbers() {
+      var els = deck.querySelectorAll('[data-fit]');
+      var scale = 1;
+      var tr = window.getComputedStyle(deck).transform;
+      if (tr && tr !== 'none') {
+        try {
+          scale = new DOMMatrix(tr).a || 1;
+        } catch (e) {
+          scale = 1;
+        }
+      }
+      for (var i = 0; i < els.length; i += 1) {
+        var el = els[i];
+        var host = el.parentElement;
+        if (!host) continue;
+        el.style.fontSize = '';
+        var size = parseFloat(window.getComputedStyle(el).fontSize) || 0;
+        if (!(size > 0)) continue;
+        var guard = 0;
+        while (guard < 120 && size > 44) {
+          var over = host.scrollWidth > host.clientWidth + 1;
+          if (!over) {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var rects = range.getClientRects();
+            var w = 0;
+            for (var r = 0; r < rects.length; r += 1) w = Math.max(w, rects[r].width);
+            var hostCS = window.getComputedStyle(host);
+            var avail = host.clientWidth - (parseFloat(hostCS.paddingLeft) || 0) - (parseFloat(hostCS.paddingRight) || 0);
+            over = w / scale > avail + 1;
+          }
+          if (!over) break;
+          size = Math.max(44, size - Math.max(2, Math.round(size * 0.05)));
+          el.style.fontSize = size + 'px';
+          guard += 1;
+        }
+      }
+    }
     function setProgress(p) {
       var frac = clamp(p, 0, 1);
       for (var i = 0; i < segs.length; i += 1) {
@@ -4059,6 +4102,7 @@ button{font:inherit;color:inherit}
     }
     if (still) deck.classList.add('still');
     fit();
+    fitDomNumbers();
     playing = false;
     showSlide(initial);
     if (!still) {
@@ -4101,6 +4145,7 @@ button{font:inherit;color:inherit}
       downloadCurrent: downloadCurrent,
       downloadAll: downloadAll,
       fit: fit,
+      fitDomNumbers: fitDomNumbers,
       get exporting() {
         return exporting;
       },

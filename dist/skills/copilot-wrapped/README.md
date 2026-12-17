@@ -1,6 +1,6 @@
 # copilot-wrapped
 
-Your year with GitHub Copilot, wrapped. `copilot-wrapped` reads **local** GitHub Copilot CLI sessions (`~/.copilot/session-state/…/events.jsonl`) and **local** VS Code Copilot chat sessions (chat snapshots and mutation logs under your VS Code user-data directories), then writes one **self-contained, animated, Spotify-Wrapped-style HTML story**. It is entirely **local and offline**: zero runtime dependencies, zero network requests at runtime, source files are only ever read. The concept is inspired by the Claude Wrapped idea; this is an independent implementation and copies no assets, trademarks, or code from any other project.
+Your year with GitHub Copilot, wrapped. `copilot-wrapped` reads **local** GitHub Copilot CLI sessions (`~/.copilot/session-state/…/events.jsonl`) and **local** VS Code Copilot chat sessions (chat snapshots and mutation logs under your VS Code user-data directories), then writes one **self-contained, animated, Spotify-Wrapped-style HTML story**. It is entirely **local and offline**: zero runtime dependencies, zero network requests at runtime, source files are only ever read. The concept is inspired by [claudewrapped](https://github.com/musfaa/claudewrapped); this is an independent implementation and copies no assets, trademarks, or code from that project.
 
 The generated story is a single HTML file you can open in any browser, keep, or share. It includes slides for session volume, activity calendar, records, models, projects, tools, your peak moment, token usage (only when data is trustworthy), a personality summary, and a coverage slide that honestly reports which metrics were actually recorded. Navigation works with arrow keys; `P` pauses, `S` shares, and any slide can be exported as a 1080×1920 PNG.
 
@@ -40,6 +40,26 @@ To generate your own story on your laptop you still need:
 The same `SKILL.md` format is read by other agents that support it (for example
 Claude Code under `.claude/skills/`), so you can copy the folder to whichever
 skills directory your agent uses.
+
+### Ship a self-contained skill bundle
+
+For others who just want to drop the skill onto a laptop without cloning or
+installing, build a standalone bundle:
+
+```bash
+npm run skill-bundle
+```
+
+This writes `dist/skills/copilot-wrapped/` containing `SKILL.md`, `bin/`, `src/`,
+`package.json`, and `README.md` — a complete, self-contained skill. Copy that one
+folder into your agent's skills directory (for example `.github/skills/` or
+`~/.copilot/installed-plugins/.../skills/`) and it is ready to use. The bundled
+CLI still needs Node.js 18+ on the target machine but otherwise runs with zero
+dependencies:
+
+```bash
+node <skills-dir>/copilot-wrapped/bin/copilot-wrapped --version
+```
 
 ## Usage
 
@@ -188,6 +208,10 @@ npm pack          # produce the publishable tarball
 ```
 
 The package has zero runtime dependencies; the test suite uses only Node's built-in test runner. See [docs/research-notes.md](docs/research-notes.md) for the research grounding behind the parsers and discovery logic.
+
+## Credits
+
+This project is inspired by [claudewrapped](https://github.com/musfaa/claudewrapped) by [@musfaa](https://github.com/musfaa), which pioneered the "wrapped your year with an AI coding agent" story format. `copilot-wrapped` is an independent, clean-room implementation: it reproduces the same kind of animated, self-contained HTML story for local GitHub Copilot CLI and VS Code Copilot sessions, but shares no code, assets, or trademarks with the original. Credit for the concept goes entirely to the claudewrapped authors.
 
 ## License
 

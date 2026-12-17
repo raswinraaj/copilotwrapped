@@ -2780,6 +2780,47 @@ export function storyRuntime() {
       if (framed) deck.classList.add('framed');
       else deck.classList.remove('framed');
     }
+    // Shrink data-fit stat numbers until they fit inside their card, mirroring
+    // the canvas renderer's fitFont for the on-screen DOM path. Layout metrics
+    // are unaffected by the deck's transform scale, so this is scale-safe.
+    function fitDomNumbers() {
+      var els = deck.querySelectorAll('[data-fit]');
+      var scale = 1;
+      var tr = window.getComputedStyle(deck).transform;
+      if (tr && tr !== 'none') {
+        try {
+          scale = new DOMMatrix(tr).a || 1;
+        } catch (e) {
+          scale = 1;
+        }
+      }
+      for (var i = 0; i < els.length; i += 1) {
+        var el = els[i];
+        var host = el.parentElement;
+        if (!host) continue;
+        el.style.fontSize = '';
+        var size = parseFloat(window.getComputedStyle(el).fontSize) || 0;
+        if (!(size > 0)) continue;
+        var guard = 0;
+        while (guard < 120 && size > 44) {
+          var over = host.scrollWidth > host.clientWidth + 1;
+          if (!over) {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var rects = range.getClientRects();
+            var w = 0;
+            for (var r = 0; r < rects.length; r += 1) w = Math.max(w, rects[r].width);
+            var hostCS = window.getComputedStyle(host);
+            var avail = host.clientWidth - (parseFloat(hostCS.paddingLeft) || 0) - (parseFloat(hostCS.paddingRight) || 0);
+            over = w / scale > avail + 1;
+          }
+          if (!over) break;
+          size = Math.max(44, size - Math.max(2, Math.round(size * 0.05)));
+          el.style.fontSize = size + 'px';
+          guard += 1;
+        }
+      }
+    }
     function setProgress(p) {
       var frac = clamp(p, 0, 1);
       for (var i = 0; i < segs.length; i += 1) {
@@ -3249,6 +3290,7 @@ export function storyRuntime() {
     }
     if (still) deck.classList.add('still');
     fit();
+    fitDomNumbers();
     playing = false;
     showSlide(initial);
     if (!still) {
@@ -3291,6 +3333,7 @@ export function storyRuntime() {
       downloadCurrent: downloadCurrent,
       downloadAll: downloadAll,
       fit: fit,
+      fitDomNumbers: fitDomNumbers,
       get exporting() {
         return exporting;
       },
