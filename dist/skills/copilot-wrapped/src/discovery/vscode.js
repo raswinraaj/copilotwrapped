@@ -83,21 +83,49 @@ export function isEphemeralWorkspacePath(workingDirectory) {
 }
 
 /**
+ * Directories that are never a project root on their own: dot-prefixed
+ * config folders (.github, .vscode, ...) plus the org-convention CI folder
+ * ".azurepipelines". Untitled-workspace naming walks up from these so the
+ * owning repository name wins instead of the config subfolder.
+ */
+const CONFIG_DIR_BASENAMES = new Set(['azurepipelines', 'azure-pipelines']);
+
+export function isConfigDirName(base) {
+  return base.startsWith('.') || CONFIG_DIR_BASENAMES.has(String(base).toLowerCase());
+}
+
+/** Walk up from a config/subdirectory path to its first non-config ancestor. */
+export function projectRootCandidate(dir) {
+  let current = String(dir || '').replace(/\\/g, '/');
+  for (let guard = 0; guard < 16; guard += 1) {
+    const slash = current.lastIndexOf('/');
+    if (slash <= 0) return current; // drive root or bare name: nothing above
+    if (!isConfigDirName(current.slice(slash + 1))) return current;
+    current = current.slice(0, slash);
+  }
+  return current;
+}
+
+/**
  * Derive a project name and attribution directory from decoded directory
- * paths seen in one workspace's own editor history. The most frequent
- * basename wins (ties broken alphabetically for determinism); drive-root
- * sentinels and unusable names are skipped. Returns null when nothing usable
- * remains so callers can fall back to an honest label.
+ * paths seen in one workspace's own editor history. Config subfolders
+ * (.github, .azurepipelines, ...) are walked up to their owning directory
+ * first, so a workspace opened around <repo>/.github is named after the
+ * repository. The most frequent basename wins (ties broken alphabetically
+ * for determinism); drive-root sentinels and unusable names are skipped.
+ * Returns null when nothing usable remains so callers can fall back to an
+ * honest label.
  */
 export function deriveUntitledWorkspaceName(dirs) {
   if (!Array.isArray(dirs) || dirs.length === 0) return null;
   const counts = new Map();
   for (const dir of [...dirs].sort()) {
-    const name = projectDisplayNameFromPath(dir);
+    const rootDir = projectRootCandidate(dir);
+    const name = projectDisplayNameFromPath(rootDir);
     if (!name || name === 'Workspace') continue;
     const rec = counts.get(name);
     if (rec) rec.count += 1;
-    else counts.set(name, { count: 1, dir });
+    else counts.set(name, { count: 1, dir: rootDir });
   }
   let best = null;
   for (const [name, rec] of counts) {

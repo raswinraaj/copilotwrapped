@@ -434,6 +434,20 @@ test('deriveUntitledWorkspaceName: majority basename wins, ties alphabetical, ro
   assert.equal(deriveUntitledWorkspaceName(null), null);
 });
 
+test('deriveUntitledWorkspaceName: config dirs walk up to the owning repository', () => {
+  const gh = deriveUntitledWorkspaceName(['/c:/Code/ai/.github', '/c:/Code/ai/.github']);
+  assert.equal(gh.displayName, 'ai');
+  assert.equal(gh.workingDirectory, '/c:/Code/ai');
+
+  const az = deriveUntitledWorkspaceName(['/c:/Code/repo/.azurepipelines']);
+  assert.equal(az.displayName, 'repo');
+  assert.equal(az.workingDirectory, '/c:/Code/repo');
+
+  const mixed = deriveUntitledWorkspaceName(['/c:/Code/ai/.github', '/c:/Code/other/src']);
+  assert.equal(mixed.displayName, 'ai'); // 1-1 tie, alphabetical
+  assert.equal(deriveUntitledWorkspaceName(['/c:/.github']), null); // only drive root remains
+});
+
 test('scanVscode: untitled workspace without SQLite falls back to Untitled (Workspace)', async () => {
   const tmp = mkTmp('cw-scan-vs-');
   try {
