@@ -6,6 +6,7 @@ import { parseVscodeJsonText } from '../parsers/vscode-json.js';
 import { parseVscodeJsonlFile } from '../parsers/vscode-jsonl.js';
 import { mergeSchemaFeatures, extractUriCandidate } from '../schema.js';
 import { projectDisplayNameFromPath } from '../normalize.js';
+import { probeSqliteCopy } from '../parsers/sqlite-metadata.js';
 
 const MAX_SNAPSHOT_BYTES = 128 * 1024 * 1024;
 const MAX_WORKSPACE_JSON_BYTES = 2 * 1024 * 1024;
@@ -63,7 +64,123 @@ export function resolveVscodeRoots(options = {}) {
   return roots;
 }
 
-function readWorkspaceInfo(workspaceDir, notes) {
+/**
+ * Untitled (unsaved) multi-root workspaces are defined by ephemeral metadata
+ * files at <userDataParent>/Workspaces/<epoch-ms>/workspace.json, which VS
+ * Code deletes when the window closes. Their decoded "workspace" URI therefore
+ * basenames to the literal string "workspace.json". Detection only gates the
+ * optional history-metadata enrichment below; it never rejects a workspace.
+ */
+export function isEphemeralWorkspacePath(workingDirectory) {
+  if (typeof workingDirectory !== 'string' || !workingDirectory) return false;
+  const normalized = workingDirectory.replace(/\\/g, '/').replace(/\/+$/, '');
+  const slash = normalized.lastIndexOf('/');
+  const base = normalized.slice(slash + 1);
+  if (base !== 'workspace.json') return false;
+  const parent = normalized.slice(0, slash);
+  const parentBase = parent.slice(parent.lastIndexOf('/') + 1);
+  return /^\d{6,}$/.test(parentBase);
+}
+
+/**
+ * Derive a project name and attribution directory from decoded directory
+ * paths seen in one workspace's own editor history. The most frequent
+ * basename wins (ties broken alphabetically for determinism); drive-root
+ * sentinels and unusable names are skipped. Returns null when nothing usable
+ * remains so callers can fall back to an honest label.
+ */
+export function deriveUntitledWorkspaceName(dirs) {
+  if (!Array.isArray(dirs) || dirs.length === 0) return null;
+  const counts = new Map();
+  for (const dir of [...dirs].sort()) {
+    const name = projectDisplayNameFromPath(dir);
+    if (!name || name === 'Workspace') continue;
+    const rec = counts.get(name);
+    if (rec) rec.count += 1;
+    else counts.set(name, { count: 1, dir });
+  }
+  let best = null;
+  for (const [name, rec] of counts) {
+    if (!best || rec.count > best.count || (rec.count === best.count && name.localeCompare(best.name) < 0)) {
+      best = { name, count: rec.count, dir: rec.dir };
+    }
+  }
+  return best ? { displayName: best.name, workingDirectory: best.dir } : null;
+}
+
+const MAX_HISTORY_VALUE_BYTES = 4 * 1024 * 1024;
+const MAX_HISTORY_ENTRIES = 500;
+
+/**
+ * node:sqlite extract hook: read the ItemTable 'history.entries' editor
+ * history of a workspace storage copy and return the deduplicated directory
+ * paths of opened files (same decoded slash form as workspace.json URIs).
+ * Returns null on any problem; never throws.
+ */
+export function extractHistoryDirectories(db) {
+  let value = null;
+  try {
+    const rows = db.prepare("SELECT value FROM ItemTable WHERE key = 'history.entries'").all();
+    if (rows.length > 0) value = rows[0].value ?? rows[0][0];
+  } catch {
+    return null;
+  }
+  if (value instanceof Uint8Array) {
+    if (value.byteLength > MAX_HISTORY_VALUE_BYTES) return null;
+    try { value = new TextDecoder('utf-8').decode(value); } catch { return null; }
+  }
+  if (typeof value !== 'string' || value.length > MAX_HISTORY_VALUE_BYTES) return null;
+  let parsed;
+  try { parsed = JSON.parse(value.replace(/^\uFEFF/, '')); } catch { return null; }
+  if (!Array.isArray(parsed)) return null;
+  const dirs = [];
+  const seen = new Set();
+  for (const entry of parsed) {
+    if (dirs.length >= MAX_HISTORY_ENTRIES) break;
+    const resource = entry && typeof entry === 'object' && entry.editor ? entry.editor.resource : null;
+    if (typeof resource !== 'string' || !/^file:\/\//i.test(resource)) continue;
+    let decoded;
+    try { decoded = decodeURIComponent(new URL(resource).pathname); } catch { continue; }
+    const slash = decoded.lastIndexOf('/');
+    if (slash <= 0) continue;
+    const dir = decoded.slice(0, slash);
+    if (seen.has(dir)) continue;
+    seen.add(dir);
+    dirs.push(dir);
+  }
+  return dirs.length > 0 ? dirs : null;
+}
+
+/**
+ * Best-effort identification of an untitled workspace from its own optional
+ * state.vscdb editor history. Any failure degrades to a stable "Untitled
+ * (Workspace)" label whose synthetic working directory merges all unnamed
+ * untitled workspaces into a single leaderboard row.
+ */
+async function enrichEphemeralWorkspace(workspaceDir, notes) {
+  let dirs = null;
+  try {
+    const probe = await probeSqliteCopy(path.join(workspaceDir, 'state.vscdb'), { extract: extractHistoryDirectories });
+    if (probe.available && Array.isArray(probe.metadata)) dirs = probe.metadata;
+  } catch { /* metadata unavailable; fallback label below */ }
+  const derived = dirs ? deriveUntitledWorkspaceName(dirs) : null;
+  if (derived) {
+    notes.push({ code: 'untitled_workspace_named_from_history' });
+    return {
+      workingDirectory: derived.workingDirectory,
+      displayName: derived.displayName,
+      attributionConfidence: 'medium',
+    };
+  }
+  notes.push({ code: 'untitled_workspace_unnamed' });
+  return {
+    workingDirectory: 'untitled-workspace',
+    displayName: 'Untitled (Workspace)',
+    attributionConfidence: 'low',
+  };
+}
+
+async function readWorkspaceInfo(workspaceDir, notes) {
   const wsJsonPath = path.join(workspaceDir, 'workspace.json');
   let text;
   try {
@@ -86,6 +203,9 @@ function readWorkspaceInfo(workspaceDir, notes) {
   let workingDirectory = candidate;
   if (/^file:\/\//i.test(workingDirectory)) {
     try { workingDirectory = decodeURIComponent(new URL(workingDirectory).pathname); } catch { /* keep raw */ }
+  }
+  if (isEphemeralWorkspacePath(workingDirectory)) {
+    return enrichEphemeralWorkspace(workspaceDir, notes);
   }
   const displayName = projectDisplayNameFromPath(workingDirectory);
   if (!displayName) return null;
@@ -148,7 +268,7 @@ function addOptionalDb(optionalMetadata, dbPath, rootPath, scope) {
   } catch { /* absent */ }
 }
 
-function collectScope({ scopeDir, storageRoot, root, rootNotes, profileId, candidates, optionalMetadata, notes, workspaceDirsCount }) {
+async function collectScope({ scopeDir, storageRoot, root, rootNotes, profileId, candidates, optionalMetadata, notes, workspaceDirsCount }) {
   // Workspace storage: workspaceStorage/<hash>/chatSessions
   const workspaceStorage = path.join(scopeDir, 'workspaceStorage');
   for (const wsDir of childDirs(workspaceStorage)) {
@@ -163,7 +283,7 @@ function collectScope({ scopeDir, storageRoot, root, rootNotes, profileId, candi
     const chatDir = path.join(wsDir.path, 'chatSessions');
     const files = listChatFiles(chatDir, rootNotes);
     if (files.length === 0) continue;
-    const workspaceInfo = readWorkspaceInfo(wsDir.path, rootNotes);
+    const workspaceInfo = await readWorkspaceInfo(wsDir.path, rootNotes);
     for (const file of files) {
       candidates.push({
         root,
@@ -201,14 +321,14 @@ function collectScope({ scopeDir, storageRoot, root, rootNotes, profileId, candi
   }
 }
 
-function scanRoot(root) {
+async function scanRoot(root) {
   const candidates = [];
   const notes = [];
   const optionalMetadata = [];
   const workspaceDirsCount = { count: 0 };
   const rootNotes = [];
   const storageRoot = root.path;
-  collectScope({
+  await collectScope({
     scopeDir: root.path,
     storageRoot,
     root,
@@ -221,7 +341,7 @@ function scanRoot(root) {
   });
   // Profile equivalents are discovered only when actually present.
   for (const profile of childDirs(path.join(root.path, 'profiles'))) {
-    collectScope({
+    await collectScope({
       scopeDir: profile.path,
       storageRoot,
       root,
@@ -264,7 +384,7 @@ export async function scanVscode(options = {}) {
       notes.push({ rootPath: root.path, code: 'root_missing', message: 'VS Code user-data root does not exist' });
       continue;
     }
-    const scan = scanRoot(root);
+    const scan = await scanRoot(root);
     workspaceDirs += scan.workspaceDirsCount;
     for (const note of scan.notes) notes.push(note);
     for (const db of scan.optionalMetadata) optionalMetadata.push(db);

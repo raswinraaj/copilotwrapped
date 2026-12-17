@@ -10,6 +10,8 @@ import {
   defaultVscodeUserDataPaths,
   resolveVscodeRoots,
   scanVscode,
+  isEphemeralWorkspacePath,
+  deriveUntitledWorkspaceName,
 } from '../src/discovery/vscode.js';
 import { dedupeSessions, sessionIdentityKey } from '../src/dedupe.js';
 import {
@@ -400,6 +402,111 @@ test('scanVscode: missing root yields root_missing note', async () => {
     });
     assert.equal(result.sessions.length, 0);
     assert.ok(result.notes.some((n) => n.code === 'root_missing'));
+  } finally {
+    rmTmp(tmp);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Untitled (unsaved) workspace naming
+// ---------------------------------------------------------------------------
+
+test('isEphemeralWorkspacePath: matches only <epoch-ms>/workspace.json shapes', () => {
+  assert.equal(isEphemeralWorkspacePath('C:\\Users\\x\\AppData\\Roaming\\Code\\Workspaces\\1788801503218\\workspace.json'), true);
+  assert.equal(isEphemeralWorkspacePath('/c:/Code/Workspaces/1788801503218/workspace.json'), true);
+  assert.equal(isEphemeralWorkspacePath('C:\\Code\\repo\\workspace.json'), false); // parent not numeric
+  assert.equal(isEphemeralWorkspacePath('C:\\Code\\Workspaces\\not-a-ts\\workspace.json'), false);
+  assert.equal(isEphemeralWorkspacePath('C:\\Code\\repo'), false);
+  assert.equal(isEphemeralWorkspacePath(''), false);
+  assert.equal(isEphemeralWorkspacePath(null), false);
+});
+
+test('deriveUntitledWorkspaceName: majority basename wins, ties alphabetical, roots skipped', () => {
+  const majority = deriveUntitledWorkspaceName(['/c/proj-y', '/a/proj-x', '/b/proj-x']);
+  assert.equal(majority.displayName, 'proj-x');
+  assert.equal(majority.workingDirectory, '/a/proj-x'); // first sorted dir for the winning name
+
+  const tie = deriveUntitledWorkspaceName(['/z/alpha', '/b/beta']);
+  assert.equal(tie.displayName, 'alpha');
+
+  assert.equal(deriveUntitledWorkspaceName(['/c:/', '/c:']), null); // drive roots only
+  assert.equal(deriveUntitledWorkspaceName([]), null);
+  assert.equal(deriveUntitledWorkspaceName(null), null);
+});
+
+test('scanVscode: untitled workspace without SQLite falls back to Untitled (Workspace)', async () => {
+  const tmp = mkTmp('cw-scan-vs-');
+  try {
+    const userDir = path.join(tmp, 'vscode', 'User');
+    const wsDir = path.join(userDir, 'workspaceStorage', 'untitled1');
+    const state = vscodeState({ sessionId: 'untitled-sess-1' });
+    writeFixture(wsDir, 'chatSessions/untitled-sess-1.json', JSON.stringify(state));
+    writeFixture(wsDir, 'workspace.json', JSON.stringify({
+      workspace: 'file:///C:/Users/x/AppData/Roaming/Code/Workspaces/1788801503218/workspace.json',
+    }));
+    const result = await scanVscode({
+      vscodeUserData: [userDir],
+      includeDefaults: false,
+      platform: 'win32',
+      env: {},
+      homeDir: tmp,
+    });
+    assert.equal(result.sessions.length, 1);
+    const session = result.sessions[0];
+    assert.equal(session.project.displayName, 'Untitled (Workspace)');
+    assert.equal(session.project.attributionConfidence, 'low');
+    assert.ok(result.notes.some((n) => n.code === 'untitled_workspace_unnamed'));
+  } finally {
+    rmTmp(tmp);
+  }
+});
+
+test('scanVscode: untitled workspace is named from history.entries when SQLite is available', async (t) => {
+  let sqlite;
+  try {
+    sqlite = await import('node:sqlite');
+  } catch {
+    t.skip('node:sqlite unavailable in this Node runtime');
+    return;
+  }
+  const tmp = mkTmp('cw-scan-vs-');
+  try {
+    const userDir = path.join(tmp, 'vscode', 'User');
+    const wsDir = path.join(userDir, 'workspaceStorage', 'untitled2');
+    const state = vscodeState({ sessionId: 'untitled-sess-2' });
+    writeFixture(wsDir, 'chatSessions/untitled-sess-2.json', JSON.stringify(state));
+    writeFixture(wsDir, 'workspace.json', JSON.stringify({
+      workspace: 'file:///C:/Users/x/AppData/Roaming/Code/Workspaces/1790316812290/workspace.json',
+    }));
+
+    const projAlpha = path.join(tmp, 'proj-alpha');
+    const projBeta = path.join(tmp, 'proj-beta');
+    fs.mkdirSync(projAlpha, { recursive: true });
+    fs.mkdirSync(projBeta, { recursive: true });
+    const { pathToFileURL } = await import('node:url');
+    const entries = [
+      { editor: { resource: pathToFileURL(path.join(projAlpha, 'a.ts')).href } },
+      { editor: { resource: pathToFileURL(path.join(projAlpha, 'b.ts')).href } },
+      { editor: { resource: pathToFileURL(path.join(projBeta, 'c.ts')).href } },
+    ];
+    const db = new sqlite.DatabaseSync(path.join(wsDir, 'state.vscdb'));
+    db.exec('CREATE TABLE ItemTable (key TEXT PRIMARY KEY, value BLOB)');
+    db.prepare('INSERT INTO ItemTable (key, value) VALUES (?, ?)').run('history.entries', JSON.stringify(entries));
+    db.close();
+
+    const result = await scanVscode({
+      vscodeUserData: [userDir],
+      includeDefaults: false,
+      platform: 'win32',
+      env: {},
+      homeDir: tmp,
+    });
+    assert.equal(result.sessions.length, 1);
+    const session = result.sessions[0];
+    assert.equal(session.project.displayName, 'proj-alpha'); // majority of opened files
+    assert.equal(session.project.attributionConfidence, 'medium');
+    assert.ok(String(session.privateData.workingDirectory).endsWith('proj-alpha'));
+    assert.ok(result.notes.some((n) => n.code === 'untitled_workspace_named_from_history'));
   } finally {
     rmTmp(tmp);
   }
