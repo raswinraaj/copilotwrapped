@@ -1,0 +1,194 @@
+# copilot-wrapped
+
+Your year with GitHub Copilot, wrapped. `copilot-wrapped` reads **local** GitHub Copilot CLI sessions (`~/.copilot/session-state/…/events.jsonl`) and **local** VS Code Copilot chat sessions (chat snapshots and mutation logs under your VS Code user-data directories), then writes one **self-contained, animated, Spotify-Wrapped-style HTML story**. It is entirely **local and offline**: zero runtime dependencies, zero network requests at runtime, source files are only ever read. The concept is inspired by the Claude Wrapped idea; this is an independent implementation and copies no assets, trademarks, or code from any other project.
+
+The generated story is a single HTML file you can open in any browser, keep, or share. It includes slides for session volume, activity calendar, records, models, projects, tools, your peak moment, token usage (only when data is trustworthy), a personality summary, and a coverage slide that honestly reports which metrics were actually recorded. Navigation works with arrow keys; `P` pauses, `S` shares, and any slide can be exported as a 1080×1920 PNG.
+
+## Requirements
+
+- Node.js 18 or newer (`engines: node >=18`).
+- macOS, Windows, or Linux.
+- Existing local Copilot CLI sessions and/or VS Code Copilot chat sessions (or use `--demo` for synthetic data).
+
+## Install
+
+```sh
+npm install -g copilot-wrapped
+```
+
+or run it without installing:
+
+```sh
+npx copilot-wrapped
+```
+
+## Use as an agent skill
+
+This repo ships an agent skill at [`.github/skills/copilot-wrapped/SKILL.md`](.github/skills/copilot-wrapped/SKILL.md).
+Point a skill-aware coding agent (for example a Copilot coding agent working in
+this checkout) at it and it will locate the CLI, run it with the right flags, and
+report the output — without you remembering the commands. The skill enforces the
+same privacy contract as the CLI (read-only sources, offline, aggregates only).
+
+A skill is a convenience wrapper for an *agent*; it is not a standalone runtime.
+To generate your own story on your laptop you still need:
+
+1. Node.js 18+, and
+2. the tool on that machine — `npm install -g copilot-wrapped`, `npx copilot-wrapped`,
+   or a clone of this repo (the skill runs `bin/copilot-wrapped` from the checkout).
+
+The same `SKILL.md` format is read by other agents that support it (for example
+Claude Code under `.claude/skills/`), so you can copy the folder to whichever
+skills directory your agent uses.
+
+## Usage
+
+```
+copilot-wrapped [YEAR] [options]
+```
+
+A bare positional `YEAR` (2000–2100) is accepted and is equivalent to `--year`.
+
+| Flag | Description |
+| --- | --- |
+| `--year`, `-y <YYYY>` | Year to wrap (default: current year). Must be between 2000 and 2100. Conflicts with a different positional year. |
+| `--all` | Use all history instead of a single year. |
+| `--name <name>` | Name shown on the story and share card (trimmed, control characters stripped, max 60 characters). |
+| `--private` | Replace project names with stable `Project A`, `Project B`, `Project C`… aliases everywhere in the output. |
+| `--out`, `-o <file>` | HTML output path. Default: `~/copilot-wrapped-<year>.html` (or `~/copilot-wrapped-all-time.html` with `--all`). |
+| `--copilot-dir <path>` | GitHub Copilot CLI config dir; repeatable. When given, these directories are scanned **instead of** `COPILOT_HOME` / `~/.copilot`. |
+| `--vscode-user-data <path>` | Extra VS Code User data dir; repeatable. Scanned **in addition to** the platform default roots. |
+| `--source <all\|cli\|vscode>` | Which session source to include (default: `all`). |
+| `--json` | Print the aggregate as JSON instead of writing HTML. |
+| `--diagnose` | Print discovery, parse and schema diagnostics only. Cannot be combined with `--demo` or `--sync`. |
+| `--sync` | Only sync local sessions into the aggregate ledger. Requires the ledger (conflicts with `--no-ledger`) and cannot be combined with `--diagnose`. |
+| `--no-ledger` | Do not read or write the ledger. |
+| `--no-open` | Do not open the HTML in a browser. |
+| `--demo` | Use clearly marked synthetic demo data (covers 2026). |
+| `--help`, `-h` | Show help. |
+| `--version` | Print the version. |
+
+Long options also accept the `--flag=value` form; `--` stops option parsing. Exit codes: `0` success, `1` no matching sessions or write failure, `2` usage error.
+
+### Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `COPILOT_HOME` | GitHub Copilot CLI config dir (default: `~/.copilot`). |
+| `COPILOT_WRAPPED_HOME` | Directory for this tool's own ledger (default: OS app-data dir, see [Data deletion](#data-deletion)). |
+| `COPILOT_WRAPPED_PRICES` | Optional local price table JSON enabling the cost slide (see [Limitations](#limitations--known-caveats)). |
+
+### Examples
+
+```sh
+# Current year from all local sessions, then open in your browser
+copilot-wrapped
+
+# Private, share-safe story for 2026
+copilot-wrapped 2026 --private
+
+# All-time story with a display name
+copilot-wrapped --all --name "Sam"
+
+# Synthetic demo data, no browser
+copilot-wrapped --demo --no-open
+
+# Inspect discovered roots, formats, schema fingerprints and metric coverage
+copilot-wrapped --diagnose
+
+# Machine-readable aggregate, VS Code sessions only
+copilot-wrapped --source vscode --json
+
+# Non-default Copilot CLI config dir and output path
+copilot-wrapped --copilot-dir /mnt/data/copilot --out ./wrapped.html
+```
+
+## Data sources & discovery
+
+Source files are opened read-only. Nothing is ever written inside Copilot or VS Code directories.
+
+### GitHub Copilot CLI
+
+Roots are resolved in this priority order:
+
+1. Explicit `--copilot-dir` paths (repeatable; they replace the defaults below).
+2. `COPILOT_HOME` environment variable.
+3. `~/.copilot` on all platforms (macOS, Windows, Linux).
+
+Within each root the scanner looks for `session-state/<session-id>/events.jsonl` (recursively under `session-state/`; the session ID is taken from the path). The optional `session-store.db` is detected and reported as metadata only — core parsing never depends on it and it is **not opened**. Defensive scan limits apply (symbolic links skipped, bounded depth and entry count, per-file size ceiling); oversized or unreadable files are reported as per-session failures, never fatal.
+
+### VS Code Copilot Chat
+
+On every run, the platform's plausible default user-data roots are scanned:
+
+| Platform | Default roots scanned |
+| --- | --- |
+| macOS | `~/Library/Application Support/Code/User` (Stable) and `~/Library/Application Support/Code - Insiders/User` (Insiders) |
+| Windows | `%APPDATA%\Code\User` and `%APPDATA%\Code - Insiders\User` (`%APPDATA%` defaults to `~/AppData/Roaming` when unset) |
+| Linux | `${XDG_CONFIG_HOME:-~/.config}/Code/User` and `${XDG_CONFIG_HOME:-~/.config}/Code - Insiders/User` |
+
+Repeatable `--vscode-user-data` paths are scanned **in addition** to these defaults. **Custom `--user-data-dir` locations, VS Code profiles that live outside a scanned user-data root, and Portable Mode installs are not auto-discovered — pass those directories explicitly via `--vscode-user-data`.** (Profile folders that exist *inside* a scanned root, `profiles/<name>/`, are picked up automatically.)
+
+For each root, the scanner reads:
+
+- `workspaceStorage/<hash>/chatSessions/*.json` and `*.jsonl` — per-workspace chat session snapshots and object-mutation logs.
+- `globalStorage/emptyWindowChatSessions/*.json` and `*.jsonl` — folderless ("empty window") chat sessions.
+- `workspaceStorage/<hash>/workspace.json` — used only to attribute a session to its project (workspace/folder URI).
+- `state.vscdb` — detected and reported as optional title/index metadata only; it is **not opened**.
+- `chatEditingSessions` folders are **ignored** (noted in diagnostics, never parsed).
+
+## Privacy model
+
+- **Read-only access.** Session files are only ever read; the tool never edits source data and never writes inside Copilot or VS Code directories.
+- **Nothing leaves the machine.** There are zero network requests at runtime — no analytics, no telemetry, no font/CDN loading. The generated HTML is fully self-contained and works offline.
+- **No conversation content in output.** Prompts, responses, tool arguments and results, reasoning/thinking text, and absolute file paths are never included in the generated story. The story is built from counts, names of models/tools/file extensions, timestamps, and project display names only.
+- **`--private` for share-safe output.** Every project is deterministically mapped to `Project A`, `Project B`, … (assigned by sorted normalized project key, so the mapping is stable across the summary, records, JSON output and share card), and the flag is recorded in the output. The share card never contains project names in any mode.
+- **Optional aggregate ledger.** Unless disabled, per-session *aggregate summaries* are synced to a local ledger. Each entry stores: source, a hashed entry ID (SHA-256 of source + session identifier — never the raw session ID), created/updated timestamps, turn counts (total/user/assistant), model names with counts, tool names with counts and success/failure counts, touched file extensions, usage counters (input/output/cache-read/cache-write/reasoning tokens and request count, only when available or partial), and a deterministic hash-based project alias. The ledger **never stores** prompts, responses, tool arguments or results, code, session titles, raw session IDs, or full filesystem paths — and never stores anything inside Copilot or VS Code directories. If the ledger directory would sit inside a scanned source root, syncing is skipped as a safety measure. A damaged ledger file is quarantined (backup kept) and replaced with a fresh aggregate ledger.
+- **Disabling the ledger.** Run `--no-ledger` to neither read nor write it. `--sync` runs ledger syncing only, without generating a story.
+
+## Limitations & known caveats
+
+- **Cumulative usage counters are handled conservatively.** Copilot CLI `session.usage_checkpoint` events carry cumulative token counts. They are converted with validated monotonic deltas; a counter reset or an ambiguous baseline (e.g. a changed session start time) marks the metric `partial` rather than fabricating a delta. Per-call usage records are preferred when present; cumulative checkpoints are the fallback.
+- **Missing metrics are never silently zero.** Every usage metric carries an availability of `available`, `partial`, or `unavailable`. The coverage slide and `--diagnose` report exactly which metrics were recorded, by how many sessions, and which are missing.
+- **Corruption degrades per session, not per run.** An unsupported, malformed, or truncated session file is skipped or marked `partial`/`unsupported` with a warning; the rest of the run continues.
+- **The cost slide appears only when it can be trusted.** It requires (1) a validated, versioned local price table — from `COPILOT_WRAPPED_PRICES` or `<ledger dir>/prices.json` — (2) a price entry for every model observed in the period, (3) all models sharing the same input/output rates (aggregated tokens are not split per model), and (4) input *and* output token metrics marked `available`. No prices are bundled or fetched; when any condition fails, no cost is shown (never an estimated zero).
+- **Duplicate sessions are deduplicated.** The same session found in multiple roots (for example a JSON snapshot plus its JSONL mutation log) is deduplicated by strong identity (source + session ID), with a successfully replayed JSONL mutation log preferred over a legacy snapshot.
+- **Demo data covers 2026.** `--demo` uses clearly marked synthetic sessions for that year; other years produce a note instead of fake data.
+
+## Troubleshooting
+
+- **"No local … sessions were found"** — the CLI lists every root it looked in. Use Copilot a little, pass `--copilot-dir` / `--vscode-user-data` for custom locations, or try `--demo` first. If sessions exist but none matched your selection, try `--all`, another `--year`, or `--source all`.
+- **Permissions** — unreadable session files are reported as parse failures with an error code (e.g. `E_STAT`, `E_READ`, `E_FILE_TOO_LARGE`) rather than crashing. Make sure the Copilot CLI and VS Code user-data directories are readable by your account, then re-run.
+- **Corrupt or partial sessions** — malformed lines, truncated final lines, oversized lines, and unknown event/mutation kinds produce per-session warnings (`partial` status) and are skipped defensively. `--diagnose` shows per-source statuses, notes, and failure lists.
+- **Schema drift** — `--diagnose` prints a schema fingerprint per source plus the observed event types, mutation kinds, and response/tool part kinds, and metric coverage per field. If a new Copilot or VS Code format is suspected, file an issue including **only the schema fingerprint(s) and aggregate counts** from `--diagnose` — never attach raw session files, prompts, responses, paths, or secrets.
+- **Start with `--diagnose`** for any unexpected result: it is a local-only, content-free report of discovery roots, file counts, formats, parse failures, duplicates, schema fingerprints, and metric availability. Add `--json` for a machine-readable version.
+
+## Data deletion
+
+Everything the tool ever writes lives in exactly two places:
+
+1. **The generated story** — default `~/copilot-wrapped-<year>.html` (or `~/copilot-wrapped-all-time.html` with `--all`), overridable with `--out`. Delete the file to delete the story.
+2. **The ledger directory** — an OS-appropriate application-data directory:
+   - Windows: `%APPDATA%\copilot-wrapped`
+   - macOS: `~/Library/Application Support/copilot-wrapped`
+   - Linux: `${XDG_DATA_HOME:-~/.local/share}/copilot-wrapped`
+   - Override with `COPILOT_WRAPPED_HOME`.
+
+   It contains `ledger.json` (aggregate summaries only), possibly a quarantined `ledger.json.corrupt-*` backup, and `prices.json` only if you added one yourself.
+
+Deleting these files/directories removes everything this tool ever wrote. The tool never modifies your Copilot CLI or VS Code data.
+
+## Development
+
+```sh
+npm test          # run the test suite (node --test)
+npm run demo      # generate the synthetic demo story without opening a browser
+npm run docs      # build the static docs site
+npm pack          # produce the publishable tarball
+```
+
+The package has zero runtime dependencies; the test suite uses only Node's built-in test runner. See [docs/research-notes.md](docs/research-notes.md) for the research grounding behind the parsers and discovery logic.
+
+## License
+
+MIT

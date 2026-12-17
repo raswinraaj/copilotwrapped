@@ -1,0 +1,34 @@
+{
+  "name": "copilot-wrapped",
+  "version": "0.1.0",
+  "description": "Offline, local-only Spotify-Wrapped-style story from your GitHub Copilot CLI and VS Code Copilot chat sessions.",
+  "type": "module",
+  "bin": {
+    "copilot-wrapped": "bin/copilot-wrapped"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/copilot-wrapped --demo --no-open",
+    "docs": "node src/build-docs.js",
+    "skill-bundle": "node scripts/build-skill-bundle.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "copilot",
+    "wrapped",
+    "local",
+    "privacy",
+    "cli",
+    "vscode"
+  ],
+  "license": "MIT"
+}
